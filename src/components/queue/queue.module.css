@@ -3,18 +3,14 @@
 
 .screen {
   /* Shared column track — the column header and every row must agree exactly. */
-  --queue-cols: minmax(0, 1fr) 168px 216px 58px 66px;
+  --queue-cols: minmax(0, 1fr) 152px 206px 78px 98px;
 
-  /* Capped + centered like the dashboard's .page, so a single flex column
-     (the subject cell absorbs all extra width via minmax(0, 1fr)) doesn't
-     stretch into a half-empty row on wide/ultrawide monitors. Wider than
-     the dashboard's 1180px — this is a working data list with five columns,
-     not report prose — but still bounded instead of full-bleed. No-op at
-     the 1440px baseline this screen was designed at; only engages once the
-     content column exceeds 1600px. */
+  /* Bounded so the subject column doesn't stretch into a half-empty row on
+     ultrawide monitors, but wider than the dashboard: this is a working list. */
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
+  padding: 44px 32px 12px;
 
   display: flex;
   flex-direction: column;
@@ -24,169 +20,138 @@
 
 /* ---------- Header ---------- */
 
-/* Composed with the shared `glassPanel` class (globals.css) — content
-   scrolling underneath a sticky, blurred bar is the one place in this screen
-   translucency earns its keep; the title/badge/chips are chrome, not data. */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: var(--space-8) var(--space-8) 0;
-  border: none;
-  border-bottom: 1px solid var(--glass-border);
-  border-radius: 0;
-  box-shadow: 0 1px 0 rgba(20, 23, 26, 0.02), 0 8px 24px -16px rgba(20, 23, 26, 0.12);
-}
-
-.header::before {
-  border-radius: 0;
+  flex: none;
 }
 
 .titleRow {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .title {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-sm);
+  padding: 5px 13px;
+  border-radius: 99px;
   background: var(--escalate-tint);
   color: var(--escalate);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .badgeWord {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  opacity: 0.85;
+  margin-left: 5px;
+  font-weight: 500;
 }
 
 .filters {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6) 0 var(--space-4);
+  gap: 8px;
+  padding: 22px 0 20px;
 }
 
 .filterGroup {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .filterLabel {
   flex: none;
   width: 68px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
-/* Unselected chips carry the `glassPanel` class (composed in FilterChips.tsx)
-   for the translucent float; a small pill doesn't want a card-scale shadow,
-   so that's toned down here. Selected is a solid fill, not more glass —
-   "on" needs to read unambiguously against a translucent "off" neighbor. */
 .chip {
-  padding: 3px var(--space-3);
+  padding: 6px 13px;
   border-radius: 99px;
-  color: var(--text-secondary);
-  font-size: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-out);
 }
 
-/* :global() — glassPanel is the literal, unhashed class from globals.css. */
-.chip:global(.glassPanel) {
-  box-shadow: 0 1px 3px rgba(20, 23, 26, 0.06);
-}
-
+/* "On" is a solid fill, so it can't be mistaken for its neighbours. */
 .chipOn {
-  background: var(--text-primary);
-  border: 1px solid var(--text-primary);
-  color: var(--surface);
+  background: var(--accent);
+  color: #fff;
 }
 
 .chipCount {
-  margin-left: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
+  margin-left: 7px;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
 
 .chipOn .chipCount {
-  color: var(--surface);
-  opacity: 0.75;
+  color: #fff;
 }
 
 @media (hover: hover) {
-  .chip:hover {
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-  }
-
-  /* .chip:hover and .chipOn have equal specificity (one class each) — without
-     this, hovering a *selected* chip lets :hover's dark text win over
-     .chipOn's dark fill, rendering the label invisible (black on black)
-     while the count survives on its own rule. Same specificity, defined
-     after, wins the tie back for the selected state. */
-  .chipOn:hover {
-    color: var(--surface);
+  .chip:hover:not(.chipOn) {
+    background: #ebebee;
   }
 }
 
 .chip:active {
-  transform: scale(0.97);
-  transition-duration: 120ms;
+  transform: scale(0.96);
 }
 
 .clear {
-  padding: 3px var(--space-2);
-  color: var(--text-secondary);
-  font-size: 12px;
-  transition: color 150ms ease;
+  padding: 5px 0;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 @media (hover: hover) {
   .clear:hover {
-    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
 /* ---------- Column header + list ---------- */
 
+/* One inset grouped card: column header on top, rows scroll inside it. */
+.sheet {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
 .meta {
+  flex: none;
   display: grid;
   grid-template-columns: var(--queue-cols);
-  gap: var(--space-4);
+  gap: 18px;
   align-items: center;
-  padding: var(--space-2) var(--space-8) var(--space-2) calc(var(--space-8) + 2px);
-  /* border-strong: --border alone is proportionally too faint against the
-     new light canvas to read as a divider (verified ~1.15:1 vs the old
-     theme's ~1.36:1 for the same role). */
-  border-bottom: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 15px 28px 11px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -198,95 +163,93 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  padding: 6px 10px 10px;
   /* Containing block for absolutely-positioned descendants (e.g. globals.css's
      .srOnly inside each row's confidence score). Without this, an
      out-of-flow absolute box with no positioned ancestor resolves its static
      position against the viewport instead of this scroll container — for a
      40-row list that lands ~2000px down an unclipped page, which inflates
      document.documentElement's scrollable area and drags the whole shell
-     (sidebar included) into a phantom page-level scroll. overflow-y: auto
-     alone does not prevent this — only clips normal-flow content, not
-     out-of-flow descendants whose containing block is elsewhere. */
+     (sidebar included) into a phantom page-level scroll. */
   position: relative;
 }
 
 /* ---------- Row ---------- */
 
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: var(--queue-cols);
-  gap: var(--space-4);
+  gap: 18px;
   align-items: center;
   width: 100%;
-  padding: var(--space-3) var(--space-8);
-  border-left: 2px solid transparent;
-  border-bottom: 1px solid var(--border-strong);
+  padding: 14px 18px;
+  border-radius: 16px;
+  corner-shape: var(--corner);
   text-align: left;
   transition: background-color 150ms ease;
+}
+
+/* Hairline inset to the text, the way a grouped iOS list draws it. */
+.list li + li .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 18px;
+  height: 1px;
+  background: var(--border);
+}
+
+.row:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (hover: hover) {
   .row:hover {
     background-color: var(--surface-hover);
   }
-
-  /* Same equal-specificity issue as .chipOn:hover above: without this,
-     hovering the keyboard-active row lets :hover's tint silently replace
-     the "you are here" highlight instead of layering on top of it. */
-  .rowActive:hover {
-    background-color: var(--surface-raised);
-  }
 }
 
-/* Keyboard highlight — same 2px left rule the sidebar uses for "you are here". */
-.rowActive {
-  background-color: var(--surface-raised);
-  border-left-color: var(--text-primary);
+/* Keyboard and pointer share one "you are here", in the selection colour. */
+.rowActive,
+.rowActive:hover {
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--surface));
 }
 
 /* 429s are infrastructure noise, not an agent decision. */
-.rowRateLimited {
-  border-left-style: dashed;
-  border-left-color: var(--border-strong);
-}
-
 .rowRateLimited .subject {
   color: var(--text-secondary);
-}
-
-.rowActive.rowRateLimited {
-  border-left-style: solid;
-  border-left-color: var(--text-primary);
 }
 
 .subjectCell {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 13px;
   min-width: 0;
 }
 
 .dot {
   flex: none;
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 99px;
 }
 
 .dotResolved {
-  background: var(--resolve);
+  background: var(--resolve-mark);
 }
 
 .dotEscalated {
-  background: var(--escalate);
+  background: var(--escalate-mark);
 }
 
 .dotIncomplete {
-  box-shadow: inset 0 0 0 1.5px var(--text-tertiary);
+  box-shadow: inset 0 0 0 2px var(--escalate-mark);
 }
 
 .dotRateLimited {
-  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  box-shadow: inset 0 0 0 2px #c7c7cc;
 }
 
 .subject {
@@ -296,52 +259,47 @@
   white-space: nowrap;
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+  letter-spacing: -0.012em;
 }
 
 .reviewedTag,
 .limitTag {
   flex: none;
-  padding: 1px var(--space-2);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--fill);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-secondary);
-  /* border-strong, not border — on a light canvas the two are close enough
-     that a 1px hairline in the fainter token nearly disappears. */
-  border: 1px solid var(--border-strong);
 }
 
-/* Data pills stay flat/opaque (no glass) — they sit inside a scannable row,
-   not floating chrome. --surface-hover reads as a distinct fill against the
-   white row background; plain --surface-raised is now the same white. */
+.reviewedTag {
+  background: var(--resolve-tint);
+  color: var(--resolve);
+}
+
 .pill {
   justify-self: start;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--surface-hover);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 12px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--fill);
+  color: var(--text-primary);
+  font-size: 13px;
 }
 
 /* The four always-escalate categories carry the amber "needs a human" meaning. */
 .pillEscalate {
   background: var(--escalate-tint);
-  border-color: transparent;
   color: var(--escalate);
 }
 
 .pillMuted {
   background: transparent;
-  border: 1px dashed var(--border-strong);
+  padding-left: 0;
   color: var(--text-secondary);
 }
 
@@ -350,36 +308,57 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .score {
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
+.gauge {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+}
+
+.gauge circle {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.gauge circle:first-child {
+  opacity: 0.18;
+}
+
 .scoreResolve {
-  color: var(--resolve);
+  --tone: var(--resolve-mark);
 }
 
 .scoreEscalate {
-  color: var(--escalate);
+  --tone: var(--escalate-mark);
 }
 
 .scoreCritical {
-  color: var(--critical);
+  --tone: var(--critical-mark);
 }
 
 .scoreMuted {
   color: var(--text-secondary);
+  font-weight: 400;
 }
 
 .time {
   text-align: right;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -392,7 +371,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
+  gap: 10px;
   padding: var(--space-16) var(--space-8);
   text-align: center;
 }
@@ -400,105 +379,135 @@
 .emptyMark {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 6px;
   border-radius: 99px;
   background: var(--resolve-tint);
 }
 
 .emptyTitle {
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: 22px;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .emptyBody {
-  max-width: 46ch;
+  max-width: 44ch;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
+  text-wrap: pretty;
 }
 
 .emptyAction {
-  margin-top: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 13px;
-  transition: background-color 150ms ease;
-}
-
-@media (hover: hover) {
-  .emptyAction:hover {
-    background-color: var(--surface-hover);
-  }
+  margin-top: 8px;
+  padding: 9px 20px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 200ms var(--ease-out);
 }
 
 .emptyAction:active {
-  transform: scale(0.97);
-  transition-duration: 120ms;
+  transform: scale(0.96);
 }
 
 /* ---------- Keyboard hint ---------- */
 
 .hint {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-8);
-  border-top: 1px solid var(--border-strong);
-  background: var(--canvas);
-  font-family: var(--font-mono);
-  font-size: 10px;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 12px;
+  margin-top: auto;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
 .key {
-  padding: 1px 5px;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  color: var(--text-secondary);
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 1px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.hintWord {
+  margin-right: 10px;
 }
 
 /* ---------- Narrow ---------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .screen {
-    --queue-cols: minmax(0, 1fr) 150px 60px 64px;
+    --queue-cols: minmax(0, 1fr) 156px 76px 104px;
   }
 
-  .reason {
+  .reason,
+  .metaReason {
     display: none;
   }
 }
 
-@media (max-width: 760px) {
-  .header {
-    padding: var(--space-6) var(--space-4) 0;
+@media (max-width: 860px) {
+  .screen {
+    padding: 26px 16px 12px;
   }
 
-  .meta {
+  .title {
+    font-size: 32px;
+  }
+
+  .meta,
+  .hint,
+  .filterLabel {
     display: none;
   }
 
   .filters {
-    padding: var(--space-4) 0 var(--space-3);
+    padding: 16px 0 14px;
   }
 
-  .filterLabel {
-    width: auto;
+  /* One scrolling line of chips per group, bleeding to the screen edge. */
+  .filterGroup {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip {
     flex: none;
+  }
+
+  .list {
+    padding: 6px;
   }
 
   .row {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    gap: 5px 12px;
+    padding: 13px 14px;
+  }
+
+  .list li + li .row::before {
+    left: 36px;
+    right: 14px;
   }
 
   .pill {
     grid-row: 2;
-    font-size: 11px;
+    margin-left: 22px;
+    font-size: 12px;
   }
 
   .score {
@@ -511,7 +520,7 @@
     grid-row: 2;
   }
 
-  .hint {
+  .reviewedTag {
     display: none;
   }
 }

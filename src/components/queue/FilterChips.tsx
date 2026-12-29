@@ -23,7 +23,7 @@ export function FilterChips({ label, options, selected, onToggle }: Props) {
             type="button"
             aria-pressed={on}
             onClick={() => onToggle(value)}
-            className={`${styles.chip} ${on ? styles.chipOn : "glassPanel"}`}
+            className={`${styles.chip} ${on ? styles.chipOn : ""}`}
           >
             {value}
             <span className={styles.chipCount}>{count}</span>

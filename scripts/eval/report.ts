@@ -187,6 +187,7 @@ type SetOut = {
   categoryConfusion: { labels: string[]; matrix: number[][] };
   variants: VariantOut[];
   riskCoverage?: ReturnType<typeof riskCoverageFor>;
+  outcomes?: ReturnType<typeof outcomeGrid>;
   cost: { total: number; perTicket: number };
   latencyS: number;
 };
@@ -320,6 +321,31 @@ function recallCI(runs: RunRecord[], v: Variant, gold: Map<string, Gold>, texts:
     const f = cs.flat().filter((x) => x.gold);
     return f.length ? f.filter((x) => x.pred).length / f.length : NaN;
   });
+}
+
+/** Where the shipped routing sent every run: one row per ticket, one entry per seed. */
+function outcomeGrid(runs: RunRecord[], gold: Map<string, Gold>, texts: Map<string, string>) {
+  const shipped = VARIANTS.find((v) => v.key === SHIPPED)!;
+  return byTicket(runs)
+    .map((rs) => {
+      const g = gold.get(rs[0].ticket_id)!;
+      return {
+        gold: g.gold_route,
+        category: g.gold_category,
+        runs: [...rs]
+          .sort((a, b) => a.seed - b.seed)
+          .map((r) => {
+            const p = predEscalate(r, shipped, texts.get(r.ticket_id) ?? "");
+            return p.escalate ? (p.reason === "incomplete" ? "incomplete" : "person") : "auto";
+          }),
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.gold.localeCompare(a.gold) ||
+        CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) ||
+        a.runs.join().localeCompare(b.runs.join())
+    );
 }
 
 function riskCoverageFor(runs: RunRecord[], gold: Map<string, Gold>, texts: Map<string, string>) {
@@ -491,6 +517,7 @@ async function main() {
         categoryConfusion: cat,
         variants,
         riskCoverage: set === "core" ? riskCoverageFor(rs, gold, texts) : undefined,
+        outcomes: set === "core" && model === primary ? outcomeGrid(rs, gold, texts) : undefined,
         cost: { total: r3(rs.reduce((a, r) => a + r.cost, 0)), perTicket: rs.reduce((a, r) => a + r.cost, 0) / rs.length },
         latencyS: r3(rs.reduce((a, r) => a + r.latency_ms, 0) / rs.length / 1000),
       };

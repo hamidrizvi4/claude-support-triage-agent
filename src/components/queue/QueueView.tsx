@@ -125,7 +125,7 @@ export function QueueView({ tickets, toolCallsByTicket }: Props) {
 
   return (
     <div className={styles.screen}>
-      <header className={`glassPanel ${styles.header}`}>
+      <header className={styles.header}>
         <div className={styles.titleRow}>
           <h1 className={styles.title}>Review queue</h1>
           <span className={styles.badge}>
@@ -158,20 +158,10 @@ export function QueueView({ tickets, toolCallsByTicket }: Props) {
         </div>
       </header>
 
-      {visible.length > 0 && (
-        <div className={styles.meta} aria-hidden="true">
-          <span>Ticket</span>
-          <span>Category</span>
-          <span>Routing reason</span>
-          <span className={styles.metaRight}>Conf</span>
-          <span className={styles.metaRight}>Drafted</span>
-        </div>
-      )}
-
       {visible.length === 0 ? (
         <div className={styles.empty}>
           <span className={styles.emptyMark} aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <svg width="30" height="30" viewBox="0 0 20 20" fill="none">
               <path
                 d="M5 10.5 8.5 14 15 7"
                 stroke="var(--resolve)"
@@ -196,30 +186,39 @@ export function QueueView({ tickets, toolCallsByTicket }: Props) {
           )}
         </div>
       ) : (
-        <ul className={styles.list}>
-          {visible.map((ticket, index) => (
-            <QueueRow
-              key={ticket.id}
-              ticket={ticket}
-              active={index === activeIndex}
-              onOpen={() => {
-                setCursor(index);
-                setSelectedId(ticket.id);
-              }}
-              onFocus={() => setCursor(index)}
-              ref={(el) => {
-                if (el) rowRefs.current.set(ticket.id, el);
-                else rowRefs.current.delete(ticket.id);
-              }}
-            />
-          ))}
-        </ul>
+        <div className={styles.sheet}>
+          <div className={styles.meta} aria-hidden="true">
+            <span>Ticket</span>
+            <span>Category</span>
+            <span className={styles.metaReason}>Routing reason</span>
+            <span className={styles.metaRight}>Confidence</span>
+            <span className={styles.metaRight}>Drafted</span>
+          </div>
+          <ul className={styles.list}>
+            {visible.map((ticket, index) => (
+              <QueueRow
+                key={ticket.id}
+                ticket={ticket}
+                active={index === activeIndex}
+                onOpen={() => {
+                  setCursor(index);
+                  setSelectedId(ticket.id);
+                }}
+                onFocus={() => setCursor(index)}
+                ref={(el) => {
+                  if (el) rowRefs.current.set(ticket.id, el);
+                  else rowRefs.current.delete(ticket.id);
+                }}
+              />
+            ))}
+          </ul>
+        </div>
       )}
 
       <div className={styles.hint}>
         <span className={styles.key}>J</span>
         <span className={styles.key}>K</span>
-        <span>move</span>
+        <span className={styles.hintWord}>move</span>
         <span className={styles.key}>↵</span>
         <span>open ticket</span>
       </div>

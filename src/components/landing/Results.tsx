@@ -66,7 +66,6 @@ function rows() {
 export function Results() {
   const [view, setView] = useState<View>("Outcome mix");
   if (summary.status !== "complete") return null;
-  const vi = VIEWS.indexOf(view);
   const data = rows();
   const maxCost = Math.max(...data.map((d) => d.cost));
   const ex = summary.exacto;
@@ -74,29 +73,6 @@ export function Results() {
   return (
     <div className={styles.results}>
       <div>
-        <div className={styles.selectRow}>
-          <div className={styles.selectLike}>
-            <span className={styles.selectDot} aria-hidden="true" />
-            Latest labeled runs · {summary.dataset.core} tickets · shipped routing
-          </div>
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.btnGhost}`}
-            aria-label="Previous view"
-            onClick={() => setView(VIEWS[(vi + VIEWS.length - 1) % VIEWS.length])}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.btnGhost}`}
-            aria-label="Next view"
-            onClick={() => setView(VIEWS[(vi + 1) % VIEWS.length])}
-          >
-            ›
-          </button>
-        </div>
-
         <div className={styles.card}>
           <div className={styles.tabs} role="tablist">
             {VIEWS.map((v) => (
@@ -150,7 +126,7 @@ export function Results() {
                 )}
                 {view === "Cost per ticket" && (
                   <div className={styles.single}>
-                    <div className={styles.singleBar} style={{ width: `${(run.cost / maxCost) * 62}%`, background: "var(--text-primary)" }} />
+                    <div className={styles.singleBar} style={{ width: `${(run.cost / maxCost) * 62}%`, background: "var(--ink)" }} />
                     <span className={styles.singleVal}>
                       ${run.cost.toFixed(4)} · {run.latency.toFixed(0)}s
                     </span>

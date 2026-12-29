@@ -261,9 +261,40 @@ route(ticket):
       sidebar shell lives in `src/app/(app)/layout.tsx`. The page is its own
       scroll container because `globals.css` locks `html, body` (the app shell
       must never document-scroll). The routing calculator imports the real
-      `route()`, so it can't drift from the agent. `public/landing/*.gif` were
-      recorded from the real UI against synthetic fixtures. Re-record them if
-      the queue, drawer or dashboard UI changes.
+      `route()`, so it can't drift from the agent.
+- [x] Redesign — the app in an Apple-inspired style, the intro page rebuilt
+      around one stream of light on white. See "Redesign" below. Supersedes the
+      retheme's tokens and the Day 3 color/material rules on both surfaces.
+
+### Redesign: app and intro page
+**App (`/queue`, `/dashboard`, drawer).** Tokens are scoped to the app in
+`src/app/(app)/shell.module.css`, so they can't leak into the intro page:
+`#f5f5f7` canvas, white cards, `#0071e3` accent, 26/34px radii with
+`corner-shape: superellipse()` where supported, Inter behind the system SF
+stack. Data colors are `--resolve-mark`, `--escalate-mark`, `--critical-mark`;
+text on tints keeps the darker AA pairs. Every curve goes through
+`src/lib/charts/curve.ts` (monotone cubic: smooth, but it never overshoots the
+data, which a plain spline would). Self-test: `npm run test:curve`.
+
+**Intro page.** White, black ink, one lime. `Beam.tsx` draws the stream on a
+viewport-sized fixed canvas; each section's `<BeamStop x phoneX y spread>` is a
+waypoint, so moving a section moves the light. It is sharp in the hero and the
+closing cards, blurred (and drawn at low resolution) behind anything you read.
+One phrase per heading is `<i>`, set in Instrument Serif. `HeroTriage.tsx` is
+the run as a node graph, with the verdict still computed by `route()`.
+`Plate.tsx` is the lime panel that opens out of the logo. `Intro.tsx` is the
+once-per-session ring loader. Everything has a `prefers-reduced-motion` path.
+
+- **Lightning CSS trap #2:** `animation` and `animation-timeline` in one rule
+  get folded into an invalid shorthand and the scroll-driven effect silently
+  disappears. Keep the timeline in its own `@supports` block (see `.nav::before`
+  and `.section > *`), same as the `backdrop-filter` split below.
+- "Every run, one square" renders `perModel[primary].core.outcomes` from
+  `evals/results/summary.json`, written by `eval:report`. Never hand-edit it.
+- `public/landing/{queue,dashboard}.mp4` (+ `.jpg` posters) and
+  `queue-walkthrough.gif` (README) were recorded from the real UI against a
+  local copy of the synthetic data, never the live database, because the
+  recording approves a ticket. Re-record if the queue, drawer or dashboard changes.
 
 ### Day 3 — shared data layer
 `src/lib/data/{types,queries}.ts` is the single place a raw row becomes a
@@ -449,7 +480,8 @@ blocker — a rerun on either model is one `npm run run-triage` away.
 
 ## Day 3 scope: Review Queue + Reporting Dashboard
 
-> **Superseded by the retheme** (see "Day 3 — retheme" in Progress, above):
+> **Color and material superseded twice**, by the retheme and then by the
+> redesign (see "Redesign" in Progress, above). From the retheme:
 > dark canvas and no-glassmorphism were the v1 call; the shipped UI is now
 > light with restrained liquid glass, per explicit later request. Layout,
 > component anatomy, motion timings, and copy below are all still current —

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getDashboardStats } from "@/lib/data/queries";
 import {
@@ -6,237 +7,256 @@ import {
   categoryLabel,
 } from "@/lib/data/types";
 import { BreakdownChart } from "@/components/dashboard/BreakdownChart";
+import { ConfidenceCurve } from "@/components/dashboard/ConfidenceCurve";
+import { Rings } from "@/components/dashboard/Rings";
+import { Sparkline } from "@/components/dashboard/Sparkline";
 import styles from "@/components/dashboard/dashboard.module.css";
 
 /** Live ops view — always read the current run, never serve a build-time snapshot. */
 export const dynamic = "force-dynamic";
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
-const rise = (step: number): CSSProperties => ({ animationDelay: `${step * 40}ms` });
+const rise = (step: number): CSSProperties => ({ animationDelay: `${step * 50}ms` });
 
 export default async function DashboardPage() {
   const stats = await getDashboardStats();
   const { runHealth, decided } = stats;
 
-  const totalRuns =
-    runHealth.completed + runHealth.incomplete + runHealth.rateLimited;
-  const width = (n: number) => (totalRuns === 0 ? 0 : (n / totalRuns) * 100);
-
-  const docGapAlert = stats.docGapRate > DOC_GAP_ALERT_RATE;
-  const threshold = DOC_GAP_THRESHOLD.toFixed(2);
-  const toolCallTotal = stats.toolUsage.reduce((sum, t) => sum + t.count, 0);
-  const { reviewedAutoResolved, overturned, overturnRate } = stats.reviewCalibration;
+  const totalRuns = runHealth.completed + runHealth.incomplete + runHealth.rateLimited;
+  const resolvedCount = Math.round(stats.autoResolveRate * decided);
   // Both breakdowns are built from the same escalated + incomplete rows, so
   // their total is the exact escalated count — no rounding off a rate.
   const escalatedCount = stats.escalationByReason.reduce((sum, r) => sum + r.count, 0);
+  const docGapCount = Math.round(stats.docGapRate * runHealth.completed);
+  const docGapAlert = stats.docGapRate > DOC_GAP_ALERT_RATE;
+  const gapLine = DOC_GAP_THRESHOLD.toFixed(2);
+  const toolCallTotal = stats.toolUsage.reduce((sum, t) => sum + t.count, 0);
+  const { reviewedAutoResolved, overturned, overturnRate } = stats.reviewCalibration;
+  const series = stats.timeToDraftSeries;
+
+  const integrity = [
+    { label: "Completed", count: runHealth.completed, className: styles.segCompleted },
+    { label: "No resolution submitted", count: runHealth.incomplete, className: styles.segIncomplete },
+    { label: "Rate limited", count: runHealth.rateLimited, className: styles.segExcluded },
+  ];
 
   return (
     <div className={styles.page}>
       <header className={`${styles.header} ${styles.rise}`} style={rise(0)}>
-        <h1 className={styles.title}>Reporting</h1>
+        <h1 className={styles.title}>Dashboard</h1>
         <p className={styles.subtitle}>
-          Agent decision quality across the current triage dataset — what
-          resolved on its own, what needed a human, and where the docs came up
+          What the agent resolved on its own, what it sent to a person, and where the docs fell
           short.
         </p>
       </header>
 
-      {/* Run integrity — stated before any rate, so no metric is read out of context. */}
-      <section
-        className={`${styles.integrity} ${styles.rise}`}
-        style={rise(1)}
-        aria-label="Run integrity"
-      >
-        <div className={styles.integrityTop}>
-          <span className={styles.integrityLabel}>Run integrity</span>
-          <span className={styles.integrityRate}>
-            {pct(runHealth.completionRate)}{" "}
-            <span>of {decided} decided runs completed</span>
-          </span>
-        </div>
-
-        <div className={styles.meter} aria-hidden="true">
-          <span
-            className={`${styles.meterSegment} ${styles.segCompleted}`}
-            style={{ width: `${width(runHealth.completed)}%` }}
+      <div className={styles.grid}>
+        <section
+          className={`${styles.card} ${styles.ringsCard} ${styles.rise}`}
+          style={rise(1)}
+          aria-label="Run summary"
+        >
+          <Rings
+            rings={[
+              {
+                label: "Completed",
+                value: runHealth.completionRate,
+                detail: `${runHealth.completed} of ${decided} runs`,
+                color: "var(--text-primary)",
+              },
+              {
+                label: "Answered by docs",
+                value: runHealth.completed === 0 ? 0 : 1 - stats.docGapRate,
+                detail: `${runHealth.completed - docGapCount} of ${runHealth.completed} completed`,
+                color: "var(--accent)",
+              },
+              {
+                label: "Auto-resolved",
+                value: stats.autoResolveRate,
+                detail: `${resolvedCount} of ${decided} runs`,
+                color: "var(--resolve-mark)",
+              },
+            ]}
           />
-          <span
-            className={`${styles.meterSegment} ${styles.segIncomplete}`}
-            style={{ width: `${width(runHealth.incomplete)}%` }}
-          />
-          <span
-            className={`${styles.meterSegment} ${styles.segExcluded}`}
-            style={{ width: `${width(runHealth.rateLimited)}%` }}
-          />
-        </div>
+        </section>
 
-        <div className={styles.legend}>
-          <span className={styles.legendItem}>
-            <span
-              className={`${styles.swatch} ${styles.segCompleted}`}
-              aria-hidden="true"
-            />
-            <span className={styles.legendCount}>{runHealth.completed}</span>
-            completed
-          </span>
-          <span className={styles.legendItem}>
-            <span
-              className={`${styles.swatch} ${styles.segIncomplete}`}
-              aria-hidden="true"
-            />
-            <span className={styles.legendCount}>{runHealth.incomplete}</span>
-            incomplete
-          </span>
-          <span className={styles.legendItem}>
-            <span
-              className={`${styles.swatch} ${styles.segExcluded}`}
-              aria-hidden="true"
-            />
-            <span className={styles.legendCount}>{runHealth.rateLimited}</span>
-            rate limited — excluded from all metrics
-          </span>
-        </div>
-
-        <p className={styles.note}>
-          <code>nemotron-3-ultra:free</code> does not reliably honour the forced{" "}
-          <code>submit_resolution</code> call: {runHealth.incomplete} of {decided}{" "}
-          decided runs ended without one and escalate to a human with no draft.
-          OpenRouter&rsquo;s tool-calling accuracy routing is not offered on{" "}
-          <code>:free</code> model slugs, so this is a disclosed cost of running
-          the pipeline at $0 — not an open bug. The {runHealth.rateLimited}{" "}
-          rate-limited runs hit a daily quota and are excluded from every metric
-          below.
-        </p>
-      </section>
-
-      <div className={`${styles.kpiRow} ${styles.rise}`} style={rise(2)}>
-        <div className={`glassPanel ${styles.kpi}`}>
-          <span className={styles.kpiLabel}>Auto-resolve rate</span>
-          <span className={`${styles.kpiValue} ${styles.kpiResolve}`}>
-            {pct(stats.autoResolveRate)}
-          </span>
-          <span className={styles.kpiFoot}>of {decided} decided runs</span>
-        </div>
-
-        <div className={`glassPanel ${styles.kpi}`}>
-          <span className={styles.kpiLabel}>Escalation rate</span>
-          <span className={`${styles.kpiValue} ${styles.kpiEscalate}`}>
-            {pct(stats.escalationRate)}
-          </span>
-          <span className={styles.kpiFoot}>of {decided} decided runs</span>
-        </div>
-
-        <div className={`glassPanel ${styles.kpi}`}>
-          <span className={styles.kpiLabel}>Doc-gap rate</span>
-          <span
-            className={`${styles.kpiValue} ${docGapAlert ? styles.kpiCritical : ""}`}
-          >
-            {pct(stats.docGapRate)}
-          </span>
-          <span className={styles.kpiFoot}>retrieval below {threshold}</span>
-        </div>
-
-        <div className={`glassPanel ${styles.kpi}`}>
-          <span className={styles.kpiLabel}>Avg time to draft</span>
-          <span className={styles.kpiValue}>
-            {stats.avgTimeToDraftSeconds == null
-              ? "—"
-              : `${stats.avgTimeToDraftSeconds.toFixed(1)}s`}
-          </span>
-          <span className={styles.kpiFoot}>first tool call to draft</span>
-        </div>
-      </div>
-
-      {/* Validates the 0.6*retrieval + 0.4*certainty formula against what a
-          reviewer actually did with auto-resolved tickets, instead of leaving
-          it a plausible-but-unverified formula. */}
-      <section
-        className={`${styles.integrity} ${styles.rise}`}
-        style={rise(3)}
-        aria-label="Confidence calibration"
-      >
-        <div className={styles.integrityTop}>
-          <span className={styles.integrityLabel}>Confidence calibration</span>
-          <span className={styles.integrityRate}>
-            {overturnRate == null ? "—" : pct(overturnRate)}{" "}
-            <span>overturned of {reviewedAutoResolved} reviewed auto-resolves</span>
-          </span>
-        </div>
-        <p className={styles.note}>
-          {reviewedAutoResolved === 0
-            ? "No auto-resolved ticket has been reviewed yet — this rate fills in as review activity accumulates."
-            : `A reviewer rejected or edited ${overturned} of ${reviewedAutoResolved} auto-resolved ${
-                reviewedAutoResolved === 1 ? "ticket" : "tickets"
-              } — the confidence formula's real-world miss rate, not just its stated threshold.`}
-        </p>
-      </section>
-
-      <section className={`${styles.section} ${styles.rise}`} style={rise(4)}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Escalation breakdown</h2>
-          <span className={styles.sectionMeta}>{escalatedCount} escalated</span>
-        </div>
-        <div className={styles.chartGrid}>
-          <BreakdownChart title="By category" data={stats.escalationByCategory} />
-          <BreakdownChart title="By reason" data={stats.escalationByReason} />
-        </div>
-      </section>
-
-      {/* The product insight: triage surfaces which docs failed to answer. */}
-      <section className={`${styles.section} ${styles.rise}`} style={rise(5)}>
-        <div className={`glassPanel ${styles.docGaps}`}>
-          <div className={styles.docGapsHead}>
-            <span className={styles.docGapsTitleWrap}>
-              <span className={styles.criticalDot} aria-hidden="true" />
-              <h2 className={styles.sectionTitle}>Documentation gaps</h2>
+        <div className={`${styles.tiles} ${styles.rise}`} style={rise(2)}>
+          <section className={`${styles.card} ${styles.tile}`}>
+            <h2 className={styles.tileLabel}>Sent to a person</h2>
+            <span className={styles.tileValue}>{pct(stats.escalationRate)}</span>
+            <span className={styles.foot}>
+              {escalatedCount} of {decided} runs
             </span>
-            <span className={styles.docGapsRate}>
-              {pct(stats.docGapRate)} of completed runs below {threshold}
+            <span className={styles.meter} aria-hidden="true">
+              <span style={{ width: `${stats.escalationRate * 100}%` }} />
+            </span>
+          </section>
+
+          <section className={`${styles.card} ${styles.tile} ${styles.tileSpark}`}>
+            <h2 className={styles.tileLabel}>Average time to draft</h2>
+            <span className={styles.tileValue}>
+              {stats.avgTimeToDraftSeconds == null ? (
+                "—"
+              ) : (
+                <>
+                  {stats.avgTimeToDraftSeconds.toFixed(1)}
+                  <small>s</small>
+                </>
+              )}
+            </span>
+            <span className={styles.foot}>
+              {series.length > 0
+                ? `Fastest ${Math.min(...series).toFixed(0)}s, slowest ${Math.max(...series).toFixed(0)}s`
+                : "No completed runs yet"}
+            </span>
+            <Sparkline values={series} label="Seconds to draft for each completed run, in run order" />
+          </section>
+
+          <Link href="/queue" className={`${styles.card} ${styles.tile} ${styles.tileLink}`}>
+            <h2 className={styles.tileLabel}>Awaiting review</h2>
+            <span className={styles.tileValue}>{stats.awaitingReview}</span>
+            <span className={styles.foot}>
+              Open the queue
+              <svg width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true">
+                <path
+                  d="m1 1 5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </Link>
+
+          {/* Checks the confidence formula against what a reviewer actually
+              did with auto-resolved tickets. */}
+          <section className={`${styles.card} ${styles.tile}`}>
+            <h2 className={styles.tileLabel}>Overturned by reviewers</h2>
+            <span className={styles.tileValue}>
+              {overturnRate == null ? "—" : pct(overturnRate)}
+            </span>
+            <span className={styles.foot}>
+              {reviewedAutoResolved === 0
+                ? "No auto-resolve reviewed yet"
+                : `${overturned} of ${reviewedAutoResolved} auto-${
+                    reviewedAutoResolved === 1 ? "resolve" : "resolves"
+                  } reviewed so far`}
+            </span>
+          </section>
+        </div>
+
+        <div className={`${styles.full} ${styles.rise}`} style={rise(3)}>
+          <ConfidenceCurve points={stats.confidenceCurve} />
+        </div>
+
+        <div className={`${styles.half} ${styles.rise}`} style={rise(4)}>
+          <BreakdownChart
+            title="Escalations by category"
+            sub={`${escalatedCount} tickets, by the category the agent chose`}
+            data={stats.escalationByCategory}
+            emptyText="Nothing escalated in this run."
+          />
+        </div>
+        <div className={`${styles.half} ${styles.rise}`} style={rise(4)}>
+          <BreakdownChart
+            title="Escalations by reason"
+            sub={`The same ${escalatedCount} tickets, by the rule that sent them`}
+            data={stats.escalationByReason}
+            emptyText="Nothing escalated in this run."
+          />
+        </div>
+
+        {/* The product insight: triage surfaces which docs failed to answer. */}
+        <section
+          className={`${styles.card} ${styles.gaps} ${styles.rise}`}
+          style={rise(5)}
+          aria-labelledby="gaps-title"
+        >
+          <div className={styles.cardHead}>
+            <div>
+              <h2 id="gaps-title" className={styles.cardTitle}>
+                Documentation gaps
+              </h2>
+              <p className={styles.cardSub}>
+                Weakest doc matches first. A page may be missing or unclear.
+              </p>
+            </div>
+            <span className={`${styles.capsule} ${docGapAlert ? styles.capsuleCritical : ""}`}>
+              {pct(stats.docGapRate)} below {gapLine}
             </span>
           </div>
 
           {stats.docGaps.length === 0 ? (
-            <p className={styles.docGapEmpty}>
-              No completed run scored a retrieval gap.
-            </p>
+            <p className={styles.empty}>No completed run has a retrieval score yet.</p>
           ) : (
-            <ul>
+            <ul className={styles.gapList}>
               {stats.docGaps.map((gap) => (
-                <li key={gap.ticketId} className={styles.docGapRow}>
-                  <span
-                    className={`${styles.docGapScore} ${
-                      gap.retrievalScore >= DOC_GAP_THRESHOLD
-                        ? styles.docGapScoreOk
-                        : ""
-                    }`}
-                  >
+                <li key={gap.ticketId} className={styles.gapRow}>
+                  <span className={styles.gapScore}>
                     {gap.retrievalScore.toFixed(2)}
+                    <span className={styles.gapMeter} aria-hidden="true">
+                      <span
+                        className={
+                          gap.retrievalScore < DOC_GAP_THRESHOLD ? styles.gapLow : undefined
+                        }
+                        style={{ width: `${gap.retrievalScore * 100}%` }}
+                      />
+                    </span>
                   </span>
-                  <span className={styles.docGapSubject}>{gap.subject}</span>
-                  <span className={styles.docGapCategory}>
-                    {categoryLabel(gap.category)}
-                  </span>
+                  <span className={styles.gapSubject}>{gap.subject}</span>
+                  <span className={styles.gapCategory}>{categoryLabel(gap.category)}</span>
                 </li>
               ))}
             </ul>
           )}
-        </div>
-      </section>
+        </section>
 
-      <section className={`${styles.section} ${styles.rise}`} style={rise(6)}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Tool calls</h2>
-          <span className={styles.sectionMeta}>{toolCallTotal} total</span>
-        </div>
-        <div className={styles.tools}>
-          {stats.toolUsage.map((tool) => (
-            <div key={tool.label} className={styles.tool}>
-              <span className={styles.toolName}>{tool.label}</span>
-              <span className={styles.toolCount}>{tool.count}</span>
+        <div className={`${styles.side} ${styles.rise}`} style={rise(5)}>
+          <section className={`${styles.card} ${styles.integrity}`} aria-labelledby="runs-title">
+            <div>
+              <h2 id="runs-title" className={styles.cardTitle}>
+                Run integrity
+              </h2>
+              <p className={styles.cardSub}>{totalRuns} tickets, latest attempt of each</p>
             </div>
-          ))}
+            <div className={styles.segments} aria-hidden="true">
+              {integrity.map(
+                (part) =>
+                  part.count > 0 && (
+                    <span
+                      key={part.label}
+                      className={part.className}
+                      style={{ flexGrow: part.count }}
+                    />
+                  )
+              )}
+            </div>
+            <ul className={styles.integrityList}>
+              {integrity.map((part) => (
+                <li key={part.label}>
+                  <span className={`${styles.swatch} ${part.className}`} aria-hidden="true" />
+                  {part.label}
+                  <span className={styles.integrityCount}>{part.count}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>
+              A run that ends without a resolution goes to a person with no draft, and counts as
+              escalated. Rate-limited runs never reached a decision, so no rate here includes them.
+            </p>
+          </section>
+
+          <BreakdownChart
+            title="Tool calls"
+            sub={`${toolCallTotal} logged across every attempt`}
+            data={stats.toolUsage}
+            tone="neutral"
+            code
+            emptyText="No tool calls logged yet."
+          />
         </div>
-      </section>
+      </div>
     </div>
   );
 }
