@@ -94,6 +94,16 @@ export type DocGap = {
   category: AgentCategory | null;
 };
 
+/** One completed run on the confidence curve, lowest confidence first. */
+export type ConfidencePoint = {
+  ticketId: string;
+  subject: string;
+  confidence: number;
+  outcome: "resolved" | "escalated";
+  /** Plain-language reason, e.g. "Always escalates — Billing". */
+  reason: string;
+};
+
 export type DashboardStats = {
   /** Integrity of the run itself — shown above the KPIs, never folded into them. */
   runHealth: {
@@ -109,6 +119,11 @@ export type DashboardStats = {
   escalationRate: number;
   docGapRate: number;
   avgTimeToDraftSeconds: number | null;
+  /** Seconds from first tool call to draft, one per completed run, in run order. */
+  timeToDraftSeries: number[];
+  confidenceCurve: ConfidencePoint[];
+  /** Decided tickets nobody has actioned yet. Same count as the queue's badge. */
+  awaitingReview: number;
   escalationByCategory: Breakdown[];
   escalationByReason: Breakdown[];
   docGaps: DocGap[];

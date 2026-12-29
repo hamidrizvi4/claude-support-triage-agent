@@ -85,9 +85,9 @@ export const QueueRow = forwardRef<HTMLButtonElement, Props>(function QueueRow(
           />
           <span className={styles.subject}>{ticket.subject}</span>
           {ticket.outcome === "rate_limited" && (
-            <span className={styles.limitTag}>rate limited</span>
+            <span className={styles.limitTag}>Rate limited</span>
           )}
-          {ticket.reviewed && <span className={styles.reviewedTag}>reviewed</span>}
+          {ticket.reviewed && <span className={styles.reviewedTag}>Reviewed</span>}
         </span>
 
         <span
@@ -108,6 +108,20 @@ export const QueueRow = forwardRef<HTMLButtonElement, Props>(function QueueRow(
         <span className={styles.reason}>{reasonLabel(ticket.escalationReason)}</span>
 
         <span className={`${styles.score} ${SCORE_CLASS[tone]}`}>
+          {decided && ticket.confidence != null && (
+            <svg className={styles.gauge} viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              {ticket.confidence > 0 && (
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  pathLength={100}
+                  strokeDasharray={`${ticket.confidence * 100} 100`}
+                />
+              )}
+            </svg>
+          )}
           {decided && ticket.confidence != null
             ? ticket.confidence.toFixed(2)
             : "—"}

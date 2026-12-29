@@ -1,29 +1,85 @@
+/* The app's own material: Apple-style light surfaces. These override the
+   global tokens for everything inside the shell (queue, drawer, dashboard),
+   so the intro page at `/` keeps its own look. */
 .shell {
+  /* SF on Apple devices, Inter (loaded in layout.tsx) everywhere else. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  /* Code and payloads only. Scores and counts use the UI face. */
+  --font-mono: ui-monospace, "SF Mono", "Martian Mono", monospace;
+
+  --canvas: #f5f5f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f5f5f7;
+  --fill: rgba(120, 120, 128, 0.12);
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.13);
+
+  /* AA on both --surface and --canvas. */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6a6a6f;
+  --text-tertiary: #6a6a6f;
+
+  /* Neutral accent: selection, links, focus and non-verdict data. */
+  --accent: #0071e3;
+  --accent-text: #0066cc;
+
+  /* Chart marks. Brighter steps of the text accents in globals.css, checked
+     as a set for colour-blind separation. Marks only, never text. */
+  --resolve-mark: #0e9f78;
+  --escalate-mark: #e07b00;
+  --critical-mark: #e0352b;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --corner: round;
+
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 30px -12px rgba(0, 0, 0, 0.08);
+  --float-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 60px -20px rgba(0, 0, 0, 0.22);
+
+  /* The iOS sheet curve: quick to leave, long soft landing. */
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 244px minmax(0, 1fr);
   /* Without an explicit row track, CSS Grid auto-sizes the single implicit
-     row to its content's height instead of stretching it to fill the
-     container — so the sidebar and main column would only be as tall as
-     their content, leaving the rest of the 100vh/100dvh as bare canvas
-     below them. minmax(0, 1fr) forces the row (and both grid-item children,
-     via default stretch) to consume the full height, which is what lets
-     .main's overflow-y: auto actually scroll internally. The mobile rule
-     below already set this correctly for its two-row layout; this was
-     missing from the default single-row desktop rule. */
+     row to its content's height instead of filling the viewport, and .main's
+     overflow-y: auto never gets to scroll internally. */
   grid-template-rows: minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  letter-spacing: -0.006em;
+}
+
+/* Continuous-curvature corners, where the browser can draw them. The curve
+   eats into the corner less than a circular arc, so radii step up to match. */
+@supports (corner-shape: superellipse(1.5)) {
+  .shell {
+    --corner: superellipse(1.5);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 34px;
+  }
+}
+
+.shell :focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
 }
 
 .main {
   min-width: 0;
   overflow-y: auto;
-  background: var(--canvas);
 }
 
 @media (max-width: 860px) {
   .shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
   }
 }

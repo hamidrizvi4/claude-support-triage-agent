@@ -1,21 +1,20 @@
-/* Reporting dashboard — "control room, not a spreadsheet".
-   Elevation is declared once, with a border. No shadows anywhere. */
+/* Reporting dashboard. White cards on a grey canvas, no borders: elevation is
+   one soft shadow. Tokens come from the app shell (shell.module.css). */
 
 .page {
   width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: var(--space-8);
-  max-width: 1180px;
+  padding: 44px 32px 56px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: 28px;
 }
 
-/* Entrance: opacity + 8px rise, 250ms, staggered 40ms per block. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -24,460 +23,733 @@
 }
 
 .rise {
-  animation: rise 250ms var(--ease-out) both;
+  animation: rise 600ms var(--ease-out) both;
 }
-
-/* globals.css shortens the duration but not the delay — without this the page
-   would sit invisible through the stagger. Render at rest instead. */
-@media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
-  }
-}
-
-/* ── Header ──────────────────────────────────────────────── */
 
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
 }
 
 .title {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 17px;
+  line-height: 1.45;
   color: var(--text-secondary);
-  max-width: 68ch;
+  max-width: 62ch;
+  text-wrap: pretty;
 }
 
-/* ── Run integrity strip ─────────────────────────────────── */
-/* Deliberately not a card: full-bleed band, hairline rules, no radius on the
-   meter. This is the page's one named kicker. */
+/* ── Grid ────────────────────────────────────────────────── */
 
-.integrity {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ringsCard {
+  grid-column: span 6;
+}
+.tiles {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.half {
+  grid-column: span 6;
+  display: grid;
+}
+.gaps {
+  grid-column: span 7;
+}
+.side {
+  grid-column: span 5;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  gap: 18px;
+}
+.side > :last-child {
+  flex: 1;
 }
 
-.integrityTop {
+/* ── Card ────────────────────────────────────────────────── */
+
+.card {
+  min-width: 0;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.cardHead {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 12px 20px;
   flex-wrap: wrap;
 }
 
-.integrityLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+
+.cardSub {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.foot {
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
-.integrityRate {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-primary);
+.empty {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.integrityRate span {
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  flex: none;
+}
+
+.capsule {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--fill);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.capsuleCritical {
+  background: var(--critical-tint);
+  color: var(--critical);
+}
+
+/* ── Rings ───────────────────────────────────────────────── */
+
+.rings {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.ringsSvg {
+  flex: 0 1 236px;
+  min-width: 0;
+  width: 236px;
+  height: auto;
+}
+
+@keyframes ringIn {
+  from {
+    stroke-dasharray: 0.01 var(--ring-length);
+  }
+}
+
+.ringValue {
+  animation: ringIn 1100ms var(--ease-out) backwards;
+}
+
+.ringLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ringItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.ringLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ringNumber {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+}
+
+/* ── Tiles ───────────────────────────────────────────────── */
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 164px;
+  padding: 22px 24px;
+}
+
+.tileLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tileValue {
+  margin: 8px 0 2px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+}
+
+.tileValue small {
+  margin-left: 2px;
+  font-size: 0.6em;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
 .meter {
-  display: flex;
-  width: 100%;
-  height: 6px;
-  gap: 2px;
+  margin-top: auto;
+  height: 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--escalate-mark) 16%, transparent);
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--escalate-mark);
+}
+
+.tileSpark {
+  padding-bottom: 72px;
   overflow: hidden;
 }
 
-.meterSegment {
-  height: 100%;
+.sparkline {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 56px;
 }
 
-.segCompleted {
-  background: var(--resolve);
+.tileLink {
+  transition: transform 350ms var(--ease-out), box-shadow 350ms var(--ease-out);
 }
 
-.segIncomplete {
-  background: var(--escalate);
+.tileLink .foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.segExcluded {
-  /* Not an agent outcome — reads as absence, not as a third result. */
-  background: var(--border-strong);
+@media (hover: hover) {
+  .tileLink:hover {
+    transform: scale(1.015);
+    box-shadow: var(--float-shadow);
+  }
+}
+
+.tileLink:active {
+  transform: scale(0.985);
+}
+
+/* ── Confidence curve ────────────────────────────────────── */
+
+.curve {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  corner-shape: var(--corner);
+  background: var(--fill);
+}
+
+.segmented button {
+  padding: 5px 16px;
+  border-radius: 9px;
+  corner-shape: var(--corner);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.segmented .segmentOn {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.plot {
+  position: relative;
+}
+
+.plotSvg {
+  display: block;
+  max-width: 100%;
+  border-radius: 12px;
+  touch-action: pan-y;
+}
+
+.gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.thresholdLine {
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.thresholdText {
+  fill: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.curveLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.crosshair {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+/* The 2px surface ring keeps neighbouring dots apart. */
+.dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r 160ms var(--ease-out);
+}
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  width: 240px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  corner-shape: var(--corner);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), var(--float-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+}
+
+.tipTop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tipTop strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tipSubject {
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-6);
+  gap: 6px 22px;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .legendItem {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: 13px;
-  color: var(--text-secondary);
+  gap: 8px;
 }
 
-.legendCount {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-primary);
+.legendNote {
+  margin-left: auto;
 }
 
-.swatch {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex: none;
+.tableWrap {
+  /* Same height as the plot plus its legend, so toggling never moves the page. */
+  height: 338px;
+  overflow: auto;
 }
 
-.note {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  max-width: 78ch;
-}
-
-.note code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-primary);
-}
-
-/* ── KPI row ─────────────────────────────────────────────── */
-
-.kpiRow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-/* Composed with the shared `glassPanel` class (globals.css) for the
-   translucent/blur/specular shell — border-radius stays here so its
-   ::before specular mask has something to inherit. Added subtle border
-   to increase visual hierarchy and make KPI cards more prominent. */
-.kpi {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-4) var(--space-6);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-}
-
-.kpiLabel {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.kpiValue {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-}
-
-.kpiResolve {
-  color: var(--resolve);
-}
-
-.kpiEscalate {
-  color: var(--escalate);
-}
-
-.kpiCritical {
-  color: var(--critical);
-}
-
-.kpiFoot {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-/* ── Sections ────────────────────────────────────────────── */
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.sectionHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.sectionTitle {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.sectionMeta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.chartGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-/* ── Breakdown chart ─────────────────────────────────────── */
-
-/* Composed with the shared `glassPanel` class — see .kpi comment above. */
-.chart {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-}
-
-.chartTitle {
+.table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 14px;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  padding: 8px 12px 8px 0;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
   font-weight: 500;
-  color: var(--text-primary);
+  text-align: left;
+}
+
+.table td {
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.table td:nth-child(2) {
+  color: var(--text-secondary);
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Breakdown bars ──────────────────────────────────────── */
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .bars {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 15px;
 }
 
 .barRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  column-gap: var(--space-3);
-  row-gap: var(--space-2);
+  gap: 7px 12px;
 }
 
 .barLabel {
+  font-size: 14px;
+}
+
+.barCode {
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--text-primary);
-  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0;
 }
 
 .barCount {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-primary);
-  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.barTrack {
+@keyframes barIn {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.bar {
   grid-column: 1 / -1;
-  /* Spans are inline by default — without this the 6px height is ignored.
-     --surface-raised is now equal to --surface (both opaque white), so a
-     track can't be defined by that contrast anymore now that the chart
-     card is glass, not solid — border-strong gives it a visible track
-     against both the glass card and the light canvas behind it. */
   display: block;
-  height: 6px;
-  background: var(--border-strong);
-  border-radius: 3px;
-  overflow: hidden;
+  height: 9px;
+  border-radius: 99px;
+  transform-origin: left;
+  animation: barIn 800ms var(--ease-out) 260ms backwards;
 }
 
-.barFill {
-  display: block;
-  height: 100%;
-  background: var(--escalate);
-  border-radius: 3px;
+.barEscalate {
+  background: var(--escalate-mark);
 }
 
-.empty {
-  font-size: 13px;
-  color: var(--text-secondary);
+.barNeutral {
+  background: var(--accent);
 }
 
 /* ── Doc gaps ────────────────────────────────────────────── */
-/* Critical tint lives in the border and the score, never a fat accent bar. */
 
-/* Composed with `glassPanel` like the KPI/chart cards, but its border stays
-   critical-tinted rather than neutral glass-border — that's the whole reason
-   this section reads as "needs attention" instead of an ordinary card.
-   color-mix keeps it a border-strength tint without a dedicated token. */
-.docGaps {
-  border-color: color-mix(in srgb, var(--critical) 35%, transparent);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.gapList {
+  margin-top: 14px;
 }
 
-.docGapsHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-  padding: var(--space-4);
-  border-bottom: 1px solid var(--border);
-}
-
-.docGapsTitleWrap {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.criticalDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--critical);
-  flex: none;
-}
-
-.docGapsRate {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--critical-tint);
-  color: var(--critical);
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.docGapRow {
+.gapRow {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--border);
+  gap: 18px;
+  padding: 14px 0;
 }
 
-.docGapRow:last-child {
-  border-bottom: none;
+.gapRow + .gapRow {
+  border-top: 1px solid var(--border);
 }
 
-.docGapEmpty {
-  padding: var(--space-4);
-  font-size: 13px;
-  color: var(--text-secondary);
+.gapRow:last-child {
+  padding-bottom: 0;
 }
 
-.docGapScore {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  letter-spacing: -0.02em;
-  color: var(--critical);
-}
-
-.docGapScoreOk {
-  color: var(--escalate);
-}
-
-.docGapSubject {
-  font-size: 14px;
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.docGapCategory {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-/* ── Tool usage ──────────────────────────────────────────── */
-
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.tool {
+.gapScore {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  background: var(--surface);
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
-.toolName {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
+.gapMeter {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--fill);
+}
+
+.gapMeter span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+/* A score of 0 still needs to show as a problem, not an empty track. */
+.gapMeter .gapLow {
+  min-width: 5px;
+  background: var(--critical-mark);
+}
+
+.gapSubject {
+  font-size: 15px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
-.toolCount {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+.gapCategory {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Run integrity ───────────────────────────────────────── */
+
+.integrity {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.segments {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+}
+
+.segments span {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 99px;
+}
+
+.segCompleted {
+  background: var(--text-primary);
+}
+
+.segIncomplete {
+  background: var(--escalate-mark);
+}
+
+/* Not an agent outcome, so it reads as absence. */
+.segExcluded {
+  background: #c7c7cc;
+}
+
+.integrityList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.integrityList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.integrityCount {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
 
-@media (max-width: 1000px) {
-  .kpiRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .chartGrid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1180px) {
+  .ringsCard,
+  .tiles,
+  .gaps,
+  .side {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 860px) {
   .page {
-    padding: var(--space-6) var(--space-4);
-    gap: var(--space-6);
+    padding: 26px 16px 40px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .grid,
+  .tiles,
+  .side {
+    gap: 12px;
+  }
+
+  .half {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    padding: 22px 20px;
   }
 }
 
 @media (max-width: 560px) {
-  .kpiRow {
-    grid-template-columns: minmax(0, 1fr);
+  .rings {
+    gap: 22px;
   }
 
-  .docGapRow {
+  .ringsSvg {
+    flex-basis: 150px;
+  }
+
+  .ringLegend {
+    gap: 12px;
+  }
+
+  .ringNumber {
+    font-size: 23px;
+  }
+
+  .tile {
+    min-height: 148px;
+    padding: 18px 16px;
+  }
+
+  .tileSpark {
+    padding-bottom: 60px;
+  }
+
+  .sparkline {
+    height: 44px;
+  }
+
+  .tileValue {
+    font-size: 31px;
+  }
+
+  .gapRow {
     grid-template-columns: 48px minmax(0, 1fr);
-    row-gap: var(--space-1);
+    gap: 4px 14px;
   }
 
-  .docGapCategory {
+  .gapCategory {
     grid-column: 2;
+  }
+
+  .legendNote {
+    margin-left: 0;
+  }
+}
+
+/* globals.css shortens durations but not delays, so the staggered entrances
+   would leave the page blank for a beat. Render at rest instead. */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .bar,
+  .ringValue {
+    animation: none;
+  }
+
+  .tileLink:hover,
+  .tileLink:active {
+    transform: none;
   }
 }

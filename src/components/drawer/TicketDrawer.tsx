@@ -132,7 +132,7 @@ export function TicketDrawer({
       />
       <div
         ref={panelRef}
-        className={`glassPanel ${styles.panel} ${exiting ? styles.panelExit : styles.panelEnter}`}
+        className={`${styles.panel} ${exiting ? styles.panelExit : styles.panelEnter}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-subject"
@@ -216,11 +216,9 @@ export function TicketDrawer({
                     <span className={styles.noticeTitle}>
                       Agent never submitted a resolution
                     </span>
-                    The model ran its tools but did not call{" "}
-                    <code className={styles.code}>submit_resolution</code> within
-                    the 8-turn budget. The free-tier model misses the forced tool
-                    call on roughly 40–45% of tickets; the ticket was escalated to
-                    a human rather than guessed at.
+                    The model ran its tools but never returned a valid{" "}
+                    <code className={styles.code}>submit_resolution</code> call.
+                    The ticket went to a person rather than being guessed at.
                   </>
                 )}
                 {shown.escalationReason && (

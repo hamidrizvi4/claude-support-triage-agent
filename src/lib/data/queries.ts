@@ -13,6 +13,7 @@ import {
   categoryLabel,
   reasonLabel,
   type AgentCategory,
+  type ConfidencePoint,
   type DashboardStats,
   type DocGap,
   type QueueTicket,
@@ -251,9 +252,23 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     (t) => (t.retrievalScore as number) < DOC_GAP_THRESHOLD
   ).length;
 
-  const latencies = completed
+  const timeToDraftSeries = [...completed]
+    .sort((a, b) => Date.parse(a.draftedAt ?? "") - Date.parse(b.draftedAt ?? ""))
     .map((t) => t.latencySeconds)
     .filter((s): s is number => s != null);
+
+  const confidenceCurve = completed
+    .filter((t) => t.confidence != null)
+    .map(
+      (t): ConfidencePoint => ({
+        ticketId: t.id,
+        subject: t.subject,
+        confidence: t.confidence as number,
+        outcome: t.outcome as ConfidencePoint["outcome"],
+        reason: reasonLabel(t.escalationReason),
+      })
+    )
+    .sort((a, b) => a.confidence - b.confidence);
 
   const escalatedRows = tickets.filter(
     (t) => t.outcome === "escalated" || t.outcome === "incomplete"
@@ -293,9 +308,12 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     escalationRate: decided === 0 ? 0 : escalatedCount / decided,
     docGapRate: withRetrieval.length === 0 ? 0 : docGapCount / withRetrieval.length,
     avgTimeToDraftSeconds:
-      latencies.length === 0
+      timeToDraftSeries.length === 0
         ? null
-        : latencies.reduce((a, b) => a + b, 0) / latencies.length,
+        : timeToDraftSeries.reduce((a, b) => a + b, 0) / timeToDraftSeries.length,
+    timeToDraftSeries,
+    confidenceCurve,
+    awaitingReview: tickets.filter((t) => !t.reviewed && t.outcome !== "rate_limited").length,
     escalationByCategory: tally(
       escalatedRows.map((t) => categoryLabel(t.category))
     ),
