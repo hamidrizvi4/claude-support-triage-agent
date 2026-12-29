@@ -37,8 +37,9 @@ export function RoutingLab() {
   const r = route(category, retrieval, certainty);
   const sensitive = ESCALATE_CATEGORIES.has(category);
   const resolved = r.status === "auto_resolved";
-  const tone = resolved ? "var(--resolve)" : "var(--escalate)";
-  const tint = resolved ? "var(--resolve-tint)" : "var(--escalate-tint)";
+  const tone = resolved ? "var(--resolve-mark)" : "var(--escalate-mark)";
+  const toneText = resolved ? "var(--resolve)" : "var(--escalate)";
+  const tint = resolved ? "var(--lime)" : "#ffcf9c";
   const branch = sensitive ? 0 : resolved ? 1 : 2;
 
   return (
@@ -46,7 +47,7 @@ export function RoutingLab() {
       <div className={styles.labControls}>
         <div className={styles.control}>
           <label htmlFor="lab-retrieval">
-            <span>retrieval_score · how well the docs matched</span>
+            <span>How well the docs matched</span>
             <span className={styles.controlValue}>{retrieval.toFixed(2)}</span>
           </label>
           <input
@@ -57,12 +58,13 @@ export function RoutingLab() {
             max={1}
             step={0.01}
             value={retrieval}
+            style={{ "--at": `${retrieval * 100}%` } as React.CSSProperties}
             onChange={(e) => setRetrieval(Number(e.target.value))}
           />
         </div>
         <div className={styles.control}>
           <label htmlFor="lab-certainty">
-            <span>self_certainty · the model&apos;s own confidence</span>
+            <span>How sure the model is</span>
             <span className={styles.controlValue}>{certainty.toFixed(2)}</span>
           </label>
           <input
@@ -73,12 +75,13 @@ export function RoutingLab() {
             max={1}
             step={0.01}
             value={certainty}
+            style={{ "--at": `${certainty * 100}%` } as React.CSSProperties}
             onChange={(e) => setCertainty(Number(e.target.value))}
           />
         </div>
         <div>
           <span className={styles.controlLabel}>
-            <span>category · dashed = always escalates</span>
+            <span>Category (dashed always goes to a person)</span>
           </span>
           <div className={styles.catChips} role="radiogroup" aria-label="Ticket category">
             {CATEGORIES.map((c) => (
@@ -102,7 +105,7 @@ export function RoutingLab() {
           <div className={styles.cardPad}>
             <div className={styles.formula}>
               confidence = 0.6 × <b>{retrieval.toFixed(2)}</b> + 0.4 × <b>{certainty.toFixed(2)}</b> ={" "}
-              <b style={{ color: tone }}>{r.confidence.toFixed(3)}</b>
+              <b style={{ color: toneText }}>{r.confidence.toFixed(3)}</b>
             </div>
             <div className={styles.labBar} aria-hidden="true">
               <div className={styles.labSegA} style={{ width: `${0.6 * retrieval * 100}%`, background: tone }} />
@@ -120,7 +123,7 @@ export function RoutingLab() {
               </span>
             </div>
           </div>
-          <div className={styles.labVerdict} style={{ background: tint, color: tone, borderRadius: 0 }} aria-live="polite">
+          <div className={styles.labVerdict} style={{ background: tint }} aria-live="polite">
             <span>{resolved ? "Auto-resolve" : "Escalate to a human"}</span>
             <span className={styles.mono}>
               {`{ status: "${r.status}", reason: ${r.reason ? `"${r.reason}"` : "null"} }`}
@@ -175,7 +178,7 @@ export function RoutingLab() {
               </text>
             ) : (
               <>
-                <text className={styles.planeNote} x={x(0.62)} y={y(0.9)} textAnchor="end" style={{ fill: "var(--resolve)" }}>
+                <text className={styles.planeNote} x={x(0.62)} y={y(0.9)} textAnchor="end" style={{ fill: "var(--ink)" }}>
                   auto-resolve →
                 </text>
                 <text className={styles.planeNote} x={x(0.36)} y={y(0.36)} textAnchor="middle">

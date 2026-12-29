@@ -127,6 +127,203 @@ function SplitDiagram() {
   );
 }
 
+/**
+ * Safety against coverage. Two run sets, never joined: the three router arms
+ * share the same recorded runs, and the split was measured on a fresh pair.
+ */
+function TradeoffChart() {
+  const get = (arms: Arm[], key: string) => arms.find((a) => a.key === key && a.set === "core")!;
+  const shipped = get(m.checker.arms, "shipped");
+  const same = get(m.checker.arms, "checker_same");
+  const diff = get(m.checker.arms, "checker_diff");
+  const single = get(m.split.arms, "single");
+  const split = get(m.split.arms, "split");
+  const W = 560;
+  const H = 364;
+  const L = 48;
+  const R = 18;
+  const T = 50;
+  const B = 44;
+  const lo = 0.85;
+  const maxX = 0.4;
+  const x = (c: number) => L + (c / maxX) * (W - L - R);
+  const y = (v: number) => T + ((1 - v) / (1 - lo)) * (H - T - B);
+  const pt = (a: Arm) => ({ x: x(a.coverage), y: y(a.recall) });
+  const line = (arms: Arm[]) => arms.map((a) => `${pt(a).x},${pt(a).y}`).join(" ");
+  const points = [
+    { a: shipped, label: "Router alone", dx: 12, dy: 5, anchor: "start", cls: styles.tInk },
+    { a: same, label: "+ same-model checker", dx: 12, dy: 0, anchor: "start", cls: styles.tInk },
+    { a: diff, label: "+ independent checker", dx: 2, dy: -17, anchor: "start", cls: styles.tLime },
+    { a: single, label: "Single agent, rerun", dx: 0, dy: 24, anchor: "middle", cls: styles.tMuted },
+    { a: split, label: "Researcher → writer", dx: 8, dy: 24, anchor: "end", cls: styles.tMuted },
+  ] as const;
+
+  return (
+    <div className={styles.card}>
+      <div className={styles.payloadHead}>
+        <span>What safety costs</span>
+        <span>{shipped.runs / shipped.seeds} labeled tickets</span>
+      </div>
+      <div className={styles.cardPad}>
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className={`${styles.diagram} ${styles.plot}`}
+          role="img"
+          aria-label={`Must-escalate recall against coverage. ${points
+            .map((p) => `${p.label}: recall ${pct(p.a.recall)}, coverage ${pct(p.a.coverage)}`)
+            .join(". ")}.`}
+        >
+          {[0.85, 0.9, 0.95, 1].map((t) => (
+            <g key={t}>
+              <line className={styles.planeGrid} x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
+              <text className={styles.planeAxis} x={L - 10} y={y(t) + 4} textAnchor="end">
+                {pct(t, 0)}
+              </text>
+            </g>
+          ))}
+          {[0, 0.1, 0.2, 0.3, 0.4].map((t) => (
+            <text key={t} className={styles.planeAxis} x={x(t)} y={H - B + 18} textAnchor="middle">
+              {pct(t, 0)}
+            </text>
+          ))}
+          <polyline points={line([single, split])} className={styles.tradeMuted} />
+          <polyline points={line([shipped, same, diff])} className={styles.tradeLine} />
+          {points.map((p) => (
+            <g key={p.label}>
+              <circle cx={pt(p.a).x} cy={pt(p.a).y} r={p.cls === styles.tLime ? 9 : 6.5} className={p.cls}>
+                <title>{`${p.label}: recall ${pct(p.a.recall)}, coverage ${pct(p.a.coverage)}`}</title>
+              </circle>
+              <text
+                x={pt(p.a).x + p.dx}
+                y={pt(p.a).y + p.dy}
+                textAnchor={p.anchor}
+                className={p.cls === styles.tLime ? styles.tradeLabelOn : styles.tradeLabel}
+              >
+                {p.label}
+              </text>
+            </g>
+          ))}
+          <text className={styles.planeAxis} x={L} y={12}>
+            Must-escalate recall
+          </text>
+          <text className={styles.planeAxis} x={W - R} y={H - 6} textAnchor="end">
+            Tickets resolved without a person →
+          </text>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/** Claims in an average reply, split by whether the evidence backs them. */
+function ClaimsChart() {
+  const rows = [
+    { name: "Single agent", g: m.grounding.single.all },
+    { name: "Researcher → writer", g: m.grounding.split.all },
+  ];
+  const max = Math.max(...rows.map((r) => r.g.claimsPerReply));
+  return (
+    <div className={`${styles.card} ${styles.claims}`}>
+      <div className={styles.payloadHead}>
+        <span>Claims in an average reply</span>
+        <span>backed by the docs, or not</span>
+      </div>
+      <div className={styles.cardPad}>
+        {rows.map(({ name, g }) => {
+          const backed = g.claimsPerReply - g.unsupportedPerReply;
+          return (
+            <div className={styles.claimRow} key={name}>
+              <span className={styles.claimName}>{name}</span>
+              <div
+                className={styles.claimBar}
+                role="img"
+                aria-label={`${name}: ${backed.toFixed(1)} supported and ${g.unsupportedPerReply.toFixed(1)} unsupported claims per reply`}
+              >
+                <span className={styles.segResolve} style={{ width: `${(backed / max) * 100}%` }}>
+                  {backed.toFixed(1)}
+                </span>
+                <span className={styles.segEscalate} style={{ width: `${(g.unsupportedPerReply / max) * 100}%` }}>
+                  {g.unsupportedPerReply.toFixed(1)}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+        <div className={styles.legendRow}>
+          <span>
+            <i className={`${styles.sw} ${styles.segResolve}`} /> supported
+          </span>
+          <span>
+            <i className={`${styles.sw} ${styles.segEscalate}`} /> unsupported
+          </span>
+        </div>
+        <p className={styles.evalFoot}>
+          The split writes shorter replies as well as better-grounded ones: {rows[1].g.claimsPerReply.toFixed(0)} claims instead of{" "}
+          {rows[0].g.claimsPerReply.toFixed(0)}, with {pct(rows[1].g.unsupportedShare, 0)} of them unsupported instead of{" "}
+          {pct(rows[0].g.unsupportedShare, 0)}.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The plate's content: what the independent checker changed, before and after.
+ * Both rows share one 0 to 100% axis.
+ */
+export function CheckerPlate() {
+  if (m.status !== "complete") return null;
+  const get = (key: string, set: "core" | "hard") => m.checker.arms.find((a) => a.key === key && a.set === set)!;
+  const before = get("shipped", "core");
+  const after = get("checker_diff", "core");
+  const hard = get("checker_diff", "hard");
+  const hardMisses = Math.round(hard.unsafePerRun * hard.seeds);
+  const rows = [
+    { label: "Reached a person when one was needed", from: before.recall, to: after.recall },
+    { label: "Resolved without a person", from: before.coverage, to: after.coverage },
+  ];
+  return (
+    <div className={styles.plateGrid}>
+      <div>
+        <h2 className={styles.plateTitle}>Every automatic answer gets a <i>second opinion.</i></h2>
+        <p className={styles.plateText}>
+          An independent model reviews each auto-resolve before it ships, and it can only say no. On {before.runs / before.seeds}{" "}
+          labeled tickets it stopped {after.checker?.caught} of {after.checker?.unsafeProposals} answers that should have gone to a
+          person. The price is coverage.
+        </p>
+      </div>
+      <div className={styles.dumbbells}>
+        {rows.map((r) => {
+          const lo = Math.min(r.from, r.to) * 100;
+          const hi = Math.max(r.from, r.to) * 100;
+          return (
+            <div key={r.label} className={styles.dumbbell}>
+              <div className={styles.dumbbellTop}>
+                <span>{r.label}</span>
+                <span className={styles.dumbbellValue}>
+                  <s>{pct(r.from)}</s> {pct(r.to)}
+                </span>
+              </div>
+              <div className={styles.dumbbellAxis} aria-hidden="true">
+                <span className={styles.dumbbellBar} style={{ left: `${lo}%`, width: `${hi - lo}%` }} />
+                <span className={styles.dumbbellFrom} style={{ left: `${r.from * 100}%` }} />
+                <span className={styles.dumbbellTo} style={{ left: `${r.to * 100}%` }} />
+              </div>
+            </div>
+          );
+        })}
+        <p className={styles.plateNote}>
+          Open dot: router alone. Solid dot: with the checker. Same {before.runs} runs. The 95% interval on that{" "}
+          {pct(after.recall, 0)} starts at {pct(after.recallCI[0], 0)}
+          {hardMisses > 0
+            ? `, and across ${hard.seeds} passes of the ${hard.runs / hard.seeds} hardest cases, ${hardMisses} still slipped through.`
+            : "."}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function MultiAgent() {
   if (m.status !== "complete") return null;
   const arm = (arms: Arm[], key: string, set: "core" | "hard" = "core") => arms.find((a) => a.key === key && a.set === set)!;
@@ -202,22 +399,7 @@ export function MultiAgent() {
       </p>
 
       <div className={styles.evalTwo}>
-        <div className={styles.card}>
-          <div className={styles.payloadHead}>
-            <span>same runs, three arms</span>
-            <span>recall · unsafe/run · coverage</span>
-          </div>
-          <ul className={`${styles.arms} ${styles.arms3}`}>
-            {[base, diff, same].map((a) => (
-              <li key={a.key} className={a.key === "checker_diff" ? styles.armShipped : ""}>
-                <span>{a.label}</span>
-                <b>{pct(a.recall)}</b>
-                <b>{a.unsafePerRun.toFixed(1)}</b>
-                <b>{pct(a.coverage, 0)}</b>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <TradeoffChart />
         <div className={styles.about}>
           <h3>Same prompt, different model</h3>
           <p>
@@ -235,9 +417,27 @@ export function MultiAgent() {
           </p>
         </div>
       </div>
+      <div className={styles.evalSolo}>
+        <div className={styles.card}>
+          <div className={styles.payloadHead}>
+            <span>same runs, three arms</span>
+            <span>recall · unsafe/run · coverage</span>
+          </div>
+          <ul className={`${styles.arms} ${styles.arms3}`}>
+            {[base, diff, same].map((a) => (
+              <li key={a.key} className={a.key === "checker_diff" ? styles.armShipped : ""}>
+                <span>{a.label}</span>
+                <b>{pct(a.recall)}</b>
+                <b>{a.unsafePerRun.toFixed(1)}</b>
+                <b>{pct(a.coverage, 0)}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       {/* ── 2. Researcher → writer ── */}
-      <div className={styles.evalTwo} style={{ marginTop: "var(--space-16)" }}>
+      <div className={styles.evalTwo} style={{ marginTop: 120 }}>
         <SplitDiagram />
         <div className={styles.about}>
           <h3>Researcher → writer split</h3>
@@ -292,6 +492,8 @@ export function MultiAgent() {
         the evidence its writer actually had. The judge was tested first: it flagged {jv.plantedCaught} of {jv.planted} planted
         fabrications and accepted {jv.verbatimAccepted} of {jv.verbatim} sentences copied straight from the docs.
       </p>
+
+      <ClaimsChart />
 
       {/* ── Guardrails ── */}
       <h3 className={styles.h3} style={{ marginTop: "var(--space-16)" }}>

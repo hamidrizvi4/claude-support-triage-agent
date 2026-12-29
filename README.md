@@ -32,12 +32,15 @@ start from zero?
 |---|---|
 | ![Review queue — filterable, keyboard-navigable list of triaged tickets](docs/screenshots/queue.png) | ![Ticket drawer — reasoning trace, confidence breakdown, cited draft](docs/screenshots/drawer.png) |
 
-![Reporting dashboard — run integrity, KPIs, confidence calibration, escalation breakdown](docs/screenshots/dashboard.png)
+![Reporting dashboard — completion rings, KPIs, confidence by ticket against the 0.8 line](docs/screenshots/dashboard.png)
 
-*(Screenshots and GIFs use synthetic fixture data for illustration — see
+![Intro page: headline, a ticket moving through the agent as a node graph, and a stream of light](docs/screenshots/intro.png)
+
+*(Screenshots and the GIF show the synthetic ticket set — see
 [Data policy](#data-policy).) The deployed app opens on an intro page at `/`
-(features, a walkthrough, an interactive routing calculator that runs the real
-`route()`, results and architecture); **Try now** opens the queue.*
+(a live routing calculator that runs the real `route()`, the evaluation with
+every run drawn as one square, a walkthrough and the architecture); **Try now**
+opens the queue.*
 
 ## Results
 
@@ -215,6 +218,7 @@ src/lib/
     classify.ts             classifyOutcome / parseCitations — pure, side-effect-free, self-tested
     queries.ts               Server-only Supabase reads that assemble the above into UI-ready shapes
   model.ts                  Single source for "which model is running" (env var + display name)
+  charts/curve.ts           Smooth chart paths that never overshoot the data, self-tested
   supabase.ts, embeddings.ts  Supabase admin client, OpenRouter embeddings client
 
 src/app/
@@ -225,10 +229,10 @@ src/app/
   actions.ts                    Server action for the approve/edit/reject review write-path
 
 src/components/
-  landing/                      Intro page: animated hero, walkthrough, routing calculator, results, diagrams
+  landing/                      Intro page: stream-of-light canvas, node-graph hero, routing calculator, eval charts, walkthrough
   queue/                        Filterable, keyboard-navigable (j/k/Enter) ticket list
   drawer/                        Ticket detail: reasoning trace, confidence breakdown, cited draft, review actions
-  dashboard/                     KPI cards, escalation breakdown charts, doc-gap list
+  dashboard/                     Rings, confidence curve, escalation breakdown charts, doc-gap list
 
 supabase/migrations/            Schema, pgvector setup, RLS + search_path hardening (0001–0005)
 ```
@@ -309,7 +313,7 @@ npm run dev                # intro at /, review queue at /queue, dashboard at /d
 ```
 
 ```bash
-npm test                  # self-tests: routing, safety net, orchestrator coercion, classify, drawer logic, eval math
+npm test                  # self-tests: routing, safety net, orchestrator coercion, classify, drawer logic, chart curves, eval math
 ```
 
 Evaluation (reads tickets and the doc index, never writes to the database):

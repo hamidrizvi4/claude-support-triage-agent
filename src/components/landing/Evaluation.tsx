@@ -23,6 +23,7 @@ type Variant = {
   pooled: Counts;
 };
 type Signal = { key: string; label: string; aurc: number; points: { c: number; r: number }[]; at08: { coverage: number; risk: number } | null };
+type Outcome = { gold: "escalate" | "auto_resolve"; category: string; runs: ("person" | "auto" | "incomplete")[] };
 type SetResult = {
   runs: number;
   completion: Range;
@@ -32,6 +33,7 @@ type SetResult = {
   variants: Variant[];
   riskCoverage?: { candidates: number; total: number; baseRisk: number; optimalAurc: number; signals: Signal[] };
   cost: { total: number; perTicket: number };
+  outcomes?: Outcome[];
 };
 type Summary = {
   status: string;
@@ -91,11 +93,11 @@ const SHORT: Record<string, string> = {
   bug_report: "Bug",
 };
 const SIGNAL_COLOR: Record<string, string> = {
-  blend_cosine: "var(--escalate)",
-  blend_model: "var(--resolve)",
-  cosine: "#3E6E9E",
-  certainty: "var(--text-tertiary)",
-  model_retrieval: "var(--critical)",
+  blend_cosine: "var(--escalate-mark)",
+  blend_model: "var(--resolve-line)",
+  cosine: "#8a8f84",
+  certainty: "var(--ink)",
+  model_retrieval: "#c4c8bd",
 };
 
 function RangeNote({ r, asPct = true }: { r: Range; asPct?: boolean }) {
@@ -119,7 +121,7 @@ function RiskCoverage({ rc }: { rc: NonNullable<SetResult["riskCoverage"]> }) {
   const y = (r: number) => T + (1 - r) * (H - T - B);
   const shown = rc.signals.filter((s) => s.key !== "model_retrieval");
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={styles.diagram} role="img" aria-label="Risk-coverage curves for each confidence signal">
+    <svg viewBox={`0 0 ${W} ${H}`} className={`${styles.diagram} ${styles.plot}`} role="img" aria-label="Risk-coverage curves for each confidence signal">
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
         <g key={t}>
           <line className={styles.planeGrid} x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
@@ -134,7 +136,7 @@ function RiskCoverage({ rc }: { rc: NonNullable<SetResult["riskCoverage"]> }) {
         </text>
       ))}
       <line x1={L} x2={W - R} y1={y(rc.baseRisk)} y2={y(rc.baseRisk)} stroke="var(--text-primary)" strokeDasharray="2 3" opacity={0.45} />
-      <text className={styles.planeAxis} x={W - R} y={y(rc.baseRisk) - 4} textAnchor="end">
+      <text className={styles.planeAxis} x={W - R} y={y(rc.baseRisk) - 24} textAnchor="end">
         no ranking ({pct(rc.baseRisk)})
       </text>
       {shown.map((s) => {
@@ -146,7 +148,8 @@ function RiskCoverage({ rc }: { rc: NonNullable<SetResult["riskCoverage"]> }) {
             d={d}
             fill="none"
             stroke={SIGNAL_COLOR[s.key]}
-            strokeWidth={main ? 2.2 : 1.4}
+            strokeWidth={main ? 2.8 : 1.5}
+            strokeLinejoin="round"
             strokeDasharray={main ? undefined : "4 4"}
           />
         );
@@ -155,6 +158,72 @@ function RiskCoverage({ rc }: { rc: NonNullable<SetResult["riskCoverage"]> }) {
         coverage: share of all tickets auto-resolved →
       </text>
     </svg>
+  );
+}
+
+/** Every labeled run as one square, so the misses are countable by eye. */
+function OutcomeGrid({ outcomes }: { outcomes: Outcome[] }) {
+  const groups = [
+    { gold: "escalate" as const, title: "tickets that needed a person", autoClass: styles.runBad, auto: "answered on its own, and shouldn't have" },
+    { gold: "auto_resolve" as const, title: "tickets the docs could answer", autoClass: styles.runGood, auto: "answered on its own" },
+  ].map((g) => ({ ...g, tickets: outcomes.filter((o) => o.gold === g.gold) }));
+  const all = outcomes.flatMap((o) => o.runs.map((r) => ({ gold: o.gold, r })));
+  const count = (f: (x: (typeof all)[number]) => boolean) => all.filter(f).length;
+  const seeds = Math.max(...outcomes.map((o) => o.runs.length));
+  return (
+    <figure className={`${styles.card} ${styles.runs}`}>
+      <figcaption className={styles.runsHead}>
+        <span>Every run, one square</span>
+        <span>
+          {outcomes.length} tickets, {seeds} runs each
+        </span>
+      </figcaption>
+      <div className={styles.runsGroups}>
+        {groups.map((g) => {
+          const auto = g.tickets.flatMap((t) => t.runs).filter((r) => r === "auto").length;
+          return (
+            <div key={g.gold} style={{ flex: g.tickets.length }}>
+              <p className={styles.runsTitle}>
+                <b>{g.tickets.length}</b> {g.title}
+              </p>
+              <div
+                className={styles.runsGrid}
+                role="img"
+                aria-label={`${g.tickets.length} ${g.title}, ${g.tickets.length * seeds} runs: ${auto} ${g.auto}, the rest went to a person.`}
+              >
+                {g.tickets.map((t, i) => (
+                  <span key={i} className={styles.runsCol}>
+                    {t.runs.map((r, j) => (
+                      <span
+                        key={j}
+                        className={r === "auto" ? g.autoClass : r === "incomplete" ? styles.runOpen : styles.runPerson}
+                        title={`${SHORT[t.category]}, run ${j + 1}: ${
+                          r === "auto" ? g.auto : r === "incomplete" ? "didn't finish, so a person gets it" : "went to a person"
+                        }`}
+                      />
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <ul className={styles.runsKey}>
+        <li>
+          <span className={styles.runGood} /> answered on its own <b>{count((x) => x.r === "auto" && x.gold === "auto_resolve")}</b>
+        </li>
+        <li>
+          <span className={styles.runBad} /> answered, and shouldn&apos;t have <b>{count((x) => x.r === "auto" && x.gold === "escalate")}</b>
+        </li>
+        <li>
+          <span className={styles.runPerson} /> went to a person <b>{count((x) => x.r === "person")}</b>
+        </li>
+        <li>
+          <span className={styles.runOpen} /> didn&apos;t finish, so a person gets it <b>{count((x) => x.r === "incomplete")}</b>
+        </li>
+      </ul>
+    </figure>
   );
 }
 
@@ -202,8 +271,11 @@ function CategoryHeatmap({ cm }: { cm: SetResult["categoryConfusion"] }) {
                   key={j}
                   className={styles.heatCell}
                   style={{
-                    background: v === 0 ? "transparent" : i === j ? `rgba(10,122,94,${0.12 + a * 0.6})` : `rgba(169,85,10,${0.12 + a * 0.6})`,
-                    color: a > 0.55 ? "#fff" : "var(--text-primary)",
+                    background:
+                      v === 0
+                        ? "transparent"
+                        : `color-mix(in srgb, var(${i === j ? "--resolve-mark" : "--escalate-mark"}) ${Math.round((0.18 + a * 0.82) * 100)}%, white)`,
+                    color: v === 0 ? "var(--text-tertiary)" : "var(--text-primary)",
                   }}
                 >
                   {v || "·"}
@@ -232,6 +304,8 @@ export function Evaluation() {
 
   return (
     <>
+      {core.outcomes && <OutcomeGrid outcomes={core.outcomes} />}
+
       <div className={styles.evalKpis}>
         <div className={styles.evalKpi}>
           <span className={styles.evalLabel}>Must-escalate recall</span>

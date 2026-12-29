@@ -9,7 +9,7 @@ function Check() {
   return (
     <span className={styles.check} aria-hidden="true">
       <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
-        <path d="M2 5.2 4.1 7.2 8 3" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M2 5.2 4.1 7.2 8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );
@@ -79,11 +79,11 @@ export function ToolsDiagram() {
         <path
           d={`M ${agent.x} ${agent.y - 13} l 11 6.5 v 13 l -11 6.5 l -11 -6.5 v -13 z`}
           fill="none"
-          stroke="var(--resolve-tint)"
+          stroke="var(--lime)"
           strokeWidth="1.4"
           strokeLinejoin="round"
         />
-        <circle cx={agent.x} cy={agent.y} r="3.5" fill="var(--resolve-tint)" />
+        <circle cx={agent.x} cy={agent.y} r="3.5" fill="var(--lime)" />
         <text x={agent.x} y={agent.y + 46} textAnchor="middle" className={styles.dSub}>
           agent · ≤ 8 turns
         </text>
@@ -184,9 +184,9 @@ export function ArchitectureDiagram() {
       aria-label="Architecture: public docs are chunked, embedded and stored in pgvector. A ticket enters the agent orchestrator, which calls four tools and submits a resolution. A rules-based routing engine sends it to auto-resolve or the human review queue. Every tool call is logged and reviews feed the dashboard."
     >
       {/* lane labels */}
-      <text x="0" y="28" className={styles.aLane}>INGEST · ONE-OFF</text>
-      <text x="0" y="178" className={styles.aLane}>AGENT · PER TICKET</text>
-      <text x="0" y="388" className={styles.aLane}>AUDIT + REVIEW</text>
+      <text x="0" y="28" className={styles.aLane}>Ingest, one-off</text>
+      <text x="0" y="178" className={styles.aLane}>Agent, per ticket</text>
+      <text x="0" y="388" className={styles.aLane}>Audit and review</text>
       <line x1="0" x2="1100" y1="150" y2="150" className={styles.planeGrid} />
       <line x1="0" x2="1100" y1="360" y2="360" className={styles.planeGrid} />
 
@@ -235,7 +235,7 @@ export function ArchitectureDiagram() {
       <path d="M 606 250 L 650 250" className={styles.aEdge} />
       <rect x="650" y="222" width="176" height="56" rx="10" className={styles.aBox} />
       <text x="666" y="245" className={styles.aT}>submit_resolution</text>
-      <text x="666" y="262" className={styles.aS}>category · scores · cites</text>
+      <text x="666" y="262" className={styles.aS}>category, scores</text>
       <path d="M 826 250 L 862 250" className={styles.aEdgeFlow} />
       <rect x="862" y="216" width="104" height="68" rx="12" className={styles.aBoxKey} />
       <text x="878" y="244" className={styles.aTInv}>Router</text>

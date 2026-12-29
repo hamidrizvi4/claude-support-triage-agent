@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "generatedAt": "2026-11-26T03:32:29.555Z",
+  "generatedAt": "2026-12-29T09:37:31.844Z",
   "seeds": [
     1,
     2,
@@ -2520,6 +2520,368 @@
             }
           ]
         },
+        "outcomes": [
+          {
+            "gold": "escalate",
+            "category": "technical_api_error",
+            "runs": [
+              "person",
+              "person",
+              "auto"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "technical_api_error",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "incomplete",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "billing",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "security_abuse",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "security_abuse",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "security_abuse",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "security_abuse",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "security_abuse",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "sales_enterprise",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "sales_enterprise",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "sales_enterprise",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "sales_enterprise",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "auto",
+              "person",
+              "auto"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "auto",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "person",
+              "auto"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "escalate",
+            "category": "bug_report",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "auto",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "auto",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "auto",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "incomplete",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "incomplete",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "incomplete",
+              "auto",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "technical_api_error",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "auto",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "auto",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "auto",
+              "person",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "auto",
+              "person",
+              "incomplete"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "incomplete",
+              "auto",
+              "auto"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "incomplete",
+              "auto",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "person",
+              "auto",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          },
+          {
+            "gold": "auto_resolve",
+            "category": "feature_question",
+            "runs": [
+              "person",
+              "person",
+              "person"
+            ]
+          }
+        ],
         "cost": {
           "total": 0.19,
           "perTicket": 0.0015861375500000007
