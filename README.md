@@ -24,6 +24,13 @@ difference, answer the first tier on its own with citations, and route the
 second tier to a human with enough context that the human doesn't have to
 start from zero?
 
+## The film
+
+[![38-second film: why the model doesn't decide, how a ticket is scored and routed, the review queue, and the results](docs/screenshots/film.webp)](public/landing/film.mp4)
+
+*38 seconds, no sound. Click it for the full-quality video, or watch it on the
+[live site](https://agenttriage.vercel.app/#film).*
+
 ## Screenshots
 
 ![Review queue walkthrough — filter, j/k navigation, ticket drawer with reasoning trace and confidence breakdown, approve](public/landing/queue-walkthrough.gif)

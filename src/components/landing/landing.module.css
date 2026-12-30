@@ -3472,3 +3472,72 @@
     min-height: 990px;
   }
 }
+
+/* ── Film ── */
+
+.film {
+  position: relative;
+  margin-top: var(--space-12);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--border), 0 30px 60px -36px rgba(11, 12, 10, 0.28);
+  overflow: hidden;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.filmPlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filmPlay span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: #0b0c0a;
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform 160ms ease;
+}
+
+.filmPlay svg {
+  color: var(--lime);
+}
+
+.filmPlay small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.filmPlay:focus-visible {
+  outline: 3px solid #0b0c0a;
+  outline-offset: -6px;
+  border-radius: var(--radius-lg);
+}
+
+.filmPlay:active span {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filmPlay:hover span {
+    transform: scale(1.04);
+  }
+}
