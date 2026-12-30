@@ -279,7 +279,9 @@ data, which a plain spline would). Self-test: `npm run test:curve`.
 **Intro page.** White, black ink, one lime. `Beam.tsx` draws the stream on a
 viewport-sized fixed canvas; each section's `<BeamStop x phoneX y spread>` is a
 waypoint, so moving a section moves the light. It is sharp in the hero and the
-closing cards, blurred (and drawn at low resolution) behind anything you read.
+closing cards, soft behind anything you read. The soft one is a second,
+quarter-size canvas shrunk and enlarged again. Don't replace it with a CSS
+`filter: blur()`: re-filtering the screen every frame halved the scroll rate.
 One phrase per heading is `<i>`, set in Instrument Serif. `HeroTriage.tsx` is
 the run as a node graph, with the verdict still computed by `route()`.
 `Plate.tsx` is the lime panel that opens out of the logo. `Intro.tsx` is the
@@ -295,6 +297,13 @@ once-per-session ring loader. Everything has a `prefers-reduced-motion` path.
   `queue-walkthrough.gif` (README) were recorded from the real UI against a
   local copy of the synthetic data, never the live database, because the
   recording approves a ticket. Re-record if the queue, drawer or dashboard changes.
+
+- **SEO:** `src/lib/site.ts` holds the public URL; change it there if the domain
+  changes (canonical, sitemap, share card, JSON-LD all read it). `/queue` and
+  `/dashboard` are `noindex` because any visitor can change that data. Google
+  fonts are self-hosted with `next/font`; General Sans is still a Fontshare link.
+- Anything that loops on the intro page animates `transform`/`opacity` only, and
+  must not change the page's height: the stream is routed from section positions.
 
 ### Day 3 — shared data layer
 `src/lib/data/{types,queries}.ts` is the single place a raw row becomes a

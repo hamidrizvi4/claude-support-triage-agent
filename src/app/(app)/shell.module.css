@@ -6,7 +6,7 @@
   --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   /* Code and payloads only. Scores and counts use the UI face. */
-  --font-mono: ui-monospace, "SF Mono", "Martian Mono", monospace;
+  --font-mono: ui-monospace, "SF Mono", var(--font-martian), monospace;
 
   --canvas: #f5f5f7;
   --surface: #ffffff;

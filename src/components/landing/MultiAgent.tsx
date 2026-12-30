@@ -511,7 +511,7 @@ export function MultiAgent() {
       </div>
 
       <div className={styles.method}>
-        <h4>Methodology</h4>
+        <h3>Methodology</h3>
         <ul className={styles.methodList}>
           <li>
             <b>Checker:</b>{" "}scored on the main evaluation&apos;s recorded runs. It needs only the ticket and the proposed route, so

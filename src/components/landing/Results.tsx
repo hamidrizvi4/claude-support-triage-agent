@@ -172,7 +172,7 @@ export function Results() {
           A finished run that escalates is fine. An unfinished one costs a reviewer the draft.
         </p>
         <div className={styles.method}>
-          <h4>Methodology</h4>
+          <h3>Methodology</h3>
           <ul className={styles.methodList}>
             <li>
               <b>Dataset:</b> {summary.dataset.core} synthetic, LLM-generated tickets with hand-written gold routes. None are scraped

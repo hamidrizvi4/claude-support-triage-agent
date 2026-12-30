@@ -447,7 +447,7 @@ export function Evaluation() {
       </div>
 
       <div className={styles.method}>
-        <h4>Methodology</h4>
+        <h3>Methodology</h3>
         <ul className={styles.methodList}>
           <li>
             <b>Labels:</b> all {summary.dataset.core} tickets hand-labeled with a gold category and route (
