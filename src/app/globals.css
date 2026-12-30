@@ -3,7 +3,7 @@
 
   /* Fonts — loaded via CDN <link> in layout.tsx */
   --font-ui: 'General Sans', system-ui, sans-serif;
-  --font-mono: 'Martian Mono', ui-monospace, monospace;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
 
   /* Surfaces — light canvas, opaque white for data-bearing surfaces (tables,
      rows) per the restrained-glass call: legibility never rides on blur. */

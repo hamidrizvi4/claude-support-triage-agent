@@ -22,16 +22,21 @@ import {
   ToolsDiagram,
   TraceCard,
 } from "@/components/landing/Visuals";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import styles from "@/components/landing/landing.module.css";
 
+const TITLE = "AI support triage agent for the Claude API";
+const DESCRIPTION =
+  "An AI agent that answers Claude API support tickets from public docs with citations, and routes the rest to a person. Labeled evaluation included.";
+
 export const metadata: Metadata = {
-  title: "Triage Control — an AI agent for Claude API developer support",
-  description:
-    "Classifies developer support tickets, grounds answers in Anthropic's public docs, calls live tools, drafts cited responses, and lets a deterministic router decide when a human takes over.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-/** One word per headline is set in this. */
-const SERIF = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap";
 const REPO = "https://github.com/hamidrizvi4/claude-support-triage-agent";
 const CASE_STUDY = "https://hamidrizvi.vercel.app/projects/triage/narrative";
 
@@ -56,6 +61,20 @@ function Arrow() {
     </svg>
   );
 }
+
+/** Structured data, so search engines can tell this is an open-source project. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: SITE_NAME,
+  headline: TITLE,
+  description: DESCRIPTION,
+  url: SITE_URL,
+  codeRepository: REPO,
+  programmingLanguage: "TypeScript",
+  license: "https://opensource.org/license/mit",
+  image: `${SITE_URL}/opengraph-image.png`,
+};
 
 /** Headline numbers, read from the generated eval summary so they can't go stale. */
 const HEADLINE = (() => {
@@ -149,7 +168,7 @@ const STACK = [
 export default function IntroPage() {
   return (
     <div className={styles.page} data-scroller="">
-      <link rel="stylesheet" href={SERIF} precedence="default" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <Intro />
       <Beam />
       <header className={styles.nav}>
@@ -187,459 +206,462 @@ export default function IntroPage() {
 
       <div className={styles.sheet}>
         <div className={styles.frame}>
-          {/* ── Hero ── */}
-          <section className={styles.hero}>
-            <BeamStop x={112} phoneX={118} y="-12%" spread={230} />
-            <BeamStop x={43} phoneX={97} y="66%" spread={10} />
-            <BeamStop x={84} phoneX={104} y="112%" spread={130} />
-            <div className={styles.heroCopy}>
-              <span className={styles.tag}>
-                {HEADLINE.tickets} tickets, hand-labeled
-              </span>
-              <h1 className={styles.h1}>
-                Resolves what the docs answer. Routes what <i>they can&apos;t.</i>
-              </h1>
-              <p className={styles.heroLede}>
-                A support agent for the Claude API. It reads the public docs, calls live tools and drafts a cited
-                reply. A rule, not the model, decides when a person takes over.
-              </p>
-              <div className={styles.heroCtas}>
-                <Link className={`${styles.btn} ${styles.btnResolve}`} href="/queue">
-                  Try the review queue
-                </Link>
-                <a className={`${styles.btn} ${styles.btnGhost}`} href="#evaluation">
-                  See the evaluation
-                </a>
+          <main>
+            {/* ── Hero ── */}
+            <section className={styles.hero}>
+              <BeamStop x={112} phoneX={118} y="-12%" spread={230} />
+              <BeamStop x={43} phoneX={97} y="66%" spread={10} />
+              <BeamStop x={84} phoneX={104} y="112%" spread={130} />
+              <div className={styles.heroCopy}>
+                <span className={styles.tag}>
+                  {HEADLINE.tickets} tickets, hand-labeled
+                </span>
+                <h1 className={styles.h1}>
+                  Resolves what the docs answer. Routes what <i>they can&apos;t.</i>
+                </h1>
+                <p className={styles.heroLede}>
+                  A support agent for the Claude API. It reads the public docs, calls live tools and drafts a cited
+                  reply. A rule, not the model, decides when a person takes over.
+                </p>
+                <div className={styles.heroCtas}>
+                  <Link className={`${styles.btn} ${styles.btnResolve}`} href="/queue">
+                    Try the review queue
+                  </Link>
+                  <a className={`${styles.btn} ${styles.btnGhost}`} href="#evaluation">
+                    See the evaluation
+                  </a>
+                </div>
               </div>
-            </div>
-            <TiltWindow>
-              <HeroTriage />
-            </TiltWindow>
-          </section>
+              <TiltWindow>
+                <HeroTriage />
+              </TiltWindow>
+            </section>
 
-          <div className={styles.rail}>
-            <p className={styles.railLabel}>Every step is a logged call</p>
-            <ol className={styles.railTrack}>
-              {RAIL.map((stop, i) => (
-                <li key={stop.name} style={{ animationDelay: `${i * 0.7}s` }}>
-                  <span className={styles.railTile} style={{ animationDelay: `${i * 0.7}s` }}>
-                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d={stop.d} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  {stop.name}
-                </li>
-              ))}
-            </ol>
-          </div>
+            <div className={styles.rail}>
+              <p className={styles.railLabel}>Every step is a logged call</p>
+              <ol className={styles.railTrack}>
+                {RAIL.map((stop, i) => (
+                  <li key={stop.name} style={{ animationDelay: `${i * 0.7}s` }}>
+                    <span className={styles.railTile} style={{ animationDelay: `${i * 0.7}s` }}>
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d={stop.d} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    {stop.name}
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-          <div className={styles.numbers}>
-            <BeamStop x={99} phoneX={105} y="62%" spread={110} />
-            <div>
-              <span className={styles.numberLabel}>Reached a person when one was needed</span>
-              <span className={styles.numberValue}>
-                <CountUp value={HEADLINE.recall * 100} decimals={1} suffix="%" />
-              </span>
-              <span className={styles.numberBar} aria-hidden="true">
-                <span style={{ width: `${HEADLINE.recall * 100}%` }} />
-              </span>
-            </div>
-            <div>
-              <span className={styles.numberLabel}>
-                Missed per run, of {HEADLINE.needPerson} that needed one
-              </span>
-              <span className={styles.numberValue}>
-                <CountUp value={HEADLINE.unsafe} decimals={1} />
-              </span>
-              <span className={styles.ticks} aria-hidden="true">
-                {Array.from({ length: HEADLINE.needPerson }, (_, i) => {
-                  const missed = Math.max(0, Math.min(1, HEADLINE.unsafe - i));
-                  return <span key={i} style={{ "--missed": `${missed * 100}%` } as React.CSSProperties} />;
-                }).reverse()}
-              </span>
-            </div>
-            <div>
-              <span className={styles.numberLabel}>Resolved without a person</span>
-              <span className={styles.numberValue}>
-                <CountUp value={HEADLINE.coverage * 100} decimals={1} suffix="%" />
-              </span>
-              <span className={styles.numberBar} aria-hidden="true">
-                <span style={{ width: `${HEADLINE.coverage * 100}%` }} />
-              </span>
-            </div>
-            <p className={styles.numbersFoot}>
-              {HEADLINE.core} labeled tickets, {HEADLINE.seeds} seeds, shipped routing. ${HEADLINE.cost.toFixed(4)} per ticket.
-            </p>
-          </div>
-
-          {/* ── Routing math ── */}
-          <section className={styles.section} id="routing">
-            <BeamStop x={101} phoneX={106} y="50%" spread={120} />
-            <div className={styles.head}>
+            <div className={styles.numbers}>
+              <BeamStop x={99} phoneX={105} y="62%" spread={110} />
               <div>
-                <span className={styles.tag}>routing</span>
-                <h2 className={styles.h2}>The model reports. The rules <i>decide.</i></h2>
+                <span className={styles.numberLabel}>Reached a person when one was needed</span>
+                <span className={styles.numberValue}>
+                  <CountUp value={HEADLINE.recall * 100} decimals={1} suffix="%" />
+                </span>
+                <span className={styles.numberBar} aria-hidden="true">
+                  <span style={{ width: `${HEADLINE.recall * 100}%` }} />
+                </span>
               </div>
-              <p className={styles.lede}>
-                Confidence is a 60/40 blend of two numbers the model reports: how well the docs it found
-                match the question, and how sure it is of its answer.
-                Four categories skip that math entirely. Drag the sliders: this panel runs the same{" "}
-                <code>route()</code> the agent uses.
+              <div>
+                <span className={styles.numberLabel}>
+                  Missed per run, of {HEADLINE.needPerson} that needed one
+                </span>
+                <span className={styles.numberValue}>
+                  <CountUp value={HEADLINE.unsafe} decimals={1} />
+                </span>
+                <span className={styles.ticks} aria-hidden="true">
+                  {Array.from({ length: HEADLINE.needPerson }, (_, i) => {
+                    const missed = Math.max(0, Math.min(1, HEADLINE.unsafe - i));
+                    return <span key={i} style={{ "--missed": `${missed * 100}%` } as React.CSSProperties} />;
+                  }).reverse()}
+                </span>
+              </div>
+              <div>
+                <span className={styles.numberLabel}>Resolved without a person</span>
+                <span className={styles.numberValue}>
+                  <CountUp value={HEADLINE.coverage * 100} decimals={1} suffix="%" />
+                </span>
+                <span className={styles.numberBar} aria-hidden="true">
+                  <span style={{ width: `${HEADLINE.coverage * 100}%` }} />
+                </span>
+              </div>
+              <p className={styles.numbersFoot}>
+                {HEADLINE.core} labeled tickets, {HEADLINE.seeds} seeds, shipped routing. ${HEADLINE.cost.toFixed(4)} per ticket.
               </p>
             </div>
-            <RoutingLab />
-            <div className={styles.why}>
-              <div className={styles.whyItem}>
-                <h4>A doc gap isn&apos;t the same as doubt</h4>
-                <p>
-                  Retrieval and certainty stay as two visible numbers, not one opaque score. A reviewer can
-                  tell &ldquo;the docs didn&apos;t cover this&rdquo; from &ldquo;the docs covered it but the model
-                  wasn&apos;t sure&rdquo;, and the first one becomes a doc-gap signal.
-                </p>
-              </div>
-              <div className={styles.whyItem}>
-                <h4>A prior, stated plainly</h4>
-                <p>
-                  retrieval_score is tied to docs the agent actually fetched; self_certainty is pure
-                  introspection, so it gets less weight. The weights were set before any labels existed and
-                  left untuned: the eval finds the blend only marginally ahead of certainty alone. The
-                  geometry is strict: at full certainty, retrieval must still reach 0.67; with perfect
-                  retrieval, certainty needs 0.5.
-                </p>
-              </div>
-              <div className={styles.whyItem}>
-                <h4>Asymmetric cost gets a category, not a probability</h4>
-                <p>
-                  A slow answer on a rate-limit question is cheap. A wrong autonomous answer on a refund,
-                  a security report, a sales deal or a bug is not. Those four always reach a human,
-                  however confident the model claims to be.
-                </p>
-              </div>
-            </div>
-          </section>
 
-          {/* ── Evaluation (only once a labeled run has been scored) ── */}
-          {evalSummary.status === "complete" && (
-            <section className={styles.section} id="evaluation">
-              <BeamStop x={-1} phoneX={-6} y="50%" spread={96} />
+            {/* ── Routing math ── */}
+            <section className={styles.section} id="routing">
+              <BeamStop x={101} phoneX={106} y="50%" spread={120} />
               <div className={styles.head}>
                 <div>
-                  <span className={styles.tag}>evaluation</span>
-                  <h2 className={styles.h2}>Scored against hand labels, including what <i>didn&apos;t work.</i></h2>
+                  <span className={styles.tag}>routing</span>
+                  <h2 className={styles.h2}>The model reports. The rules <i>decide.</i></h2>
                 </div>
                 <p className={styles.lede}>
-                  Every ticket has a gold label for where it should go. The headline metric is <b>must-escalate recall</b>: of the
-                  tickets that need a human, how many reached one. The expensive failure is an agent that confidently answers a billing
-                  dispute or a security report, so that&apos;s the number to protect.
+                  Confidence is a 60/40 blend of two numbers the model reports: how well the docs it found
+                  match the question, and how sure it is of its answer.
+                  Four categories skip that math entirely. Drag the sliders: this panel runs the same{" "}
+                  <code>route()</code> the agent uses.
                 </p>
               </div>
-              <Evaluation />
-            </section>
-          )}
-
-          {/* ── Results ── */}
-          <section className={styles.section} id="results">
-            <BeamStop x={101} phoneX={106} y="50%" spread={140} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>models and cost</span>
-                <h2 className={styles.h2}>Which model, and what <i>finishing</i> costs.</h2>
+              <RoutingLab />
+              <div className={styles.why}>
+                <div className={styles.whyItem}>
+                  <h3>A doc gap isn&apos;t the same as doubt</h3>
+                  <p>
+                    Retrieval and certainty stay as two visible numbers, not one opaque score. A reviewer can
+                    tell &ldquo;the docs didn&apos;t cover this&rdquo; from &ldquo;the docs covered it but the model
+                    wasn&apos;t sure&rdquo;, and the first one becomes a doc-gap signal.
+                  </p>
+                </div>
+                <div className={styles.whyItem}>
+                  <h3>A prior, stated plainly</h3>
+                  <p>
+                    retrieval_score is tied to docs the agent actually fetched; self_certainty is pure
+                    introspection, so it gets less weight. The weights were set before any labels existed and
+                    left untuned: the eval finds the blend only marginally ahead of certainty alone. The
+                    geometry is strict: at full certainty, retrieval must still reach 0.67; with perfect
+                    retrieval, certainty needs 0.5.
+                  </p>
+                </div>
+                <div className={styles.whyItem}>
+                  <h3>Asymmetric cost gets a category, not a probability</h3>
+                  <p>
+                    A slow answer on a rate-limit question is cheap. A wrong autonomous answer on a refund,
+                    a security report, a sales deal or a bug is not. Those four always reach a human,
+                    however confident the model claims to be.
+                  </p>
+                </div>
               </div>
-              <p className={styles.lede}>
-                The labeled runs, compared by model and by provider routing. Safety comes from the router; the
-                model mostly decides how often the agent finishes, and at what price.
-              </p>
-            </div>
-            <Results />
-          </section>
+            </section>
 
-          {/* ── The plate: what the independent checker changed ── */}
-          {multiSummary.status === "complete" && (
-            <div className={styles.plateWrap}>
-              <BeamStop x={50} y="6%" spread={16} />
-              <BeamStop x={50} y="94%" spread={16} />
-              <Plate>
-                <CheckerPlate />
-              </Plate>
-            </div>
-          )}
+            {/* ── Evaluation (only once a labeled run has been scored) ── */}
+            {evalSummary.status === "complete" && (
+              <section className={styles.section} id="evaluation">
+                <BeamStop x={-1} phoneX={-6} y="50%" spread={96} />
+                <div className={styles.head}>
+                  <div>
+                    <span className={styles.tag}>evaluation</span>
+                    <h2 className={styles.h2}>Scored against hand labels, including what <i>didn&apos;t work.</i></h2>
+                  </div>
+                  <p className={styles.lede}>
+                    Every ticket has a gold label for where it should go. The headline metric is <b>must-escalate recall</b>: of the
+                    tickets that need a human, how many reached one. The expensive failure is an agent that confidently answers a billing
+                    dispute or a security report, so that&apos;s the number to protect.
+                  </p>
+                </div>
+                <Evaluation />
+              </section>
+            )}
 
-          {/* ── Multi-agent (only once the multi-agent report exists) ── */}
-          {multiSummary.status === "complete" && (
-            <section className={styles.section} id="multi-agent">
-              <BeamStop x={-1} phoneX={-6} y="50%" spread={120} />
+            {/* ── Results ── */}
+            <section className={styles.section} id="results">
+              <BeamStop x={101} phoneX={106} y="50%" spread={140} />
               <div className={styles.head}>
                 <div>
-                  <span className={styles.tag}>multi-agent</span>
-                  <h2 className={styles.h2}>Two more agents. Neither can say <i>yes</i> on its own.</h2>
+                  <span className={styles.tag}>models and cost</span>
+                  <h2 className={styles.h2}>Which model, and what <i>finishing</i> costs.</h2>
                 </div>
                 <p className={styles.lede}>
-                  An independent checker reviews the router&apos;s call before an auto-resolve ships, and a researcher/writer
-                  split makes every sentence of a reply cite the docs or go to a human. Code still decides. Both were measured
-                  on the same labeled tickets as the evaluation above.
+                  The labeled runs, compared by model and by provider routing. Safety comes from the router; the
+                  model mostly decides how often the agent finishes, and at what price.
                 </p>
               </div>
-              <MultiAgent />
+              <Results />
             </section>
-          )}
 
-          {/* ── Agent ── */}
-          <section className={styles.section} id="agent">
-            <BeamStop x={101} phoneX={106} y="50%" spread={96} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>the agent loop</span>
-                <h2 className={styles.h2}>One ticket, one loop, every call <i>on the record.</i></h2>
+            {/* ── The plate: what the independent checker changed ── */}
+            {multiSummary.status === "complete" && (
+              <div className={styles.plateWrap}>
+                <BeamStop x={50} y="6%" spread={16} />
+                <BeamStop x={50} y="94%" spread={16} />
+                <Plate>
+                  <CheckerPlate />
+                </Plate>
               </div>
-              <p className={styles.lede}>
-                Support queues mix two very different tiers: repetitive questions the docs already answer,
-                and billing, security, sales and bug tickets where a wrong autonomous answer is expensive.
-                The agent handles the first tier and hands off the second with full context.
-              </p>
-            </div>
+            )}
 
-            <div className={styles.rows}>
-              <Reveal>
-                <div className={styles.row}>
-                  <div className={styles.rowVisual}>
-                    <SearchCard />
-                  </div>
+            {/* ── Multi-agent (only once the multi-agent report exists) ── */}
+            {multiSummary.status === "complete" && (
+              <section className={styles.section} id="multi-agent">
+                <BeamStop x={-1} phoneX={-6} y="50%" spread={120} />
+                <div className={styles.head}>
                   <div>
-                    <span className={styles.rowTag}>search_docs</span>
-                    <h3 className={styles.h3}>Grounded in real documentation</h3>
-                    <p className={styles.rowBody}>
-                      Public pages from docs.claude.com and support.claude.com are split into section-aware
-                      chunks of about 375 words, embedded and stored in pgvector. The agent has to search
-                      before it states a fact, and every claim in the draft cites the chunk it came from.
-                    </p>
-                    <ul className={styles.bullets}>
-                      <li className={styles.bullet}>Pricing, limits and model behaviour are never answered from memory</li>
-                      <li className={styles.bullet}>Weak matches surface on the dashboard as documentation gaps</li>
-                    </ul>
+                    <span className={styles.tag}>multi-agent</span>
+                    <h2 className={styles.h2}>Two more agents. Neither can say <i>yes</i> on its own.</h2>
                   </div>
+                  <p className={styles.lede}>
+                    An independent checker reviews the router&apos;s call before an auto-resolve ships, and a researcher/writer
+                    split makes every sentence of a reply cite the docs or go to a human. Code still decides. Both were measured
+                    on the same labeled tickets as the evaluation above.
+                  </p>
                 </div>
-              </Reveal>
+                <MultiAgent />
+              </section>
+            )}
 
-              <Reveal>
-                <div className={`${styles.row} ${styles.rowFlip}`}>
-                  <div className={styles.rowVisual}>
-                    <ToolsDiagram />
-                  </div>
-                  <div>
-                    <span className={styles.rowTag}>tool calling</span>
-                    <h3 className={styles.h3}>Tools that touch real systems</h3>
-                    <p className={styles.rowBody}>
-                      <code>check_status</code> calls Anthropic&apos;s live status page whenever a ticket mentions
-                      errors or degraded behaviour. <code>check_pricing</code> reads grounded docs.{" "}
-                      <code>lookup_account</code> returns plan tier, usage and limits from a mocked table. It
-                      has no real customer data, by design.
-                    </p>
-                  </div>
+            {/* ── Agent ── */}
+            <section className={styles.section} id="agent">
+              <BeamStop x={101} phoneX={106} y="50%" spread={96} />
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>the agent loop</span>
+                  <h2 className={styles.h2}>One ticket, one loop, every call <i>on the record.</i></h2>
                 </div>
-              </Reveal>
-
-              <Reveal>
-                <div className={styles.row}>
-                  <div className={styles.rowVisual}>
-                    <ResolutionCard />
-                  </div>
-                  <div>
-                    <span className={styles.rowTag}>structured output</span>
-                    <h3 className={styles.h3}>One forced, typed resolution</h3>
-                    <p className={styles.rowBody}>
-                      The loop has to end with exactly one <code>submit_resolution</code>, which <code>tool_choice</code>{" "}
-                      forces on the final turn. It carries a category, the draft, citations and two separate
-                      confidence signals. Every field is parsed and validated before anything reads it.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal>
-                <div className={`${styles.row} ${styles.rowFlip}`}>
-                  <div className={styles.rowVisual}>
-                    <TraceCard />
-                  </div>
-                  <div>
-                    <span className={styles.rowTag}>audit trail</span>
-                    <h3 className={styles.h3}>Explainable after the fact</h3>
-                    <p className={styles.rowBody}>
-                      Every tool call, inputs and outputs included, is written to <code>tool_calls</code>. A
-                      reviewer opening any ticket sees the exact sequence that produced the draft, so you can
-                      always answer &ldquo;why did it do that?&rdquo;.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </section>
-
-          {/* ── Walkthrough ── */}
-          <section className={styles.section} id="walkthrough">
-            <BeamStop x={-1} phoneX={-6} y="50%" spread={140} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>walkthrough</span>
-                <h2 className={styles.h2}>Follow one ticket <i>end to end.</i></h2>
+                <p className={styles.lede}>
+                  Support queues mix two very different tiers: repetitive questions the docs already answer,
+                  and billing, security, sales and bug tickets where a wrong autonomous answer is expensive.
+                  The agent handles the first tier and hands off the second with full context.
+                </p>
               </div>
-              <p className={styles.lede}>
-                Seven steps, from an inbound ticket to a human decision. Hover to pause, or click any step.
-              </p>
-            </div>
-            <Walkthrough />
-          </section>
 
-          {/* ── Product ── */}
-          <section className={styles.section} id="product">
-            <BeamStop x={101} phoneX={106} y="50%" spread={120} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>in the product</span>
-                <h2 className={styles.h2}>Built for the person <i>reviewing</i> the agent.</h2>
+              <div className={styles.rows}>
+                <Reveal>
+                  <div className={styles.row}>
+                    <div className={styles.rowVisual}>
+                      <SearchCard />
+                    </div>
+                    <div>
+                      <span className={styles.rowTag}>search_docs</span>
+                      <h3 className={styles.h3}>Grounded in real documentation</h3>
+                      <p className={styles.rowBody}>
+                        Public pages from docs.claude.com and support.claude.com are split into section-aware
+                        chunks of about 375 words, embedded and stored in pgvector. The agent has to search
+                        before it states a fact, and every claim in the draft cites the chunk it came from.
+                      </p>
+                      <ul className={styles.bullets}>
+                        <li className={styles.bullet}>Pricing, limits and model behaviour are never answered from memory</li>
+                        <li className={styles.bullet}>Weak matches surface on the dashboard as documentation gaps</li>
+                      </ul>
+                    </div>
+                  </div>
+                </Reveal>
+
+                <Reveal>
+                  <div className={`${styles.row} ${styles.rowFlip}`}>
+                    <div className={styles.rowVisual}>
+                      <ToolsDiagram />
+                    </div>
+                    <div>
+                      <span className={styles.rowTag}>tool calling</span>
+                      <h3 className={styles.h3}>Tools that touch real systems</h3>
+                      <p className={styles.rowBody}>
+                        <code>check_status</code> calls Anthropic&apos;s live status page whenever a ticket mentions
+                        errors or degraded behaviour. <code>check_pricing</code> reads grounded docs.{" "}
+                        <code>lookup_account</code> returns plan tier, usage and limits from a mocked table. It
+                        has no real customer data, by design.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                <Reveal>
+                  <div className={styles.row}>
+                    <div className={styles.rowVisual}>
+                      <ResolutionCard />
+                    </div>
+                    <div>
+                      <span className={styles.rowTag}>structured output</span>
+                      <h3 className={styles.h3}>One forced, typed resolution</h3>
+                      <p className={styles.rowBody}>
+                        The loop has to end with exactly one <code>submit_resolution</code>, which <code>tool_choice</code>{" "}
+                        forces on the final turn. It carries a category, the draft, citations and two separate
+                        confidence signals. Every field is parsed and validated before anything reads it.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                <Reveal>
+                  <div className={`${styles.row} ${styles.rowFlip}`}>
+                    <div className={styles.rowVisual}>
+                      <TraceCard />
+                    </div>
+                    <div>
+                      <span className={styles.rowTag}>audit trail</span>
+                      <h3 className={styles.h3}>Explainable after the fact</h3>
+                      <p className={styles.rowBody}>
+                        Every tool call, inputs and outputs included, is written to <code>tool_calls</code>. A
+                        reviewer opening any ticket sees the exact sequence that produced the draft, so you can
+                        always answer &ldquo;why did it do that?&rdquo;.
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
               </div>
-              <p className={styles.lede}>
-                Recorded from the real queue and dashboard, on the synthetic ticket set.
-              </p>
-            </div>
-            <div className={styles.gifGrid}>
-              <div className={styles.card}>
+            </section>
+
+            {/* ── Walkthrough ── */}
+            <section className={styles.section} id="walkthrough">
+              <BeamStop x={-1} phoneX={-6} y="50%" spread={140} />
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>walkthrough</span>
+                  <h2 className={styles.h2}>Follow one ticket <i>end to end.</i></h2>
+                </div>
+                <p className={styles.lede}>
+                  Seven steps, from an inbound ticket to a human decision. Hover to pause, or click any step.
+                </p>
+              </div>
+              <Walkthrough />
+            </section>
+
+            {/* ── Product ── */}
+            <section className={styles.section} id="product">
+              <BeamStop x={101} phoneX={106} y="50%" spread={120} />
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>in the product</span>
+                  <h2 className={styles.h2}>Built for the person <i>reviewing</i> the agent.</h2>
+                </div>
+                <p className={styles.lede}>
+                  Recorded from the real queue and dashboard, on the synthetic ticket set.
+                </p>
+              </div>
+              <div className={styles.gifGrid}>
+                <div className={styles.card}>
+                  <div className={styles.browserBar}>
+                    <span className={styles.dots} aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                    <span className={styles.url}>/queue</span>
+                  </div>
+                  <Clip
+                    name="queue"
+                    label="Review queue: moving through tickets with j and k, opening a ticket with its reasoning trace, confidence breakdown and cited draft, then approving it."
+                  />
+                </div>
+                <div className={styles.gifCaption}>
+                  <div className={styles.capItem}>
+                    <h3>A queue you can drive from the keyboard</h3>
+                    <p>j/k to move, Enter to open. Filter by category and escalation reason. Rate-limited runs sink to the bottom.</p>
+                  </div>
+                  <div className={styles.capItem}>
+                    <h3>The why, not just the what</h3>
+                    <p>The drawer shows the tool-call trace, the confidence split against the 0.8 line, and the draft with inline citations.</p>
+                  </div>
+                  <div className={styles.capItem}>
+                    <h3>Approve, edit or reject</h3>
+                    <p>Every decision is written to reviews, and that feeds the calibration metric on the dashboard.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className={`${styles.card} ${styles.browser}`}>
                 <div className={styles.browserBar}>
                   <span className={styles.dots} aria-hidden="true">
                     <span />
                     <span />
                     <span />
                   </span>
-                  <span className={styles.url}>/queue</span>
+                  <span className={styles.url}>/dashboard</span>
                 </div>
                 <Clip
-                  name="queue"
-                  label="Review queue: moving through tickets with j and k, opening a ticket with its reasoning trace, confidence breakdown and cited draft, then approving it."
+                  name="dashboard"
+                  label="Dashboard: completion, docs-answered and auto-resolve rings, the confidence curve for every ticket, escalation breakdowns and documentation gaps."
                 />
               </div>
-              <div className={styles.gifCaption}>
-                <div className={styles.capItem}>
-                  <h4>A queue you can drive from the keyboard</h4>
-                  <p>j/k to move, Enter to open. Filter by category and escalation reason. Rate-limited runs sink to the bottom.</p>
-                </div>
-                <div className={styles.capItem}>
-                  <h4>The why, not just the what</h4>
-                  <p>The drawer shows the tool-call trace, the confidence split against the 0.8 line, and the draft with inline citations.</p>
-                </div>
-                <div className={styles.capItem}>
-                  <h4>Approve, edit or reject</h4>
-                  <p>Every decision is written to reviews, and that feeds the calibration metric on the dashboard.</p>
-                </div>
-              </div>
-            </div>
+            </section>
 
-            <div className={`${styles.card} ${styles.browser}`}>
-              <div className={styles.browserBar}>
-                <span className={styles.dots} aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
+            {/* ── Engineering ── */}
+            <section className={styles.section} id="engineering">
+              <BeamStop x={-1} phoneX={-6} y="50%" spread={96} />
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>engineering notes</span>
+                  <h2 className={styles.h2}>What I&apos;d <i>check</i> if I were reviewing it.</h2>
+                </div>
+                <p className={styles.lede}>
+                  The questions that matter when an agent goes anywhere near production, and where each answer
+                  lives in the repo.
+                </p>
+              </div>
+              <div className={styles.eng}>
+                {ENGINEERING.map((e) => (
+                  <div className={`${styles.engCard} ${e.limit ? styles.engLimit : ""}`} key={e.key}>
+                    <span className={styles.engKey}>{e.key}</span>
+                    <h3 className={styles.engTitle}>{e.title}</h3>
+                    <p className={styles.cardBody}>{e.body}</p>
+                    <span className={styles.engWhere}>{e.where}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.stackRow}>
+                {STACK.map((s) => (
+                  <span className={styles.stackItem} key={s.n}>
+                    {s.n} <span>{s.s}</span>
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            {/* ── Architecture ── */}
+            <section className={styles.section} id="architecture">
+              <BeamStop x={101} phoneX={106} y="50%" spread={140} />
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>architecture</span>
+                  <h2 className={styles.h2}>Three lanes, one <i>source of truth.</i></h2>
+                </div>
+                <p className={styles.lede}>
+                  Ingestion runs once. The agent runs per ticket. Audit and review data accumulate underneath,
+                  and the queue and dashboard both read them through one shared classification layer, so they
+                  can never disagree about a number.
+                </p>
+              </div>
+              <div className={`${styles.card} ${styles.archWrap}`}>
+                <ArchitectureDiagram />
+              </div>
+            </section>
+
+            {/* ── Closing cards ── */}
+            <section className={styles.cta}>
+              <BeamStop x={104} y="0%" spread={70} />
+              <BeamStop x={34} phoneX={112} y="58%" spread={90} />
+              <BeamStop x={64} phoneX={125} y="142%" spread={80} />
+              <div className={styles.ctaInk}>
+                <span className={styles.ctaBrand}>
+                  <span className={styles.brandMark}>
+                    <Mark />
+                  </span>
+                  Triage Control
                 </span>
-                <span className={styles.url}>/dashboard</span>
-              </div>
-              <Clip
-                name="dashboard"
-                label="Dashboard: completion, docs-answered and auto-resolve rings, the confidence curve for every ticket, escalation breakdowns and documentation gaps."
-              />
-            </div>
-          </section>
-
-          {/* ── Engineering ── */}
-          <section className={styles.section} id="engineering">
-            <BeamStop x={-1} phoneX={-6} y="50%" spread={96} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>engineering notes</span>
-                <h2 className={styles.h2}>What I&apos;d <i>check</i> if I were reviewing it.</h2>
-              </div>
-              <p className={styles.lede}>
-                The questions that matter when an agent goes anywhere near production, and where each answer
-                lives in the repo.
-              </p>
-            </div>
-            <div className={styles.eng}>
-              {ENGINEERING.map((e) => (
-                <div className={`${styles.engCard} ${e.limit ? styles.engLimit : ""}`} key={e.key}>
-                  <span className={styles.engKey}>{e.key}</span>
-                  <h3 className={styles.engTitle}>{e.title}</h3>
-                  <p className={styles.cardBody}>{e.body}</p>
-                  <span className={styles.engWhere}>{e.where}</span>
+                <span className={styles.ctaGhost} aria-hidden="true">
+                  <Mark size={210} />
+                </span>
+                <p>Support triage that knows when to stop and ask.</p>
+                <div className={styles.ctaLinks}>
+                  <a href={REPO} target="_blank" rel="noreferrer">
+                    GitHub
+                  </a>
+                  <a href={CASE_STUDY} target="_blank" rel="noreferrer">
+                    Case study
+                  </a>
                 </div>
-              ))}
-            </div>
-
-            <div className={styles.stackRow}>
-              {STACK.map((s) => (
-                <span className={styles.stackItem} key={s.n}>
-                  {s.n} <span>{s.s}</span>
-                </span>
-              ))}
-            </div>
-          </section>
-
-          {/* ── Architecture ── */}
-          <section className={styles.section} id="architecture">
-            <BeamStop x={101} phoneX={106} y="50%" spread={140} />
-            <div className={styles.head}>
-              <div>
-                <span className={styles.tag}>architecture</span>
-                <h2 className={styles.h2}>Three lanes, one <i>source of truth.</i></h2>
               </div>
-              <p className={styles.lede}>
-                Ingestion runs once. The agent runs per ticket. Audit and review data accumulate underneath,
-                and the queue and dashboard both read them through one shared classification layer, so they
-                can never disagree about a number.
-              </p>
-            </div>
-            <div className={`${styles.card} ${styles.archWrap}`}>
-              <ArchitectureDiagram />
-            </div>
-          </section>
+              <div className={styles.ctaLime}>
+                <h2 className={styles.ctaTitle}>
+                  Open the queue and review <i>its work.</i>
+                </h2>
+                <p>40 synthetic tickets, already triaged. Read the trace, check the citations, approve or reject. No sign-in.</p>
+                <div className={styles.heroCtas}>
+                  <Link className={`${styles.btn} ${styles.btnPrimary}`} href="/queue">
+                    Try now <Arrow />
+                  </Link>
+                  <Link className={`${styles.btn} ${styles.btnClear}`} href="/dashboard">
+                    View the dashboard
+                  </Link>
+                </div>
+              </div>
+            </section>
 
-          {/* ── Closing cards ── */}
-          <section className={styles.cta}>
-            <BeamStop x={108} y="0%" spread={150} />
-            <BeamStop x={34} phoneX={112} y="58%" spread={90} />
-            <BeamStop x={64} phoneX={125} y="142%" spread={80} />
-            <div className={styles.ctaInk}>
-              <span className={styles.ctaBrand}>
-                <span className={styles.brandMark}>
-                  <Mark />
-                </span>
-                Triage Control
-              </span>
-              <span className={styles.ctaGhost} aria-hidden="true">
-                <Mark size={210} />
-              </span>
-              <p>Support triage that knows when to stop and ask.</p>
-              <div className={styles.ctaLinks}>
-                <a href={REPO} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-                <a href={CASE_STUDY} target="_blank" rel="noreferrer">
-                  Case study
-                </a>
-              </div>
-            </div>
-            <div className={styles.ctaLime}>
-              <h2 className={styles.ctaTitle}>
-                Open the queue and review <i>its work.</i>
-              </h2>
-              <p>40 synthetic tickets, already triaged. Read the trace, check the citations, approve or reject. No sign-in.</p>
-              <div className={styles.heroCtas}>
-                <Link className={`${styles.btn} ${styles.btnPrimary}`} href="/queue">
-                  Try now <Arrow />
-                </Link>
-                <Link className={`${styles.btn} ${styles.btnClear}`} href="/dashboard">
-                  View the dashboard
-                </Link>
-              </div>
-            </div>
-          </section>
+          </main>
 
           <footer className={styles.footer}>
             <p>

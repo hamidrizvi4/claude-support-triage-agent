@@ -1,0 +1,1 @@
+Triage Control: a support ticket moving through the agent as a node graph, beside the headline Resolves what the docs answer. Routes what they can't.

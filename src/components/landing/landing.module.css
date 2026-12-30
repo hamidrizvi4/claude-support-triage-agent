@@ -27,7 +27,7 @@
   --escalate-mark: #f59331;
   --escalate-tint: #fdeedc;
 
-  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -778,6 +778,7 @@
 
 /* A dot runs down the dotted line; each tile lights as it arrives. 7 × 0.7s. */
 .railTrack li {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -796,6 +797,7 @@
   border-top: 2px dotted rgba(11, 12, 10, 0.2);
 }
 
+/* Moves by transform, not `left`, so it never triggers layout. */
 .railTrack li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -811,6 +813,8 @@
 }
 
 .railTile {
+  position: relative;
+  z-index: 0;
   display: grid;
   place-items: center;
   width: 46px;
@@ -818,43 +822,46 @@
   border-radius: 14px;
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--border-strong);
-  color: var(--text-tertiary);
+  color: var(--ink);
+}
+
+.railTile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--lime);
+  box-shadow: 0 10px 26px -8px rgba(160, 208, 0, 0.9);
+  opacity: 0;
   animation: railTile 4.9s linear infinite;
+  animation-delay: inherit;
 }
 
 @keyframes railTile {
   0%,
   13% {
-    background: var(--lime);
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px transparent, 0 10px 26px -8px rgba(160, 208, 0, 0.9);
+    opacity: 1;
   }
   20%,
   100% {
-    background: #fff;
-    color: var(--text-tertiary);
-    box-shadow: inset 0 0 0 1px var(--border-strong), 0 0 0 0 transparent;
+    opacity: 0;
   }
 }
 
 @keyframes railDot {
   0%,
   3% {
-    left: 54px;
+    transform: none;
     opacity: 0;
   }
-  5% {
-    opacity: 1;
-  }
+  5%,
   13% {
     opacity: 1;
   }
-  14.2% {
-    left: calc(100% - 18px);
-    opacity: 0;
-  }
+  14.2%,
   100% {
-    left: calc(100% - 18px);
+    transform: translateX(calc(100cqw - 72px));
     opacity: 0;
   }
 }
@@ -1431,18 +1438,19 @@
   position: absolute;
   left: 0;
   bottom: -1px;
+  width: 100%;
   height: 3px;
-  border-radius: 99px;
+  transform-origin: left;
   background: var(--resolve-mark);
   animation: progress linear both;
 }
 
 @keyframes progress {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: none;
   }
 }
 
@@ -1578,7 +1586,7 @@
   padding-top: 0;
 }
 
-.capItem h4 {
+.capItem h3 {
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -1841,7 +1849,7 @@
   margin-top: 88px;
 }
 
-.whyItem h4 {
+.whyItem h3 {
   font-size: 21px;
   font-weight: 500;
   line-height: 1.25;
@@ -2017,7 +2025,7 @@
   border-top: 1px solid var(--border);
 }
 
-.method h4 {
+.method h3 {
   margin-bottom: var(--space-4);
   font-size: 19px;
   font-weight: 500;
@@ -2428,7 +2436,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-height: 186px;
+    /* Room for the longest run, so the page never changes height mid-loop. */
+    min-height: 251px;
     padding: 14px 0;
   }
   .railTrack {
@@ -3453,5 +3462,13 @@
     padding-left: 6px;
     padding-right: 0;
     font-size: 13px;
+  }
+}
+
+/* Steps open to different heights; hold the tallest so nothing below moves. */
+@media (max-width: 960px) {
+  .walk {
+    align-content: start;
+    min-height: 990px;
   }
 }

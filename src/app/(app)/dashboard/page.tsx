@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getDashboardStats } from "@/lib/data/queries";
@@ -11,6 +12,13 @@ import { ConfidenceCurve } from "@/components/dashboard/ConfidenceCurve";
 import { Rings } from "@/components/dashboard/Rings";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import styles from "@/components/dashboard/dashboard.module.css";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Demo dashboard: what the agent resolved, what it sent to a person, and where the docs fell short.",
+  // Demo data that any visitor can change; the intro page is what search should find.
+  robots: { index: false },
+};
 
 /** Live ops view — always read the current run, never serve a build-time snapshot. */
 export const dynamic = "force-dynamic";

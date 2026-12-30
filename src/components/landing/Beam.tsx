@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import styles from "./landing.module.css";
 
 type Stop = { x: number; y: number; w: number };
-type Sample = { x: number; y: number; w: number; nx: number; ny: number };
+/** `d` is the distance travelled along the route, so motion can be paced in pixels. */
+type Sample = { x: number; y: number; w: number; nx: number; ny: number; d: number };
 
 type Strand = {
   amp: number;
@@ -15,6 +16,9 @@ type Strand = {
   width: number;
   pulse: boolean;
 };
+
+/** Resolution of the out-of-focus canvas, relative to CSS pixels. */
+const SOFT = 0.25;
 
 /** Deterministic, so the bundle looks the same on every visit. */
 function rng(seed: number) {
@@ -47,18 +51,28 @@ function makeStrands(n: number): Strand[] {
  * route. Every `[data-beam]` marker is a waypoint with a width, so moving a
  * section moves the light.
  *
- * It draws on a viewport-sized fixed canvas and only the visible stretch, so
- * cost doesn't grow with page length. Sharp behind the hero and the closing
- * call to action, out of focus behind anything you need to read.
+ * It draws only the visible stretch, on viewport-sized fixed canvases, so cost
+ * doesn't grow with page length. There are two: a sharp one for the hero and
+ * the closing cards, and a soft one behind anything you need to read. They
+ * crossfade. The soft one is a quarter-size copy shrunk and enlarged again
+ * rather than a CSS blur, which would re-filter the whole screen every frame.
  */
 export function Beam() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const softRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current;
     const scroller = canvas?.closest<HTMLElement>("[data-scroller]");
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !scroller || !ctx) return;
+    const soft = softRef.current;
+    const sharpCtx = canvas?.getContext("2d");
+    const softCtx = soft?.getContext("2d");
+    // Working copies for the soft canvas: quarter, eighth and sixteenth size.
+    const steps = [SOFT, SOFT / 2, SOFT / 4].map((scale) => {
+      const el = document.createElement("canvas");
+      return { el, scale, ctx: el.getContext("2d") };
+    });
+    if (!canvas || !soft || !scroller || !sharpCtx || !softCtx) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const haze = document.createElement("canvas");
@@ -78,26 +92,26 @@ export function Beam() {
     let strands: Strand[] = [];
     let w = 0;
     let h = 0;
-    let blur = -1;
+    let haziness = -1;
     let frame = 0;
     let last = 0;
     let drawnAt = -1;
 
-    // Out of focus, low resolution looks identical and costs a fraction.
-    const resize = () => {
-      const res = blur > 4 ? 0.6 : Math.min(1.75, window.devicePixelRatio || 1);
-      const cw = Math.round(w * res);
-      const ch = Math.round(h * res);
-      if (canvas.width === cw && canvas.height === ch) return;
-      canvas.width = cw;
-      canvas.height = ch;
-      ctx.setTransform(res, 0, 0, res, 0, 0);
+    const size = (el: HTMLCanvasElement, scale: number) => {
+      const cw = Math.max(1, Math.round(w * scale));
+      const ch = Math.max(1, Math.round(h * scale));
+      if (el.width !== cw) el.width = cw;
+      if (el.height !== ch) el.height = ch;
     };
+
+    const sharpScale = () => Math.min(1.75, window.devicePixelRatio || 1);
 
     const measure = () => {
       w = scroller.clientWidth;
       h = scroller.clientHeight;
-      resize();
+      size(canvas, sharpScale());
+      size(soft, SOFT);
+      for (const step of steps) size(step.el, step.scale);
       strands = makeStrands(w < 700 ? 20 : 38);
 
       const k = w < 700 ? 0.5 : 1;
@@ -144,6 +158,7 @@ export function Beam() {
         return turn > 0.001 ? Math.min(p.w, (run / turn) * 0.62) : p.w;
       });
       const SPAN = 14;
+      let travelled = 0;
       path = raw.map((p, i) => {
         const a = raw[Math.max(0, i - 1)];
         const b = raw[Math.min(raw.length - 1, i + 1)];
@@ -154,25 +169,13 @@ export function Beam() {
           sum += capped[j];
           n++;
         }
-        return { x: p.x, y: p.y, w: sum / n, nx: -(b.y - a.y) / len, ny: (b.x - a.x) / len };
+        if (i) travelled += Math.hypot(p.x - raw[i - 1].x, p.y - raw[i - 1].y);
+        return { d: travelled, x: p.x, y: p.y, w: sum / n, nx: -(b.y - a.y) / len, ny: (b.x - a.x) / len };
       });
     };
 
-    const draw = (now: number) => {
-      const scroll = scroller.scrollTop;
-      const room = scroller.scrollHeight - h;
-
-      // Focus: 0 in the hero and at the very end, soft everywhere between.
-      const fromHero = Math.min(1, Math.max(0, (scroll - h * 0.12) / (h * 0.4)));
-      const fromEnd = Math.min(1, Math.max(0, (room - scroll - h * 0.35) / (h * 0.5)));
-      const nextBlur = Math.round(Math.min(fromHero, fromEnd) * 26) / 2;
-      if (nextBlur !== blur) {
-        blur = nextBlur;
-        canvas.style.filter = blur ? `blur(${blur}px)` : "";
-        canvas.style.opacity = String(1 - (blur / 13) * 0.3);
-        resize();
-      }
-
+    const paint = (ctx: CanvasRenderingContext2D, scale: number, now: number, scroll: number) => {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const seen = path.filter((p) => p.y - scroll > -260 && p.y - scroll < h + 260);
       if (seen.length < 2) return;
@@ -225,7 +228,8 @@ export function Beam() {
         ctx.stroke(line);
         if (s.pulse && !still) {
           ctx.setLineDash([70, 460]);
-          ctx.lineDashOffset = -now * 0.22 - s.phase * 300 + seen[0].y;
+          // Measured from the start of the route, so scrolling never shifts it.
+          ctx.lineDashOffset = seen[0].d - now * 0.22 - s.phase * 300;
           ctx.lineWidth = s.width + 1.8;
           ctx.globalAlpha = 1;
           ctx.stroke(line);
@@ -233,33 +237,75 @@ export function Beam() {
         }
       }
 
-      // Loose sparks travelling with it.
-      if (path.length > 1) {
-        const r = rng(97);
-        const count = Math.round(path.length / 9);
-        for (let i = 0; i < count; i++) {
-          const at = (r() * path.length + (still ? 0 : now * (0.004 + r() * 0.008))) % path.length;
-          const p = path[Math.floor(at)];
-          const side = (r() - 0.5) * 2;
-          const size = 1 + r() * 2.4;
-          const tint = r();
-          const y = p.y - scroll;
-          if (y < -20 || y > h + 20) continue;
-          const o = side * (p.w * 1.35 + 46);
-          ctx.globalAlpha = 0.35 + tint * 0.5;
-          ctx.fillStyle = tint > 0.82 ? SKY : LIMES[i % LIMES.length];
-          ctx.beginPath();
-          ctx.arc(p.x + p.nx * o, y + p.ny * o, size, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      // Loose sparks travelling with it, 45 to 110 pixels a second.
+      const total = path[path.length - 1].d;
+      const from = seen[0].d;
+      const to = seen[seen.length - 1].d;
+      const r = rng(97);
+      const count = Math.round(path.length / 9);
+      let seg = 0;
+      const sparks: { d: number; side: number; size: number; tint: number; i: number }[] = [];
+      for (let i = 0; i < count; i++) {
+        const start = r() * total;
+        const speed = 0.045 + r() * 0.065;
+        const spark = { d: (start + (still ? 0 : now * speed)) % total, side: (r() - 0.5) * 2, size: 1 + r() * 2.4, tint: r(), i };
+        if (spark.d >= from && spark.d < to) sparks.push(spark);
+      }
+      sparks.sort((a, b) => a.d - b.d);
+      for (const spark of sparks) {
+        while (seg < seen.length - 2 && seen[seg + 1].d <= spark.d) seg++;
+        const a = seen[seg];
+        const b = seen[seg + 1];
+        // Between samples, not snapped to one: that is what makes it glide.
+        const t = (spark.d - a.d) / (b.d - a.d || 1);
+        const mix = (u: number, v: number) => u + (v - u) * t;
+        const o = spark.side * (mix(a.w, b.w) * 1.35 + 46);
+        ctx.globalAlpha = 0.35 + spark.tint * 0.5;
+        ctx.fillStyle = spark.tint > 0.82 ? SKY : LIMES[spark.i % LIMES.length];
+        ctx.beginPath();
+        ctx.arc(mix(a.x, b.x) + mix(a.nx, b.nx) * o, mix(a.y, b.y) - scroll + mix(a.ny, b.ny) * o, spark.size, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
     };
 
+    const copy = (from: HTMLCanvasElement, to: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, to.width, to.height);
+      ctx.drawImage(from, 0, 0, to.width, to.height);
+    };
+
+    const draw = (now: number) => {
+      const scroll = scroller.scrollTop;
+      const room = scroller.scrollHeight - h;
+
+      // Focus: 0 in the hero and at the very end, soft everywhere between.
+      const fromHero = Math.min(1, Math.max(0, (scroll - h * 0.12) / (h * 0.4)));
+      const fromEnd = Math.min(1, Math.max(0, (room - scroll - h * 0.35) / (h * 0.5)));
+      const next = Math.min(fromHero, fromEnd);
+      if (next !== haziness) {
+        haziness = next;
+        canvas.style.opacity = String(1 - haziness);
+        soft.style.opacity = String(haziness * 0.75);
+      }
+
+      if (haziness < 1) paint(sharpCtx, sharpScale(), now, scroll);
+      if (haziness > 0) {
+        const [quarter, eighth, sixteenth] = steps;
+        if (!quarter.ctx || !eighth.ctx || !sixteenth.ctx) return;
+        paint(quarter.ctx, SOFT, now, scroll);
+        copy(quarter.el, eighth.el, eighth.ctx);
+        copy(eighth.el, sixteenth.el, sixteenth.ctx);
+        copy(sixteenth.el, eighth.el, eighth.ctx);
+        copy(eighth.el, soft, softCtx);
+      }
+    };
+
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      // Every frame while scrolling, ~30fps while only the strands drift.
-      if (scroller.scrollTop === drawnAt && now - last < 32) return;
+      // Every frame while scrolling. At rest, 60fps in focus; out of focus the
+      // drift is too soft to need more than 30.
+      if (scroller.scrollTop === drawnAt && now - last < (haziness < 1 ? 15 : 32)) return;
       last = now;
       drawnAt = scroller.scrollTop;
       draw(now);
@@ -278,7 +324,7 @@ export function Beam() {
     const observer = new ResizeObserver(refresh);
     observer.observe(scroller);
     for (const child of scroller.children) {
-      if (child !== canvas) observer.observe(child);
+      if (!(child instanceof HTMLCanvasElement)) observer.observe(child);
     }
 
     return () => {
@@ -288,7 +334,12 @@ export function Beam() {
     };
   }, []);
 
-  return <canvas ref={ref} className={styles.beam} aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={softRef} className={styles.beam} aria-hidden="true" />
+      <canvas ref={ref} className={styles.beam} aria-hidden="true" />
+    </>
+  );
 }
 
 /**
