@@ -298,6 +298,10 @@ once-per-session ring loader. Everything has a `prefers-reduced-motion` path.
   local copy of the synthetic data, never the live database, because the
   recording approves a ticket. Re-record if the queue, drawer or dashboard changes.
 
+- `public/landing/film.mp4` is the author's 38 s film (`Film.tsx`, `#film`;
+  `docs/screenshots/film.webp` is its README preview). Its eval numbers are baked
+  into the picture: if the results change, the film needs re-rendering.
+
 - **SEO:** `src/lib/site.ts` holds the public URL; change it there if the domain
   changes (canonical, sitemap, share card, JSON-LD all read it). `/queue` and
   `/dashboard` are `noindex` because any visitor can change that data. Google

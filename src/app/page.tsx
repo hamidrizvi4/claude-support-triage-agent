@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Beam, BeamStop } from "@/components/landing/Beam";
 import { Clip } from "@/components/landing/Clip";
 import { CountUp } from "@/components/landing/CountUp";
+import { Film } from "@/components/landing/Film";
 import { HeroTriage } from "@/components/landing/HeroTriage";
 import { Walkthrough } from "@/components/landing/Walkthrough";
 import { RoutingLab } from "@/components/landing/RoutingLab";
@@ -74,6 +75,15 @@ const JSON_LD = {
   programmingLanguage: "TypeScript",
   license: "https://opensource.org/license/mit",
   image: `${SITE_URL}/opengraph-image.png`,
+  video: {
+    "@type": "VideoObject",
+    name: "Triage Control in 38 seconds",
+    description: "Why the model doesn't decide, how a ticket is scored and routed, the review queue, and the measured results.",
+    thumbnailUrl: `${SITE_URL}/landing/film.jpg`,
+    contentUrl: `${SITE_URL}/landing/film.mp4`,
+    uploadDate: "2026-12-30T00:00:00Z",
+    duration: "PT38S",
+  },
 };
 
 /** Headline numbers, read from the generated eval summary so they can't go stale. */
@@ -291,6 +301,21 @@ export default function IntroPage() {
                 {HEADLINE.core} labeled tickets, {HEADLINE.seeds} seeds, shipped routing. ${HEADLINE.cost.toFixed(4)} per ticket.
               </p>
             </div>
+
+            {/* ── Film ── */}
+            <section className={styles.section} id="film">
+              <div className={styles.head}>
+                <div>
+                  <span className={styles.tag}>the film</span>
+                  <h2 className={styles.h2}>The whole idea in <i>38 seconds.</i></h2>
+                </div>
+                <p className={styles.lede}>
+                  Why the model doesn&apos;t get the last word, how a ticket is scored, and what a reviewer sees. No
+                  sound needed.
+                </p>
+              </div>
+              <Film label="Silent 38-second film: support questions arrive all day, some are answered by the docs and some are costly to get wrong; each ticket is scored and routed by a rule; a reviewer filters the queue, opens a ticket and approves it; then the evaluation results." />
+            </section>
 
             {/* ── Routing math ── */}
             <section className={styles.section} id="routing">
