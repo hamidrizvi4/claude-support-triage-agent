@@ -76,7 +76,7 @@ override, so the comparison stays reproducible.
 ## Evaluation
 
 The free-vs-paid run above counts outcomes; it can't say whether a routing
-decision was *right*. So all 40 tickets were hand-labeled with a gold category
+decision was *right*. So all 40 tickets were labeled (by Claude, against a written policy) with a gold category
 and a gold route (needs a human / docs-answerable) under a written policy
 ([`evals/labels.json`](evals/labels.json)), plus 12 hard cases
 ([`evals/hard-cases.json`](evals/hard-cases.json)). The agent was then rerun

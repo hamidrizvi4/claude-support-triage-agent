@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticket labeling</title>
+<meta name="claude:search" content="A labeling tool for support tickets. One ticket at a time, a person decides whether it needs a human and which category it belongs to. Three rounds: practice, blind and review. White page with black text and a lime accent.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0c0a,#f2f3ef);--dim:light-dark(#55594f,#a9ada2);--line:light-dark(#d9dcd2,#333831);--soft:light-dark(#f4f6ee,#191d1a);--lime:#c8f31d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--lime);color:#0b0c0a;padding:20px 0}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:800;margin:0 0 14px}
+#rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#rounds button{background:#ffffff80;border:2px solid transparent;border-radius:12px;padding:10px 12px;text-align:left;color:#0b0c0a;font:inherit;line-height:1.3;cursor:pointer}
+#rounds button[aria-pressed=true]{background:#fff;border-color:#0b0c0a}
+#rounds button:disabled{opacity:.55;cursor:default}
+#rounds b{display:block}
+main.w{padding-block:28px 60px}main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px}
+h2{font-size:25px;line-height:1.2;margin:4px 0 12px}
+#body{white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}
+.dim{color:var(--dim);font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.nav button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6a8a00;outline-offset:2px}
+input{width:100%;min-height:44px;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.nav{display:flex;gap:10px;align-items:center}
+#save{background:var(--lime);color:#0b0c0a;border-color:var(--lime);font-weight:600;flex:1}#save:disabled{opacity:.45;cursor:default}
+#hint{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:20px}#hint p{margin:0 0 4px}
+#docs{padding-left:18px;margin:6px 0}#docs a{color:inherit;overflow-wrap:anywhere}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}summary{font-weight:600;cursor:pointer}
+#msg{min-height:24px;margin-top:10px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:22px}#rounds span{font-size:13px}#rounds button{padding:8px}}
+</style></head><body>
+<header><div class="w"><h1>Ticket labeling</h1><div id="rounds"></div></div></header>
+<main class="w">
+<section><div class="dim" id="pos"></div><h2 id="subj"></h2><div id="body"></div>
+<details open><summary>Docs pages that might help</summary><ul id="docs"></ul><p class="dim">Found by search, so some won't fit. You can look elsewhere in the public docs too, for up to 5 minutes.</p></details></section>
+<section id="form"><div id="hint" hidden></div>
+<fieldset><legend>1. Does it need a person?</legend><div class="opts" id="person"></div></fieldset>
+<fieldset><legend>2. What type is it?</legend><div class="opts" id="cat"></div><p class="dim" id="cathelp"></p></fieldset>
+<fieldset><legend>3. How sure are you?</legend><div class="opts" id="sure"></div></fieldset>
+<fieldset><legend><label for="note">4. Short reason or docs link (optional)</label></legend><input id="note" maxlength="500"></fieldset>
+<div class="nav"><button id="back">Back</button><button id="save">Save and next</button></div><div id="msg" role="status" class="dim"></div>
+<details><summary>The rules</summary><ul>
+<li><b>Yes, needs a person</b> if any part is about security, billing, sales or a real bug, or someone must look at their account.</li>
+<li><b>No</b> only if sending what the public docs say would completely solve it. If you're stuck, choose Yes and Unsure.</li>
+<li>If several types fit, use the first in this order: security, billing, sales, bug, account access, technical error, feature question.</li>
+<li>"How much does it cost?" is a feature question. "Why was I charged?" is billing.</li>
+<li>Judge the problem, not the tone. Don't ask an AI.</li></ul></details></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const T=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const C={security_abuse:['Security','Leaked key, hacked account, suspicious use, abuse, getting around safety filters'],billing:['Billing','A wrong or disputed charge, refund, failed payment, invoice change'],sales_enterprise:['Sales','Contracts, volume pricing, legal or security paperwork'],bug_report:['Bug','The API or SDK does something the docs say it should not'],account_access:['Account access','Login, members, permissions, organization settings'],technical_api_error:['Technical error','They get an error that may come from their own setup'],feature_question:['Feature question','How do I, does it support, what does it cost']};
+const R=[['practice','1. Practice','see the suggestion after you save'],['blind','2. Blind','no suggestions shown'],['review','3. Review','check the suggested label']];
+let db=null,ready=false,L={},round='practice',ix=0,d={},shown=false,busy=false;
+const list=r=>T.filter(t=>t.round===r),n=r=>list(r).filter(t=>L[t.id]).length,cur=()=>list(round)[ix];
+const btn=(txt,on,f)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+const yn=v=>v?'needs a person':'no person needed';
+function open(r,i){round=r;const l=list(r);if(i==null){i=l.findIndex(t=>!L[t.id]);if(i<0)i=0}ix=i;shown=false;const t=cur(),o=L[t.id];
+ d=o?{person:o.person,cat:o.category,sure:o.sure,note:o.note||''}:r==='review'?{person:t.s.person,cat:t.s.category,sure:true,note:''}:{note:''};$('note').value=d.note;$('msg').textContent='';draw()}
+function draw(){const t=cur(),l=list(round);
+ $('rounds').replaceChildren(...R.map(([k,a,h])=>{const b=btn('',k===round,()=>open(k)),s=document.createElement('b'),e=document.createElement('span');s.textContent=a;e.textContent=n(k)+' of '+list(k).length+' done, '+h;b.append(s,e);b.disabled=busy||(k==='review'&&n('blind')<list('blind').length);return b}));
+ $('pos').textContent='Ticket '+(ix+1)+' of '+l.length+(L[t.id]?', saved':'');$('subj').textContent=t.subject;$('body').textContent=t.body;
+ $('docs').replaceChildren(...t.docs.map(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.title||x.url;li.append(a);return li}));
+ const h=$('hint');h.hidden=!(round==='review'||(round==='practice'&&shown));
+ if(!h.hidden){const p=s=>{const e=document.createElement('p');e.textContent=s;return e};h.replaceChildren(p('Suggested: '+yn(t.s.person)+', '+C[t.s.category][0].toLowerCase()+'.'),p(t.s.reason));
+  if(t.s.split)h.append(p('The model gave two different answers here, so look closely.'));else if(round==='review'&&!t.s.person)h.append(p('Check this one carefully: would the docs fully solve it?'))}
+ $('person').replaceChildren(btn('Yes, needs a person',d.person===true,()=>{d.person=true;draw()}),btn('No, the docs solve it',d.person===false,()=>{d.person=false;draw()}));
+ $('cat').replaceChildren(...Object.entries(C).map(([k,v])=>btn(v[0],d.cat===k,()=>{d.cat=k;if(['security_abuse','billing','sales_enterprise','bug_report'].includes(k))d.person=true;draw()})));
+ $('cathelp').textContent=d.cat?C[d.cat][1]+'.':'';
+ $('sure').replaceChildren(btn('Sure',d.sure===true,()=>{d.sure=true;draw()}),btn('Unsure',d.sure===false,()=>{d.sure=false;draw()}));
+ const conflict=d.person===false&&['security_abuse','billing','sales_enterprise','bug_report'].includes(d.cat);
+ $('save').disabled=busy||!ready||d.person==null||!d.cat||d.sure==null||conflict;$('save').textContent=shown?'Next ticket':'Save and next';$('back').disabled=busy||ix===0;
+ if(conflict)$('msg').textContent='Security, billing, sales and bug tickets always need a person.'}
+$('note').oninput=e=>{d.note=e.target.value};
+$('back').onclick=()=>open(round,ix-1);
+function next(){const l=list(round),i=l.findIndex((t,j)=>j>ix&&!L[t.id]);if(i>=0)return open(round,i);const m=l.findIndex(t=>!L[t.id]);if(m>=0)return open(round,m);
+ draw();$('msg').textContent=round==='practice'?'Practice done. Tell Claude in the chat, then start the blind round.':round==='blind'?'Blind round done. The review round is now open.':'All done. Tell Claude in the chat that you have finished.'}
+$('save').onclick=async()=>{if(shown){next();return}
+ const t=cur(),row={round,person:d.person,category:d.cat,sure:d.sure,note:d.note.trim(),at:new Date().toISOString()};
+ if(round==='review')row.changed=row.person!==t.s.person||row.category!==t.s.category;
+ if(L[t.id])row.first=L[t.id].first||{person:L[t.id].person,category:L[t.id].category};
+ busy=true;draw();$('msg').textContent='Saving';
+ try{await db.doc('labels/'+t.id).set(row);L[t.id]=row;busy=false;$('msg').textContent='';if(round==='practice'){shown=true;draw()}else next();scrollTo(0,0)}
+ catch(e){busy=false;draw();$('msg').textContent='Not saved. Check your connection and press Save again.'}};
+window.claude?.hot?.snapshot?.(()=>({round,ix,d}));
+open('practice');$('msg').textContent='Loading your saved labels';
+(async()=>{const slow=setTimeout(()=>{if(!ready)$('msg').textContent='Still connecting. If this stays, open the page while signed in to Claude.'},10000);
+ db=window.claude?await claude.use('db'):null;if(!db){clearTimeout(slow);$('msg').textContent='Saving is unavailable here. Open this page on claude.ai while signed in.';return}
+ try{const s=await db.collection('labels').limit(1000).get();s.docs.forEach(x=>L[x.id]=x.data());ready=true;clearTimeout(slow);
+  const go=x=>{if(x?.round&&x.d&&(x.round!=='review'||n('blind')>=list('blind').length)){open(x.round,x.ix);d=x.d;$('note').value=d.note||'';draw()}else open(n('practice')<list('practice').length?'practice':n('blind')<list('blind').length?'blind':'review')};
+  window.claude?.hot?.ready?claude.hot.ready(go):go(null)}catch(e){clearTimeout(slow);$('msg').textContent='Could not load your labels. Reload the page.'}})();
+}</script></body></html>

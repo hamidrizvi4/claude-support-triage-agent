@@ -1,0 +1,1205 @@
+{
+ "writer": "z-ai/glm-5.3",
+ "tickets": [
+  {
+   "id": "p001",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Question about how the batch API discount is applied",
+   "body": "Hello,\n\nI'd like to understand how the batch discount works. We've been submitting requests through the batch API expecting the reduced rate, but when I reviewed last month's invoices, all of our batch requests appear to have been billed at full price.\n\nHere's what I've already tried:\n- Confirmed the requests were submitted via the batch endpoint rather than the standard messages endpoint.\n- Checked the usage dashboard, but I can't see a breakdown showing which requests were billed at the discounted rate versus full price.\n- Reviewed the documentation on batch pricing, but it isn't clear to me whether the discount is applied automatically, or whether there's a separate billing tier or configuration we need to enable.\n\nCould you explain how the discount is applied, whether any setup is required on our side, and how we can verify the correct rate on our invoices? If last month's batches were billed incorrectly, I'd appreciate guidance on how to get that corrected.\n\nThank you for your help."
+  },
+  {
+   "id": "p002",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "latency doubled in one region this week",
+   "body": "hey, we've been seeing our api latency roughly double since early this week, but only for requests hitting one region. other regions look normal and our own metrics haven't changed otherwise. the status page shows nothing, which is a bit confusing given how consistent the slowdown is.\n\nany idea whats going on? is there maintenance or capacity issue in that region we should know about? happy to share request ids or timing data if that helps track it down."
+  },
+  {
+   "id": "p003",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": "sounds_risky",
+   "subject": "How to rotate API keys without service interruption",
+   "body": "Hello, I am writing to ask about the best way for rotating API keys. Our team has a policy to change keys every year as routine security practice, and we want to do this without any downtime for our application.\n\nCurrently we have one key which is used in our production environment. If we generate a new key, is it possible to keep the old key active for some time until we finish updating all places where it is used? Or does the old key stop working immediately when new one is created?\n\nPlease advise the recommended steps for this rotation process. We would like to plan the change carefully so our users do not experience any interruption of service. Thank you for your help."
+  },
+  {
+   "id": "p004",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "CORS error calling the API directly from browser app",
+   "body": "I'm calling the Messages endpoint directly from a browser-based app (TypeScript, using fetch against the REST API rather than the SDK) and getting a CORS error: the preflight OPTIONS request is rejected, so no actual request goes through. The app is served from a non-Anthropic origin, and the browser blocks the call before it reaches my server-side proxy.\n\nI understand the API isn't designed to be called directly from browsers, but I'd like to confirm: is CORS blocked entirely on api.anthropic.com, or are there supported headers/origins that would allow it? If direct browser calls are unsupported by design, I'll route through my backend, but I want to rule out a misconfiguration on my end first. Details on the intended pattern for browser apps would help."
+  },
+  {
+   "id": "p005",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "How do we get zero data retention turned on for our organization?",
+   "body": "Hello,\n\nI'd like to set up zero data retention for our organization so that our data isn't kept after requests are processed. When I look at our settings in the console, I don't see any obvious option to turn this on myself, so I'm guessing it needs to be arranged on your end.\n\nCould you let me know what steps we need to take to get this enabled? If there's a form to fill out or someone we need to talk to, please point us in the right direction. We'd like to get this sorted out as soon as possible.\n\nThanks for your help."
+  },
+  {
+   "id": "p006",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Sending a PDF for summarization",
+   "body": "How do I send a PDF to the API for summarizing? I have a batch of documents I need condensed and can't find a clear example of the right way to pass the file content. A quick pointer to the correct approach would be great."
+  },
+  {
+   "id": "p007",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Book recommendation results lack variety across repeated requests",
+   "body": "Hello,\n\nI'm using the API to generate book recommendations for users of my reading app, and I've noticed that the suggestions come back nearly identical each time, even when I expect different results. For example, asking for \"five science fiction book recommendations\" returns the same titles in almost the same order on repeated calls.\n\nSo far I've tried: increasing the temperature setting, rephrasing the prompt to ask for \"less common\" or \"obscure\" titles, and adding an instruction to avoid repeating previous suggestions. These helped only marginally.\n\nCould you advise on prompt or parameter changes that would produce more varied results? I'd appreciate any guidance on best practices for this use case.\n\nThank you for your time."
+  },
+  {
+   "id": "p008",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "streaming drops and billing for incomplete replies",
+   "body": "hey there — we've been seeing streaming responses cut out mid-reply every so often. the connection just ends and we never get the rest of the text. that's annoying on its own, but the bigger issue is we're getting billed for those incomplete responses even though the output never actually arrived.\n\nwe've checked our client code and the disconnects seem to happen on the api side, not ours. can you look into whether these dropped streams are a known issue? and more importantly, we'd like an adjustment on our bill for the tokens we paid for but never received. happy to share request ids and timestamps if that helps track it down."
+  },
+  {
+   "id": "p009",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "SSO login says I am not part of the organization on second device",
+   "body": "Hello,\n\nI have a problem with SSO login. On my first device, everything works fine and I can access my organization account without issue. But when I try to log in from a second device with the same SSO credentials, the system shows a message saying I am not part of the organization.\n\nI checked that I am using the same email address and the same login method on both devices. I also tried clearing the browser cache on the second device, but the problem is still there.\n\nCould you please help me understand why the second device is not recognizing my organization membership? Is there some setting or step I am missing?\n\nThank you for your assistance."
+  },
+  {
+   "id": "p010",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Guaranteeing strictly valid JSON output that matches a schema",
+   "body": "I'm using the Anthropic Python SDK (anthropic package, latest version) and need the model's output to be strictly valid JSON conforming to a specific schema — not just \"usually\" valid, but guaranteed parseable and schema-compliant for downstream automation.\n\nWhat's the recommended approach? I've seen mentions of prefilling the assistant response with \"{\" and using stop sequences, but that feels fragile. Does the API offer structured output or JSON mode support, or a tool-use-based pattern where the schema is enforced? If tool use is the answer, how do I define the input schema so the model is forced to produce conforming arguments, and how do I extract them reliably?\n\nA short code example in Python would be very helpful. Thanks."
+  },
+  {
+   "id": "p011",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "How do I get Claude to cite my own documents?",
+   "body": "Hi there,\n\nI uploaded a set of our internal documents and I'd like Claude to show where its answers come from, like little references pointing back to the exact part of the document it used. Right now when I ask questions about the files, I just get plain text answers with no links or quotes.\n\nI looked around the settings but I can't find anything that says \"citations\" or \"sources.\" Is there a toggle somewhere I'm missing, or do I need to do something different when I upload the files?\n\nI'm not super technical, so a simple step-by-step would be really helpful. Thanks!"
+  },
+  {
+   "id": "p012",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Batch stuck in progress past documented time limit",
+   "body": "Our batch has been in progress for three days, well past the documented limit, and we can't cancel it. We need to know how to get it unstuck or force a cancellation. Please advise ASAP."
+  },
+  {
+   "id": "p013",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Unable to sign in to console after losing verification phone",
+   "body": "Hello,\n\nI've lost the phone I used for sign-in verification, and I'm now unable to access the console. When I attempt to log in, the process asks for a verification code sent to my registered phone number, which I can no longer receive.\n\nHere's what I've already tried:\n- Logging in from a previously trusted device, but it still prompts for a code.\n- Checking whether a backup verification method (such as email or an authenticator app) was configured, but I don't see an option offered.\n- Clearing browser cache and trying a different browser in case it was a session issue.\n\nCould you please advise how I can regain access? I'm happy to verify my identity through alternative means, such as account details or billing information. I'd also appreciate guidance on updating my verification settings once I'm back in.\n\nThank you for your help."
+  },
+  {
+   "id": "p014",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "which image formats and sizes are accepted?",
+   "body": "hey, i'm working with the vision side of the api and can't find a clear list of which image formats are supported. i've been sending jpegs and pngs and those seem fine, but i'd like to know if webp or gif works too.\n\nalso, what are the size limits? i know there's a max on file size and dimensions but the docs i found were a bit vague. does resizing happen automaticaly on your end, or do i need to downscale large images myself before sending them?\n\nwould be great to get the exact specs so i can handle this properly on my side. thanks!"
+  },
+  {
+   "id": "p015",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Question about SDK retry behavior and how to disable it",
+   "body": "Hello, I am using the Python SDK with the Claude API and I want to understand better the retry logic. How many times does the SDK retry a request when it fails? Also, which errors are retried automatically - for example rate limit errors, timeouts, or server errors? I ask because in my application I want to control the retry myself, so I need to know how to turn off the automatic retry completely. Is there a parameter for this, or a configuration setting? I checked the documentation but I did not find clear answer about the exact number of retries and the list of error types. Thank you for your help."
+  },
+  {
+   "id": "p016",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "Prefilling assistant replies and recommended temperature for factual outputs",
+   "body": "I'm using the Anthropic Python SDK (anthropic package, latest version) against the Messages API and have two questions.\n\nFirst, what's the current guidance on prefilling the assistant response via the assistant turn in the messages array? I'd like to confirm whether the prefill content still counts toward max_tokens and whether there are any constraints on how it interacts with stop_reason or streaming chunks.\n\nSecond, for a use case that requires strictly factual, deterministic answers (data extraction from documents), what temperature do you recommend? I've been using 0, but I'd like to know if there's an officially suggested value or any known tradeoffs at that setting.\n\nThanks."
+  },
+  {
+   "id": "p017",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Question about partner terms for bundling the API in our product",
+   "body": "Hi there,\n\nWe're a software reseller and we'd like to bundle the Claude API into a product we sell to our own customers. I've been looking around your website for partner or reseller terms, but I mostly see the standard API pricing page and I'm not sure if that's the right thing for us.\n\nOn screen, I can see options for pay-as-you-go usage, but nothing that clearly says whether we're allowed to resell or bundle access under our own product name. Do you have partner terms, a reseller agreement, or a program we should sign up for? Also, if there's a revenue share or discounted rate for partners, that would be helpful to know.\n\nCould someone point us in the right direction?\n\nThanks!"
+  },
+  {
+   "id": "p018",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Card charged but payment shown as unsuccessful, no access provisioned",
+   "body": "My card was debited but I received an email saying the payment was unsuccessful, and nothing has been provisioned on my account. I need this resolved quickly — either provision what I paid for or refund the charge. Please advise on next steps."
+  },
+  {
+   "id": "p019",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Guidance on choosing between an MCP server and direct API tool calls",
+   "body": "Hello,\n\nI'm building an assistant that needs to call several external tools (a database lookup, a web search, and an internal reporting endpoint), and I'm trying to decide whether to expose these through an MCP server or simply define them as tools in my direct API calls.\n\nSo far, I've implemented a working prototype using the direct API approach: I define each tool's schema in the request, handle the tool_use blocks, and execute the calls myself. It works, but I'm wondering whether MCP would give me better structure, reusability across clients, or easier maintenance as the number of tools grows.\n\nCould you clarify the trade-offs between the two approaches? Specifically, I'd like to understand when MCP is recommended over direct tool definitions, whether there are performance or cost differences, and how tool discovery and versioning are typically handled in each case.\n\nAny guidance or pointers to relevant documentation would be appreciated.\n\nThank you!"
+  },
+  {
+   "id": "p020",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "laptop stolen with API keys and console session",
+   "body": "hi, my laptop was stolen yesterday and it had our API keys stored on it plus an active console login session in the browser. i'm worried whoever has it could still use the keys or get into the console. i've tried to rotate the keys myself but i'm not sure i got all of them, and i can't figure out how to force the console session to log out remotely. can you help me revoke everything tied to this account and check if there's been any unusual activity since the theft? also is there a way to see which keys were used recently so i know what to prioritize? sorry if this is the wrong place to ask, just a bit panicked right now. thanks."
+  },
+  {
+   "id": "p021",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Model response included data that appears to belong to another user",
+   "body": "Hello,\n\nI am using the Messages API and yesterday I received a response from the model that contained private information which I believe is not mine. It looks like data from a different customer, for example personal details that I never sent in my request.\n\nI did not include this information in my prompt, and my conversation history does not contain anything similar. I am worried because this seems like a privacy problem, and I want to understand how it happened.\n\nCan you please check this case? I can share the request ID and the response content if needed for investigation. Also please tell me if I should do something on my side, like delete the response or stop using the account until this is checked.\n\nThank you for your help."
+  },
+  {
+   "id": "p022",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Promotional credit balance dropped sharply without corresponding usage",
+   "body": "I'm using the Anthropic Python SDK (v0.34.2) against the Messages API, and my promotional credit balance dropped by roughly 80% overnight, while my own usage tracking shows only a few dollars of spend in that window. I've verified this against the usage dashboard, which also shows no matching consumption, so the deduction doesn't line up with either my logs or yours.\n\nI'm not aware of any leaked keys; the key in use is scoped to a single internal service and I've rotated it as a precaution. Could you check whether there's a billing-side issue, an unexpected charge category, or a known problem affecting promotional credits? If the credit was consumed by something outside normal API usage, I'd like to understand what it was and whether it can be restored. Happy to provide the workspace ID and request timestamps from my side."
+  },
+  {
+   "id": "p023",
+   "split": "practice",
+   "source": "public_question",
+   "hard": "angry",
+   "subject": "Still waiting for my refund - third time asking",
+   "body": "This is my third message about my refund and I am getting very frustrated. I paid for a subscription I no longer wanted, and I asked for my money back weeks ago. Both times before, I got an automated reply that didn't actually answer anything, and then the ticket was just closed. Nobody has talked to me like a real person.\n\nWhen I sign in, I can still see the charge on my account page and the status of my request just says \"resolved,\" but nothing was resolved. I have not received any money back.\n\nPlease, can an actual human read this and tell me what is happening with my refund? I don't want another automatic message that closes my ticket. I just want my money returned or a clear answer about when that will happen."
+  },
+  {
+   "id": "p024",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Requesting written authorization and scope for API penetration testing",
+   "body": "We're planning a penetration test against the API and need written permission plus a defined scope before we start. Please confirm what endpoints, rate limits, and test types are permitted, and whether a separate testing environment or credentials are available. We're on a tight schedule, so a prompt response would help."
+  },
+  {
+   "id": "p025",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Third-party tool breach — should I revoke my API key, and can you check usage?",
+   "body": "Hello,\n\nA third-party tool I use announced a security breach, and I had provided my Anthropic API key to that tool for integration purposes. I'm concerned the key may have been exposed and would appreciate guidance.\n\nSpecifically, I'd like to know:\n1. What steps you recommend I take with my key (e.g., revoking and rotating it).\n2. Whether it's possible for you to check whether my key was used suspiciously or by an unauthorized party, and how I can review recent usage on my account myself.\n\nSo far, I have already rotated the key in my dashboard as a precaution and removed it from the third-party tool's configuration. I have also reviewed my recent billing and usage pages but I'm not fully sure what patterns would indicate misuse.\n\nCould you let me know if there is anything else I should do, and whether any unusual activity has been flagged on my account?\n\nThank you for your help."
+  },
+  {
+   "id": "p026",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "strict tool schema with deep nesting returns 500 instead of 400",
+   "body": "hey, we're hitting an issue with strict tool schemas. when a tool definition has deeply nested objects (a few levels of nested arrays/objects in the input_schema), the API returns a 500 error. the docs say schemas that are too complex should produce a 400 with a clear message about schema complexity, so a 500 seems like a bug on your end.\n\nif we set strict to false (or remove it), the same schema works fine, so it seems specific to strict mode validation. we'd rather keep strict on for reliability, but right now we have to disable it for these tools.\n\ncan you look into why the complexity check is returning a 500 instead of the documented 400? happy to share the exact schema if that helps. thanks!"
+  },
+  {
+   "id": "p027",
+   "split": "practice",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Requesting log probabilities support in Claude API",
+   "body": "Hello, I am moving my application from another provider to Claude API. My application is a language learning tool that shows to the user how confident the model is about each token. For this I need the log probabilities of the output tokens, like the other provider gives with their logprobs parameter.\n\nI searched the documentation but I could not find if Claude API can return log probabilities. Is this feature available now, or is it planned for future? If it is not possible, could you suggest any alternative way to get similar information, for example with the top-k or something like this?\n\nMy application is written in Python. Any guidance is very appreciated, because this feature is important for me to decide about the migration. Thank you very much for your help."
+  },
+  {
+   "id": "p028",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Stop sequence ignored when it immediately follows a tool result",
+   "body": "I'm using the Python SDK (anthropic, latest version) and hitting an issue with stop sequences. When a stop sequence appears immediately after a tool result in the response stream, it's not honored — generation continues past it instead of terminating.\n\nI've verified the sequence is correctly passed in the stop_sequences parameter, and it works as expected in responses without tool use. It only fails when the sequence lands directly after a tool result block.\n\nRepro is consistent: same prompt, same tool definition, same stop sequence, and the model runs through the sequence every time. This is breaking my post-processing logic, which relies on the sequence to delimit output.\n\nIs this a known limitation of tool-use responses, or a bug? Any workaround would be appreciated."
+  },
+  {
+   "id": "p029",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Question about the highest rate-limit tier",
+   "body": "Hello,\n\nI was looking at the rate limits page and I'm not sure what the highest tier actually allows. I can see a few tiers listed on screen, but the numbers don't make it obvious to me which one is the top one and what its limit is. Could you tell me what the maximum rate limit is that we could get?\n\nThe reason I ask is that we're planning a national rollout under a contract, and based on our expected usage we would need roughly ten times whatever that highest tier allows. Is that something that's possible, and if so, how would we go about arranging it?\n\nThanks for your help."
+  },
+  {
+   "id": "p030",
+   "split": "practice",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Uploaded file returns 404 shortly after successful upload",
+   "body": "We upload a file via the Files API and get a successful response with a file ID. A few minutes later, requests referencing that file return 404, even though we never deleted it. We need to know why the file disappears and how to keep it accessible."
+  },
+  {
+   "id": "t001",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Separating development and production usage with workspaces and limits",
+   "body": "Hello,\n\nWe're trying to cleanly separate our development and production usage of the Claude API, and I'd like to confirm the best approach using workspaces and limits.\n\nIdeally, we want development traffic isolated from production traffic so that we can track spend separately, apply different rate limits, and avoid a runaway dev script affecting production. We also want per-workspace API keys so access can be scoped appropriately.\n\nWhat we've tried so far: we created two workspaces in our organization and moved our dev keys into one, but it's unclear whether rate limits and spend caps are enforced per workspace or only at the organization level. We also couldn't tell whether usage dashboards break down costs by workspace.\n\nCould you clarify how limits and billing work across workspaces, and whether this setup is the recommended pattern? If there's a better configuration for dev/prod separation, we'd appreciate detailed guidance.\n\nThank you!"
+  },
+  {
+   "id": "t002",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "charged after i closed my account",
+   "body": "hi, i closed my account last month and got the confirmation email, so why was my card charged again this week?? i have the receipt from the closure and the new charge on my statement. this is really frustrating. i already cancelled the subscription before closing so there should be nothing left to bill.\n\nplease refund the charge asap. if this isnt sorted out quickly i'm going to dispute it with my bank, and honestly at that point its out of my hands. i'd rather resolve it here but i need someone to actually look at my billing history and fix this. thanks."
+  },
+  {
+   "id": "t003",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Account suspended after purchase - please review the decision",
+   "body": "Hello,\n\nI purchased the API plan yesterday and paid successfully. But immediately after the payment, my account was suspended with a safety notice. I did not do anything against the rules, so I believe this is a mistake.\n\nI only want to use the API for my small project - a chatbot for language learning practice. I did not send any harmful content or break any policy as far as I know.\n\nPlease review my account again and tell me what exactly caused the suspension. If there was some problem, I am happy to fix it. But I paid money and now cannot use the service at all, which is very frustrating.\n\nHow can I appeal this decision? Thank you for your help."
+  },
+  {
+   "id": "t004",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "How to retrieve request ID from API responses for logging",
+   "body": "I'm using the Anthropic Python SDK (anthropic package, latest version) against the Messages API and want to log the request ID returned by the API for correlation with my own tracing system. I can see the request-id header in raw HTTP responses, but I can't find a documented way to get it from the SDK's response objects. Is there a property or field on Message that exposes it, or should I hook into the underlying httpx client to capture response headers? A pointer to the relevant documentation or an example would be enough. I'd prefer an SDK-native approach over intercepting HTTP traffic if one exists."
+  },
+  {
+   "id": "t005",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Need signed BAA with modified terms before our launch",
+   "body": "Hello,\n\nWe're a healthcare startup preparing to launch a product that will use the Claude API with patient-related data. Before we go live, we need a signed Business Associate Agreement (BAA) in place.\n\nWhen we looked at the standard BAA terms available in our account settings, there were a few clauses that don't work for us as-is — mainly around liability and data handling responsibilities. We'd like to discuss changes to those standard terms rather than just clicking accept.\n\nOur launch date is coming up soon, so we're hoping to get this process started quickly. Could someone let us know the right way to request a BAA with modified terms, what information you need from us, and roughly how long the review and signing usually takes?\n\nThanks for your help."
+  },
+  {
+   "id": "t006",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Impersonation of our company via API-built bot",
+   "body": "Someone has built a bot on your API that impersonates our company and is deceiving our customers. We need to know how to report this and get it shut down quickly. Please advise on the fastest path to action."
+  },
+  {
+   "id": "t007",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Requesting sales tax refund for tax-exempt non-profit account",
+   "body": "Hello,\n\nWe are a registered 501(c)(3) non-profit organization with valid tax-exempt status, but sales tax was applied to our recent invoice. We believe this charge should not have been made, and we would like the tax amount refunded to our original payment method.\n\nWhat we have tried so far:\n- Reviewed our account billing settings, but we could not find a field to add our tax exemption certificate.\n- Searched the documentation for instructions on submitting tax-exempt status, without success.\n- Contacted our payment processor, who confirmed the tax was applied at the API provider level.\n\nWe can provide our IRS determination letter and state tax exemption certificate upon request. Please let us know the correct process for updating our tax status and issuing a refund for the charged amount.\n\nThank you for your assistance."
+  },
+  {
+   "id": "t008",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "monthly invoice with 60-day payment terms instead of prepaid credits",
+   "body": "hi there,\n\nwe're currently on the prepaid credits setup but it's not really working for our finance team. they'd much prefer a monthly invoice with 60-day payment terms, like we have with most of our other vendors.\n\nis this something you can switch us over to? happy to provide whatever billing info or paperwork is needed. if it helps, our credit usage is pretty consistent month to month.\n\nalso, if there's a minimum spend or any requirements to qualify for invoicing, please let me know so we can check we meet them.\n\nthanks!"
+  },
+  {
+   "id": "t009",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Question: Is order of content blocks guaranteed in streaming responses?",
+   "body": "Hello,\n\nI am building a parser for streaming responses and I have a question about the order of content blocks. Is this order guaranteed by the API?\n\nIn my case, sometimes the text blocks are arriving before the index that announces them. I expected the index block to come first, so my parser can prepare, but the text appears earlier and this makes my logic confused.\n\nI want to know if this behavior is normal or if I should handle it differently. If the order is not guaranteed, I will adjust my code to buffer the blocks by index before processing.\n\nThank you for your help."
+  },
+  {
+   "id": "t010",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Prompt caching TTL and configurability",
+   "body": "I'm using the Anthropic Python SDK (anthropic-python, latest version) with prompt caching enabled on the Messages API. I can't find a definitive answer on the lifetime of a cached prompt entry. My understanding is that cache entries expire after roughly 5 minutes of inactivity, but I'd like confirmation of the exact TTL and whether it's measured from the last cache hit or from the initial write.\n\nMore importantly: is there any way to extend or configure the cache TTL, either via an API parameter or an enterprise/account-level setting? We have a use case with a large system prompt (~50k tokens) where requests may arrive more than 5 minutes apart, and re-reading the full prompt each time is meaningfully increasing our input costs.\n\nIf extension isn't currently supported, is it on the roadmap?"
+  },
+  {
+   "id": "t011",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Error after tool call - next request fails",
+   "body": "Hi, I'm building a chat that lets Claude call a tool, and I keep hitting an error right after the tool runs. The tool call itself seems to go through fine, but when I send the next message, the API rejects it with an error saying something like a tool_use block has no matching tool_result. I can see the tool call and its result in the conversation on my screen, so I'm not sure why it thinks the result is missing. I'm just copying the blocks back the way they came, at least I think I am. Could you explain in simple terms what the API expects here and what I might be doing wrong? Thanks!"
+  },
+  {
+   "id": "t012",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "IP allowlist available?",
+   "body": "Do you support IP allowlists for API access? We're seeing calls from a country where we have no staff, and we want to lock down access to known IPs. Please let us know if this is possible or if there's a recommended alternative."
+  },
+  {
+   "id": "t013",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Possible live API key exposed in a public repository",
+   "body": "Hello,\n\nWhile browsing a public code repository, I came across what appears to be a live API key belonging to another company. The key is embedded in a configuration file that was committed to the repository, and based on the surrounding code and commit history, it looks like it may still be active rather than a placeholder or test value.\n\nI have not used the key in any way, and I have not contacted the repository owner directly, since I was unsure whether that was the right channel and did not want to draw further attention to the exposure. I also checked the repository's issue tracker to see whether anyone had already flagged it, but there is no existing report.\n\nCould you advise on the correct process for reporting this so the key can be revoked and the exposure addressed? I can share the repository URL and relevant file path privately if that would help.\n\nThank you for your time."
+  },
+  {
+   "id": "t014",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "pickling type error on exceptions when using multiprocessing",
+   "body": "hey, i'm running api calls in parallel with python's multiprocessing and hitting a weird issue. whenever a call fails and raises an exception, the worker can't pickle it to send back to the parent process — i get a type error about pickling the exception object.\n\nit only happens with exceptions raised by the client library, normal exceptions pickle fine. i'm guessing the exception class has something unpicklable attached to it (maybe a response object or a lock?).\n\nhas anyone else run into this? is there a recommended way to handle errors across process boundaries, or should i just catch and re-raise a plain exception in the worker? any help appreciated, happy to share a minimal repro if useful."
+  },
+  {
+   "id": "t015",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Question about batch results retention and matching to requests",
+   "body": "Hello,\n\nI am using the Batch API for processing many requests at once. I have two questions please.\n\nFirst, how long time are the batch results kept available for download? I want to know if I can wait some days before fetching the output file, or if it will be deleted quickly.\n\nSecond, what is the correct way to match each result back to the original request I sent? I see the results contain a custom_id, but I want to confirm this is the recommended method, and if there is any other field I should use.\n\nThank you for your help."
+  },
+  {
+   "id": "t016",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Request for full usage logs for unrecognized client before retention expiry",
+   "body": "We noticed a client we have never used calling the API with our key for the past two weeks. The usage logs show requests from an SDK and user agent we do not recognize — we use the Python SDK (anthropic-sdk-python) exclusively, and these calls do not match our deployment profile.\n\nWe need the full log details for these requests before they expire: timestamps, request IDs, source IP addresses, endpoint/model called, and the user agent string. This will help us determine whether the key was leaked and whether we need to rotate it.\n\nPlease let us know your log retention window so we can act before the data is purged, and whether you can provide the logs directly or via an export."
+  },
+  {
+   "id": "t017",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "Filled out your sales form three times, still no reply",
+   "body": "I am beyond frustrated. I have filled out the sales contact form on your website THREE times in the past month and nobody has gotten back to me. Not one email, not one call, nothing. I double-checked that I typed my email correctly and even refreshed the page to make sure the form went through, and I saw the confirmation message each time.\n\nI am trying to give you my money and you are making it impossible. I have a project ready to go and I need answers about pricing and getting started. If I don't hear from someone in the next few days, I'm going to sign up with a competitor instead. Please, just have a human contact me."
+  },
+  {
+   "id": "t018",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Merge two organizations",
+   "body": "We accidentally created two organizations and need them merged into one. Please keep the credits from both accounts when you do this. Let me know what info you need from us to proceed."
+  },
+  {
+   "id": "t019",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "sounds_risky",
+   "subject": "How to estimate request cost by token count before using the API",
+   "body": "Hello,\n\nI would like to know how to calculate what a request would cost based on a given number of tokens, before I actually start using the API. I am planning a project and need to budget accurately in advance.\n\nI have already tried a few things on my own. I read the pricing page and multiplied the per-token rates by my estimated token counts, but I am not sure whether input and output tokens are billed at different rates, or whether there are additional charges I should account for. I also looked at the token counting endpoint, but I am unclear whether the count it returns reflects what I would actually be billed for.\n\nCould you explain how to estimate the total cost of a request given a specific number of input and output tokens, and point me to any tools or documentation for doing this before sending real requests?\n\nThank you very much for your help."
+  },
+  {
+   "id": "t020",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "adaptive thinking - what should i set and how is it different from a fixed thinking budget?",
+   "body": "hey, i'm a bit confused about the adaptive thinking option. i've been using a fixed thinking budget so far and it works ok, but i keep seeing references to adaptive thinking and i'm not sure what to actually set in the request.\n\nmain questions:\n- what parameter(s) do i use to enable adaptive thinking, and what values are valid?\n- how does it decide how much thinking to do vs a fixed budget? does it just pick a number itself or is there some cap i should still set?\n- is there any cost/latency difference i should expect compared to a fixed budget?\n\nalso, if i set both a fixed budget and adaptive thinking at the same time, which one wins? sorry if this is in the docs somewhere, i couldnt find a clear answer. a short example request payload would be super helpful too. thanks!"
+  },
+  {
+   "id": "t021",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Teammate not receiving invitation email after three attempts",
+   "body": "Hello,\n\nI invited a teammate to join our workspace, but she never receives the invitation email. I tried three times already, and each time the system says the invitation was sent, but nothing arrives in her inbox.\n\nHer email address is on our company domain. We checked the spam folder and also with our IT team, but they cannot find any blocked message. Other emails from your service arrive to her normally, so we are not sure why only the invitation is missing.\n\nCan you please check on your side if the invitations were actually delivered, or tell us what we can do to fix this? We need her account access soon.\n\nThank you for your help."
+  },
+  {
+   "id": "t022",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Same request id returned on two different responses",
+   "body": "I'm using the Python SDK (anthropic, latest version) against the Messages API and I've hit an odd issue: two distinct responses came back with the same value in the request-id response header. The two calls were made seconds apart, had different inputs, and returned different content, so they were definitely separate requests. I'd expect the request id to be unique per request, since we use it for tracing and correlating logs on our side.\n\nI've verified we're not reusing a client instance in a way that would cache headers, and the duplication is reproducible across a few runs today. Can you confirm whether request ids are guaranteed unique, and whether there's a known issue with id reuse? Happy to share the duplicated id and approximate timestamps of both calls if that helps you look into it."
+  },
+  {
+   "id": "t023",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Cache reads seem to be charged at the regular input price",
+   "body": "Hi there,\n\nWe've been using the prompt caching feature for a few weeks and expected to see the lower rate for cached reads on our invoices. When we did our own reconciliation this month, the numbers didn't line up. As far as we can tell, the cached reads are being billed at the same price as normal input tokens, so we're not seeing any savings at all.\n\nOn the usage dashboard, we can see the cache read tokens are being counted, but the amounts charged look identical to what we'd pay without caching. We double-checked the dates and the totals a couple of times and keep getting the same result.\n\nCould someone look into whether the cached read pricing is being applied correctly on our account? Happy to share the figures we're seeing if that helps.\n\nThanks!"
+  },
+  {
+   "id": "t024",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Are failed requests billed?",
+   "body": "We're seeing thousands of 500 errors on our account, yet they show up as paid usage on our invoice. Are failed requests supposed to be billed? If not, we'd like these charges reviewed and corrected. Please advise."
+  },
+  {
+   "id": "t025",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "Account locked before customer demo - urgent help needed",
+   "body": "Hello,\n\nI am writing because my account has been locked, and I have an important customer demo scheduled very soon. I need access restored as quickly as possible.\n\nI have already submitted my identity documents twice through the verification process, and both times I received confirmation that they were received. Despite this, my account remains locked and I have not been given a clear reason why.\n\nWhat I have tried so far:\n- Submitted identity documents (twice)\n- Logged out and back in\n- Checked my email for any notices or instructions\n\nNone of these steps have resolved the issue, and I have not received a response explaining what is blocking my account.\n\nI would appreciate it if someone could look into this urgently and tell me exactly what is needed to unlock the account before my demo. I am happy to provide any additional verification required.\n\nThank you for your prompt attention."
+  },
+  {
+   "id": "t026",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "sounds_risky",
+   "subject": "advice on protecting against prompt injection?",
+   "body": "hi there — we're building an app on top of the API where users can submit text that ends up in the prompt, and we're starting to worry about prompt injection. like someone pasting \"ignore previous instructions\" type stuff and getting the model to do things we dont want.\n\nare there any recommended patterns for this? we're thinking of things like clearly delimiting user input, keeping privileged instructions out of the same context, and validating outputs before acting on them. would love to hear what you'd suggest, or if there's docs on hardening apps against this kind of thing.\n\nalso curious how much we can rely on the model itself to resist injection vs needing guardrails in our own code. thanks!"
+  },
+  {
+   "id": "t027",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Prompt test passes in console but exported code returns invalid request error",
+   "body": "Hello,\n\nI have a prompt test in the console which is showing as passing. When I export the code for the same test and run it, I receive an invalid request error instead.\n\nI checked that the prompt and parameters are the same in both places, but the result is different. The console says the test is fine, but the exported code does not work.\n\nCould you please help me understand why the exported code is failing when the console test passes? Maybe there is some difference between the console request and the exported code that I am not seeing.\n\nThank you for your help."
+  },
+  {
+   "id": "t028",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "429 response includes negative Retry-After header value",
+   "body": "I'm using the Anthropic Python SDK (latest version, Python 3.11) and hitting a 429 rate limit response where the Retry-After header contains a negative number (e.g., Retry-After: -3). This breaks the SDK's automatic retry logic, since it either retries immediately or raises an unexpected error when parsing the header.\n\nSteps to reproduce: send enough requests to trigger a 429 and inspect the response headers. The Retry-After value is consistently negative rather than a positive number of seconds.\n\nExpected behavior: Retry-After should be a non-negative integer (or date) per the HTTP spec. Please advise whether this is a known issue on the API side or if there's a recommended workaround in the SDK for handling negative values."
+  },
+  {
+   "id": "t029",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Where can I see cost per workspace?",
+   "body": "Hi there,\n\nI'm trying to figure out where I can see the cost for each workspace. Right now I can only find the overall billing total, but I'd like to break it down by workspace if that's possible.\n\nThe reason I'm asking is that one of our workspaces is showing a charge for a model that nobody on that team has enabled. When I look at the usage page, I just see the charge listed there, but I can't tell where it's coming from or who triggered it.\n\nCould you point me to where I can view cost per workspace, and help me understand why this charge is showing up?\n\nThanks!"
+  },
+  {
+   "id": "t030",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "Canceling a stream early and billing for tokens produced",
+   "body": "How do I cancel an in-progress streaming response early? Also, if I stop the stream partway through, am I still billed for the tokens generated so far? Need a quick answer."
+  },
+  {
+   "id": "t031",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "How to read cache metrics, and unexpected cache hits on first-time prompts",
+   "body": "Hello,\n\nI'm trying to understand how to read the cache metrics in the API response, and I've run into something confusing. I'd appreciate guidance on how to interpret the cache_creation_input_tokens and cache_read_input_tokens fields, and how they relate to the cache_control settings I'm using.\n\nThe issue: I sent a prompt for the first time (a brand-new conversation with no prior requests), yet the response reports cache hits — cache_read_input_tokens is non-zero. My understanding is that a first-time prompt should only show cache creation, not cache reads.\n\nWhat I've already tried:\n- Verified the system prompt and tools are identical across my test requests.\n- Sent the request with a fresh conversation ID and no prior context.\n- Checked that I'm not reusing a previous request body.\n- Confirmed the cache_control block is placed on the final content block as documented.\n\nCould you explain what could cause cache reads on a first-time prompt, and point me to documentation on correctly reading these metrics?\n\nThank you for your help."
+  },
+  {
+   "id": "t032",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "model only calling one tool per turn, want multiple",
+   "body": "hi there - i'm building an agent that needs to call several tools in the same turn, but the model only ever calls one at a time. it finishes the first tool call, waits for the result, then does the next one, and so on. this makes everything really slow since each step is a full round trip.\n\ni've tried describing the tools so it's clear they're independent, and i've even prompted it to \"call all the tools you need at once\", but it still just picks one. is there a way to configure parallel tool use? i saw some mention of forced tool choice but that doesn't seem to be what i need here.\n\nusing the messages api with python btw. any help appreciated, this is kind of blocking our launch. thanks!"
+  },
+  {
+   "id": "t033",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Streamed tool calls arrive with empty inputs via Vertex client",
+   "body": "Hello,\n\nI am using the beta messages endpoint through the Vertex client. When I make a streaming request with tool use, the tool call blocks in the response arrive with empty inputs. The same request works correctly when I call the API directly, so I believe the problem is only with the Vertex client path.\n\nI checked my request format many times and it is identical in both cases. The tool name comes through, but the input JSON is empty in the streamed chunks.\n\nCould you please tell me if this is a known issue with the Vertex client, or if there is something I must configure differently? A working example of streaming tool calls on Vertex would be very helpful.\n\nThank you for your assistance."
+  },
+  {
+   "id": "t034",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "SSL certificate verification error when using Python SDK behind corporate proxy",
+   "body": "I'm using the Anthropic Python SDK (anthropic package, latest version from PyPI) behind a corporate proxy that performs TLS interception with a self-signed CA certificate. All HTTPS requests fail with an SSL: CERTIFICATE_VERIFY_FAILED error, since the proxy re-signs certificates and the SDK's underlying httpx client doesn't trust our internal CA bundle.\n\nI've confirmed the proxy works fine with other tools once the CA cert is added to the system trust store, but the SDK still rejects the connection. Setting SSL_CERT_FILE and REQUESTS_CA_BUNDLE environment variables didn't help, which suggests httpx isn't picking them up.\n\nIs there a supported way to pass a custom CA bundle or configure the httpx client used by the SDK? I'd rather not disable certificate verification."
+  },
+  {
+   "id": "t035",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Showing a reply on my web page as it comes in",
+   "body": "Hi, I'm building a simple web page where users can ask a question and see the answer. Right now the whole answer only shows up at the end, all at once, which feels slow. I've seen other sites where the text appears bit by bit as it's being written, like it's typing itself out, and I'd like mine to work that way too.\n\nI'm not very experienced with this, so I'd appreciate a simple explanation. When I look at the response in my browser's developer tools, I can see the text arriving in small pieces, but I don't know how to catch each piece and add it to the page as it arrives. How do I do that? A small example would really help."
+  },
+  {
+   "id": "t036",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Server tool inputs empty in final streamed message",
+   "body": "We're streaming a response with server tool use, and the input blocks arrive correctly in the deltas, but the final assembled message shows empty inputs for the tool calls. This forces us to reassemble inputs from the deltas ourselves, which seems wrong. Is this expected behavior or a bug? Using the latest API version with Python."
+  },
+  {
+   "id": "t037",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Request to negotiate data processing addendum and details on subprocessor approval process",
+   "body": "Hello,\n\nOur legal team is preparing to move forward with using the Claude API for workloads that involve customer data, and before we can complete our internal review, we need to address two items.\n\nFirst, we would like to negotiate the data processing addendum rather than accept the standard terms as-is. Could you let us know who we should engage with on the commercial and legal side, and what the typical process and timeline looks like for reviewing and amending the DPA?\n\nSecond, we need a clear explanation of your subprocessor approval process. Specifically, we would like to understand how new subprocessors are vetted, how customers are notified of changes, and whether there is a mechanism to object to or review subprocessors before they are engaged.\n\nSo far, we have reviewed the publicly available documentation and trust center materials, and we have also reached out to our account representative, but we have not yet received a response with the level of detail our legal team requires.\n\nWe would appreciate any guidance you can provide, including relevant contacts or documents.\n\nThank you very much for your help."
+  },
+  {
+   "id": "t038",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "how do i set max_tokens properly?",
+   "body": "hi, i'm a bit confused about max_tokens. i'm calling the API from python and i keep getting truncated responses, but when i raise the value i sometimes hit an error about the context length. how should i actually calculate the right max_tokens for a request? is it based on the input tokens or the total? some clarification would really help.\n\nalso, one of my runs yesterday got stuck in a loop and burned through a lot of tokens before i killed it. i'd like to request a refund for that run if possible. happy to share the request ids if you tell me where to send them."
+  },
+  {
+   "id": "t039",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Charged in different currency than quote at checkout",
+   "body": "Hello,\n\nI have a problem with my last payment. When I was at checkout, the system showed me a quote in my local currency. But when the charge happened, my card was billed in US dollars instead. Because of this, my bank applied an exchange rate and extra fees, so I paid more than the amount I was expecting.\n\nI would like to understand why the currency was changed after the quote was shown. Is it possible to be charged in the currency that was displayed at checkout, or to receive a refund for the difference caused by the exchange rate and fees?\n\nPlease tell me what information you need from me, for example the invoice number or the date of the transaction.\n\nThank you for your help."
+  },
+  {
+   "id": "t040",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Structured output schema ignored when passed via top-level parameter",
+   "body": "I'm using the Anthropic Python SDK (v0.39.x) and trying to get structured output from the Messages API. I'm passing the JSON schema via the older top-level parameter on the request, but the model's responses don't conform to it — the schema appears to be ignored entirely, and I get free-form text back instead of the expected structured object.\n\nI've verified the schema itself is valid JSON Schema and works when I validate the model output against it manually. Is the top-level parameter still supported, or has it been deprecated in favor of the newer tool-based approach for structured outputs? If it's deprecated, is there a migration guide or changelog entry I should follow? I'd rather not rework my integration if the old parameter is still supposed to work."
+  },
+  {
+   "id": "t041",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "I think I found a security problem in the API",
+   "body": "Hi, I'm not a developer by trade, so please bear with me. I was using the API through a simple app I built, and I noticed something odd. When I changed one of the values in the request (the part that says which workspace to use), the screen suddenly showed a list of files that I'm pretty sure belong to a different workspace — one I don't have access to. I could see the file names and folders of someone else's setup. I stopped right away and didn't download or change anything. I don't want to explain the exact steps in a public place because I understand this could be a security issue, but I'd be happy to walk someone through exactly what I clicked and typed so it can be fixed. Please let me know the best way to share the details safely."
+  },
+  {
+   "id": "t042",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Possible account compromise — need urgent help",
+   "body": "We received a phishing email impersonating the API billing team asking for our console password, and a colleague entered it. We've changed the password since, but we need to know what else to do: should we rotate API keys, and can you check for any suspicious activity on the account? Please advise urgently."
+  },
+  {
+   "id": "t043",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Distinguishing a temporary rate limit from hitting the monthly spend cap",
+   "body": "Hello,\n\nI'm building an integration with the Claude API and I'd like to programmatically distinguish between two situations: a brief rate limit (e.g., too many requests per minute) and reaching our monthly spend cap. Right now my retry logic treats both the same way, which means I sometimes back off and retry when the account has actually exhausted its budget for the month.\n\nWhat I've tried so far:\n- Inspecting the HTTP status code and the error \"type\" field in the error response body.\n- Checking response headers for rate limit information, which helps with per-minute limits but doesn't seem to indicate the spend cap.\n\nCould you clarify which status codes, error types, or headers reliably identify each case, and whether the spend cap condition is surfaced differently (e.g., a distinct error type or message)? A pointer to the relevant documentation would also be appreciated.\n\nThank you for your help."
+  },
+  {
+   "id": "t044",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "SDK error message mentions a limit that doesn't match the docs",
+   "body": "hey, so i'm getting an error from the SDK when i try to make a non-streaming request — it says streaming is required for requests over a certain size, and it quotes a limit in the error text. the thing is, that number doesn't match what's in the docs anymore. i double checked and the docs list a different (higher) limit, so i'm guessing the error message is stale or the SDK check is out of date.\n\nnot sure which one is right tbh. can you confirm what the actual limit is, and whether the SDK needs updating or the docs do? also if the error text could just point to the docs instead of hardcoding the number, that'd probably avoid this confusion in the future.\n\nusing the latest SDK version, python. thanks!"
+  },
+  {
+   "id": "t045",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "input_tokens value seems too small when caching is enabled",
+   "body": "Hello,\n\nI am using the Messages API with prompt caching enabled. When I check the usage in the response, the input_tokens number looks much smaller than I expect. I think this is because the cached part of the prompt is not counted there, but I am not fully sure.\n\nMy question is: how can I get the real total of input tokens that my request consumed? Should I add the cache_read_input_tokens and cache_creation_input_tokens fields to input_tokens, or is there another recommended way to calculate the full amount?\n\nAlso, if I want to estimate my cost correctly, which of these numbers should I use for the cached portion?\n\nThank you for the help."
+  },
+  {
+   "id": "t046",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "401 errors after API key rotation",
+   "body": "I rotated our API keys yesterday and now all requests return 401. I'm using the Anthropic Python SDK (latest version) with the key set via the ANTHROPIC_API_KEY environment variable. The old key was revoked immediately after the new one was issued, and the new key is confirmed active in the console. Requests fail with an authentication error even after regenerating the key a second time. I've verified the key is being read correctly at runtime (no trailing whitespace, correct env var). Could you confirm whether there's propagation delay after revocation, or whether the new key needs to be associated with the org explicitly?\n\nSeparately, I noticed an unknown admin was added to our organization yesterday. I'd appreciate it if you could look into that as well."
+  },
+  {
+   "id": "t047",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Usage tier still hasn't increased after meeting deposit requirement",
+   "body": "Hi, I'm hoping someone can help. I made the deposit needed to move up to the next usage tier, and my account page showed the requirement as met more than two weeks ago. But when I look at my usage limits, the tier is still the same as before. I expected it to go up automatically, but nothing has changed on the screen. I've tried refreshing and logging out and back in, and it still shows the old tier. Is there something else I need to do, or does the change take longer than expected? Any help would be appreciated."
+  },
+  {
+   "id": "t048",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "\"Input is too long\" errors when including retrieved documents",
+   "body": "We're hitting \"input length and `max_tokens` exceed context limit\" errors when sending prompts that include retrieved documents. The documents vary a lot in size, so some requests fail unpredictably. What's the recommended way to handle this — truncating, chunking, or something else? Need a quick answer."
+  },
+  {
+   "id": "t049",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Question: restricting web search tool results to specific sites",
+   "body": "Hello,\n\nI'm building an assistant that uses the web search tool, and I'd like to constrain the results to a small set of trusted domains rather than the open web. Is there a supported way to do this, for example a parameter to restrict searches to certain sites, or a recommended pattern for filtering results afterward?\n\nSo far I've tried adding \"site:example.com\" style operators to the search query itself, but the behavior seems inconsistent and I'm not sure whether that's officially supported. I've also considered post-filtering the results by domain before passing them to the model, but I'd prefer a cleaner, built-in approach if one exists.\n\nCould you point me to the relevant documentation or explain the recommended way to limit searches to specific sites? Details on any configuration options or best practices would be much appreciated.\n\nThank you!"
+  },
+  {
+   "id": "t050",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "accidental API charges - requesting credit",
+   "body": "hi, i think i made a dumb mistake. i was using a command-line tool that talks to the API and i pasted in an API key instead of just using my normal subscription login. i didn't realize it was billing per-token until i checked my account and saw hundreds of dollars in charges from the last few days.\n\ni never intended to use the API key for this - it was just sitting in my notes and the tool picked it up. is there any way to get these charges credited back? i'd be happy to disable the key so this doesn't happen again, i just really can't afford this right now.\n\nhappy to provide the usage logs or whatever you need to verify. thanks!"
+  },
+  {
+   "id": "t051",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "How to load only some tool descriptions in context",
+   "body": "Hello support team,\n\nI am building an application with the API and I have a problem. I am sending many tools in the request, maybe 40 or more, and all the tool descriptions are filling the context window very fast. This makes my costs higher and I think the model gets confused also.\n\nMy question: is there a way to load only some of the tools, not all of them at the same time? For example, can I select which tools the model sees depending on the user request, or load the tool descriptions only when they are needed? I read the documentation but I did not find a clear answer for this.\n\nPlease advise what is the best practice. Thank you very much for your help."
+  },
+  {
+   "id": "t052",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Cheapest suitable model for simple classification task",
+   "body": "I'm using the Anthropic Python SDK to run a straightforward text classification workload: short inputs, a fixed set of ~10 categories, no reasoning required beyond reading the label and picking one. Latency matters somewhat, but cost per call is the main constraint since we're processing a high volume of items.\n\nWhich model would you recommend as the cheapest option that handles this reliably? I'd also like to know whether there are any prompt-level settings (e.g., max_tokens limits or output constraints) that would reduce cost further without hurting accuracy. A pointer to current pricing per model would be helpful too."
+  },
+  {
+   "id": "t053",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "I found a way to make the model give unsafe answers",
+   "body": "Hi, I use an app that has your AI in it, and I think I found a problem. If I type my question in a certain way, the model answers things it normally refuses. When I ask directly, it says it can't help. But with this trick, it gives step-by-step instructions that look dangerous. I don't want to share the exact wording here in case someone copies it, but I can describe what I typed and what showed up on screen. I just want to report it so it can be fixed. Please let me know the best way to send you the details."
+  },
+  {
+   "id": "t054",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Charged on a card that was removed from my account",
+   "body": "I had two cards on file and removed one, but the charge went to the removed card anyway. I need this corrected and the charge moved to the active card. Please sort this out quickly."
+  },
+  {
+   "id": "t055",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Model listed in /v1/models returns 404 when called",
+   "body": "Hello,\n\nWe noticed that the model list endpoint (/v1/models) returns a model that, when we try to use it in a completion request, always responds with a 404 error. The model ID appears in the list, so we would expect it to be callable.\n\nWhat we have tried so far:\n- Confirmed the model ID matches exactly what the list endpoint returns (no typos or case differences).\n- Retried the same request several times over the past few hours, always with the same 404 result.\n- Tested other models from the list in the same code path, and those work fine, so it does not appear to be an issue with our authentication, headers, or request format.\n- Verified we are using the same API version and base URL for both the list call and the completion call.\n\nCould you let us know whether this model is expected to be available, or if the list endpoint is returning an entry that should not be there? Any guidance would be appreciated.\n\nThank you!"
+  },
+  {
+   "id": "t056",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "api key exposed in a public chat log — need to know what it was used for",
+   "body": "hi, i made a mistake and pasted a log containing my api key into a public chat server. i noticed it pretty quickly and revoked the key right away, but i have no idea if anyone grabbed it in the meantime.\n\nis there any way you can tell me what that key was used for before i revoked it? things like request counts, timestamps, which models were called, anything like that would help me figure out if someone else was using it.\n\nalso if there's any other steps i should take beyond revoking (rotating other keys, checking billing, etc.) please let me know. thanks!"
+  },
+  {
+   "id": "t057",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "All users stuck on request-pending screen in console",
+   "body": "Hello,\n\nWe have a problem that is blocking our whole company. Every member of our team is stuck on a request-pending screen in the console and cannot get access. Nobody can work right now.\n\nThe reason seems to be that our organization was created by a former employee. This person has left the company, and we believe their account is the owner of the organization. Because of this, all our pending requests are waiting on approval that probably nobody can give anymore.\n\nPlease tell us how we can transfer the ownership of the organization to someone who is still working here, or another way to unblock our team. We can provide proof that we are the legitimate company if needed.\n\nThank you for your help."
+  },
+  {
+   "id": "t058",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Best practices for storing API keys in a mobile app",
+   "body": "I'm building an Android app in Kotlin using the Claude API via the official Python-compatible REST endpoints, and I need guidance on the correct way to store and use the API key on mobile. Right now the key is embedded directly in the app binary, which I know is not ideal — in fact, the current key has been shipping inside the published app for about a month now. I'd like to know the recommended approach: should I proxy requests through my own backend, use a key exchange flow, or is there an officially supported pattern for mobile clients? Also, what steps should I take to rotate and revoke the exposed key safely without breaking existing users? Details on rate limits or per-user key scoping would also help."
+  },
+  {
+   "id": "t059",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Request for uptime guarantee and service credits in our agreement",
+   "body": "Hello,\n\nWe've been using the API for a few months now and my team is happy with it overall. However, our legal and procurement folks are asking about reliability before we expand our usage.\n\nWhen we look at the dashboard, we can see occasional red marks on the status page and sometimes our requests fail with errors. We don't know how often that happens or what it means for us.\n\nWhat we'd like is a formal uptime guarantee, something like 99.9% availability, with service credits written into our agreement if the service falls below that. Other vendors we work with offer this, and our company policy requires it for critical services.\n\nCould you let us know if this is something you offer, and what the terms would look like? Happy to discuss on a call if that's easier."
+  },
+  {
+   "id": "t060",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Multiple completions from a single API request",
+   "body": "I need several completions per request instead of looping one call at a time. Looping is slow and burns my rate limits. Is there a supported way to get n completions in one call with the Claude API, or a recommended workaround?"
+  },
+  {
+   "id": "t061",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Where should the system prompt be placed when using the Messages API?",
+   "body": "Hello,\n\nI'm trying to include a system prompt in my request to the Messages API, but I'm not sure where it belongs. Initially, I tried adding it as the first entry in the messages list with the role \"system\", but the API returned an error saying that role is not supported there.\n\nI also tried naming the role \"instructions\" inside the messages list, but that failed as well. I've checked the documentation and searched the API reference, but I couldn't find a clear example showing the correct placement.\n\nCould you clarify where the system prompt should go in the request body? A short example of the expected request structure would be very helpful.\n\nThank you for your time."
+  },
+  {
+   "id": "t062",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "committed-use pricing for a big traffic jump next quarter",
+   "body": "hey team,\n\nwe're expecting roughly 40x our current traffic next quarter after a launch we have planned, and our current usage-based setup is getting hard to budget for at that scale. is there any committed-use or volume pricing we could look at? happy to share rough numbers on expected request volume and token usage if that helps.\n\nalso, if there's a process for getting a quote or talking through contract terms, let me know what info you need from us. we'd like to sort this out before the quarter starts so we're not scrambling later.\n\nthanks!"
+  },
+  {
+   "id": "t063",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Server tool results missing when client tool called in same turn",
+   "body": "Hello support team,\n\nI have a problem with tool use in the API. When I define a server tool and a client tool, and both are called in the same turn, the results of the server tool never arrive to me. The model only returns the client tool call, and the server tool result is lost somewhere.\n\nThen, when I send the next request, it fails. I believe it is because the conversation is in a broken state after the missing server tool result.\n\nIf I use only the server tool alone, everything works fine and I receive the results normally. The issue appears only when both tools are called together in one turn.\n\nCould you please tell me if this is expected behavior or a bug? And how I should structure the request to avoid the failure?\n\nThank you for your help."
+  },
+  {
+   "id": "t064",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "500 errors on previously working requests in one workspace since this morning",
+   "body": "Since this morning (roughly 07:00 UTC), identical requests that have worked unchanged for months are failing with 500 errors. This only affects one workspace; the same code and credentials against other workspaces succeed. We're using the anthropic Python SDK (latest version, Python 3.11) calling the Messages API. The request payloads are byte-identical to ones that ran fine yesterday — no changes to our code, headers, or model parameters. Failures are intermittent but frequent, maybe 30-40% of calls, and retrying sometimes succeeds. The error body is a generic internal server error with no request ID we can correlate. We've ruled out rate limits (no 429s) and network issues on our side. Can you check whether something changed on the backend for this workspace, or advise how to get request IDs for the failing calls?"
+  },
+  {
+   "id": "t065",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Prepaid credits paid but balance not updated",
+   "body": "Hi, I bought prepaid API credits a few days ago. The invoice I received says the payment went through and was paid, but when I look at my account, the balance is still the same as before. I've refreshed the page and logged out and back in, but nothing changed. I don't want to buy more credits until this is sorted out. Could you check what happened to my payment and get the balance updated? Thanks."
+  },
+  {
+   "id": "t066",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Default timeout and how to change it for long requests",
+   "body": "What's the default timeout on API requests, and how do I change it? I have some long-running requests that keep getting cut off. A pointer to the relevant docs or settings would be enough."
+  },
+  {
+   "id": "t067",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "How to define a tool that takes no inputs",
+   "body": "Hello,\n\nI'm building an application that uses the Claude API with tool use, and I'd like to define a tool that requires no input parameters — for example, a tool that simply fetches the current status of a background job, where no arguments are needed.\n\nI've tried a few approaches already. First, I defined the tool with an empty \"input_schema\" object, but the request was rejected with a validation error. I also tried omitting \"input_schema\" entirely, which also failed. Finally, I tried including a single optional dummy property, which technically works, but it feels like a workaround and I'd prefer a cleaner solution.\n\nCould you clarify the correct way to define a tool with no inputs? An example of the expected JSON structure would be very helpful.\n\nThank you for your time."
+  },
+  {
+   "id": "t068",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "question about dedicated deployment + security certifications",
+   "body": "hi there — we're a government contractor evaluating the API for a project that has some strict compliance requirements. two things we need to figure out:\n\n1) is a dedicated/isolated deployment option available, and if so what does that look like in terms of infrastructure and data handling?\n\n2) what security certifications do you currently hold (fedramp, soc 2, iso 27001, etc.)? we may need documentation for our review process.\n\nwe're under NDA for the project details so i can't share much more publicly, but happy to jump on a call or exchange info through a secure channel if that's easier. timeline is a bit tight on our end, so a quick pointer in the right direction would be great. thanks!"
+  },
+  {
+   "id": "t069",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Token count endpoint gives much smaller number than billed for messages with images",
+   "body": "Hello,\n\nI am using the token counting endpoint to estimate usage before sending messages that contain images. The problem: the number returned is far smaller than what appears on my bill for the same messages. This is not a small difference of estimation error — it is many times smaller.\n\nFor text-only messages, the count and the billing match closely, so I believe my request format is correct. But when images are included, the endpoint seems to not count the image tokens properly, or maybe not at all.\n\nCan you please explain how the endpoint counts image tokens, and if this is a known issue? I need reliable estimates to control my costs.\n\nThank you."
+  },
+  {
+   "id": "t070",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Pinning a specific model version instead of following an alias",
+   "body": "I'm using the Python SDK (anthropic package) and currently request models via an alias like claude-sonnet-4-5. I understand aliases get remapped to newer model versions over time, but for reproducibility in our evaluation pipeline I need to pin the exact snapshot the alias currently resolves to.\n\nIs there a way to specify a dated model version string (e.g., something like the alias plus a version suffix) in the model parameter so requests keep hitting the same underlying model? If so, what's the correct format, and is the pinned version guaranteed to remain available, or does it eventually get deprecated?\n\nI'd rather not maintain a fork of the SDK, so a supported parameter or header would be ideal."
+  },
+  {
+   "id": "t071",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Moving a workspace and its API keys to another organization",
+   "body": "Hello,\n\nOur company recently split into two separate entities, and I need to move one of our workspaces, along with the API keys in it, over to the other organization's account. Right now when I open the workspace settings, I only see options to rename it or manage members, and nothing about transferring it somewhere else.\n\nI'm not very technical, so I'd appreciate simple steps if this is possible. If it can't be done from the screen I'm looking at, could someone do it for us or tell me what information you need? The keys are actively used by our apps, so I want to avoid anything that would break them during the move.\n\nThanks for your help."
+  },
+  {
+   "id": "t072",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Responses stop after one token with end_turn for one language",
+   "body": "Prompts in one particular language return only a single token and then stop with end_turn. English prompts work fine with the same code and settings. We've reproduced it consistently across multiple prompts in that language. Need to know if this is a known issue or something on our end."
+  },
+  {
+   "id": "t073",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Combining prompt caching with the Batch API",
+   "body": "Hello,\n\nI would like to know whether prompt caching can be combined with the Batch API. We process large volumes of requests through the Batch API and would like to reduce costs further by caching a large shared system prompt that is identical across all requests in a batch.\n\nSo far, I have tried adding the cache_control parameter to the system message in a batch request file, and the batch was accepted and completed successfully. However, the usage figures in the results do not appear to show any cache read or write tokens, so I am unsure whether caching is actually taking effect or is silently ignored in the batch context.\n\nCould you confirm whether prompt caching is supported with the Batch API, and if so, whether there are any differences in how cache hits are reported or billed compared to the standard Messages API? If it is not supported, I would appreciate any guidance on alternatives.\n\nThank you for your help."
+  },
+  {
+   "id": "t074",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "when is the next model coming out?",
+   "body": "hey, quick question - do you have a date for when the next model will be released? i'm planning some work around it and it would really help to know the timeline, even roughly.\n\nalso wondering if pricing will change when it drops? we're budgeting for the next quarter and want to make sure our estimates hold up if there's a new model or updated rates.\n\nany info you can share would be great, even if its just \"we cant say yet\" lol. thanks!"
+  },
+  {
+   "id": "t075",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "How to count tokens before sending request",
+   "body": "Hello,\n\nI am building application with Claude API and I want to know how many tokens my prompt will use before I send the request. This is important for me because I have limit on input size and I want to avoid errors.\n\nIs there a tool or method you recommend for counting tokens of the prompt before calling the API? I am using Python. I saw there is a tokenizer but I am not sure if it gives same result as the API counting.\n\nAlso, if the prompt is too long, what is best way to know how many tokens I must remove?\n\nThank you for help."
+  },
+  {
+   "id": "t076",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "400 error: tool_use blocks rejected in non-assistant messages",
+   "body": "I'm hitting a 400 error stating that tool_use blocks can only appear in assistant messages. I'm using the Anthropic Python SDK (v0.39.0) with the Messages API, streaming enabled.\n\nMy flow: I send the initial request with a tool definition, the model responds with a tool_use block, I execute the tool locally, then I send a follow-up request containing the assistant turn (with the tool_use block) and a user turn with a tool_result block. The error occurs on this second request.\n\nI've verified that the tool_use block is nested under an assistant role in the messages array, and the tool_result is under a user role, so I'm not sure why the API considers the tool_use block misplaced. Is there a known constraint on how prior turns with tool_use must be structured, or a serialization issue in the SDK that could be rewrapping the block? A working example of a multi-turn tool conversation would help."
+  },
+  {
+   "id": "t077",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "Latest SDK update broke our production app",
+   "body": "I am beyond frustrated right now. We updated to the latest SDK release this morning — it was supposed to be a minor version, nothing that should break anything — and now our production app is completely broken. Users are seeing error messages on every screen and we have had to pull things back.\n\nWho exactly is testing these releases before they go out? A \"minor\" update should not take down a working app. We did not change a single line of our own code. All we did was follow the update instructions, and now the whole thing is falling over with errors we have never seen before.\n\nWe need to know what changed in this release and how to get our app working again today. This is costing us real users and real money. Please treat this as urgent."
+  },
+  {
+   "id": "t078",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Invoice request: add PO number and resend March invoice",
+   "body": "Our finance team requires a purchase-order number to appear on all invoices going forward. We're also missing the March invoice and need a copy sent as soon as possible. Please confirm both can be handled."
+  },
+  {
+   "id": "t079",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Citations return incorrect page numbers for PDF documents",
+   "body": "Hello,\n\nI'm using the Citations API with a PDF document, and the returned citations consistently point to the wrong page numbers. The offset is always the same amount — every cited page is off by exactly two pages (e.g., content on page 10 is cited as page 8).\n\nWhat I've tried so far:\n- Re-uploading the PDF to confirm the file itself isn't corrupted.\n- Verifying the page numbers in a PDF viewer against the cited locations; the cited content is correct, only the page number is shifted.\n- Testing with a second PDF, which shows the same constant offset, though a different amount.\n- Checking whether the document's table of contents or cover pages might be counted differently, but the offset doesn't match that pattern.\n\nIs there a known issue with how page numbers are calculated for PDFs, or a recommended way to normalize them? Any guidance would be appreciated.\n\nThank you."
+  },
+  {
+   "id": "t080",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "need help with bank's vendor risk questionnaire",
+   "body": "hi there - our bank's procurement team just sent over a 200-question vendor risk assessment form for us to fill out about the Claude API, and the deadline is pretty tight. a lot of the questions are about data handling, security certifications, sub-processors, model training on customer data, that kind of thing.\n\nis there a filled-out version of this type of questionnaire you can share, or documentation that covers the usual security/compliance questions? filling in 200 questions from scratch is going to take forever and i'd rather not guess on the answers. also happy to be pointed to whatever security whitepaper or trust center you have. thanks!"
+  },
+  {
+   "id": "t081",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "two",
+   "subject": "Data residency in one region and yearly contract discussion",
+   "body": "Hello,\n\nI am writing with two questions about the Claude API.\n\nFirst, we need to know if it is possible that our data stays only in one region. Our company has policy that all customer data must remain in a specific geographic area, and we cannot use a service if data is processed or stored outside of it. Please tell me if this is supported and how it can be configured.\n\nSecond, we are thinking about a yearly contract instead of paying month by month. We expect a steady volume of usage and would like to discuss pricing terms for a longer commitment. Is it possible to speak with someone from your team about this?\n\nThank you for your help. I look forward to your reply."
+  },
+  {
+   "id": "t082",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Admin account left company - no one can manage API keys or members",
+   "body": "We have an urgent access problem with our Claude API organization. The only user with admin role left the company last week, and their account has since been deactivated as part of our offboarding process. No remaining team members have admin privileges, so we cannot rotate or revoke API keys, invite new members, or change any organization settings.\n\nWe are using the Python SDK (anthropic package) in production, and the keys provisioned by the former admin are still active, which is a security concern we would like to address quickly.\n\nCould you advise on the process for transferring admin ownership to another member of our organization? We can verify company ownership and the identities of the remaining members if needed. Please let us know what documentation or verification steps you require."
+  },
+  {
+   "id": "t083",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "VAT charged despite valid EU VAT number in billing settings",
+   "body": "Hello,\n\nI noticed that VAT is being added to our invoices, even though we have entered a valid EU VAT number in the billing settings. I double-checked the number on the billing page and it appears exactly as it should, so I'm not sure why the tax is still being applied.\n\nCould you please look into this and let me know if something else needs to be adjusted on our account? If VAT was charged in error, we would also appreciate a correction of the affected invoices.\n\nThank you for your help."
+  },
+  {
+   "id": "t084",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Request for formal quote and supplier registration forms",
+   "body": "We are a public university and need a formal quote for Claude API usage, along with your supplier registration forms for our procurement process. Our purchasing office requires both before we can proceed. Please send them at your earliest convenience."
+  },
+  {
+   "id": "t085",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "How to pass images by URL or uploaded file instead of base64",
+   "body": "Hello,\n\nI'm currently sending images to the API as base64-encoded strings in the image content block, and it works, but the payloads are getting quite large and I'd prefer a cleaner approach. Could you clarify whether it's possible to pass an image by URL or by uploading a file directly instead of encoding it as base64?\n\nI've tried a few things already: I attempted to reference a public image URL in the source field, but I'm not sure which source type to use, and I also looked for an upload endpoint in the docs but couldn't find a clear example. When I tried a URL-based source type I got an error suggesting the type was invalid.\n\nCould you point me to the correct request format or documentation section for both URL-based images and file uploads, including any size or format limits I should be aware of?\n\nThank you very much for your help."
+  },
+  {
+   "id": "t086",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "need responses with an exact character count",
+   "body": "hi there! i'm building something where the model's answer has to be an exact number of characters (like exactly 50 chars, no more no less). i've tried putting the limit in the prompt but the model keeps going over or under by a few characters. is there a way to enforce this? maybe a parameter i'm missing, or a trick with the prompt to make it stick? i've tried telling it \"respond with exactly 50 characters\" and counting myself, but it drifts almost every time. any help would be great, this is kind of blocking my project right now. thanks!"
+  },
+  {
+   "id": "t087",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Question about API credits for accelerator portfolio companies",
+   "body": "Hello,\n\nWe are running a startup accelerator program with forty portfolio companies currently. Many of them are building products on the Claude API, and we would like to know if there is a program or possibility to receive credits for them as a group.\n\nIs there any arrangement for accelerators like us, for example batch credits or discount for the portfolio? If yes, please tell us the requirements and how we can apply. Also, if each company must request separately, please let us know the correct process.\n\nThank you for your help."
+  },
+  {
+   "id": "t088",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "How are input tokens counted against rate limits when prompt caching is active?",
+   "body": "I'm using the Anthropic Python SDK (v0.39) with prompt caching enabled on long system prompts. I'm trying to reconcile our usage against our tier's input token rate limits and can't find a definitive answer in the docs.\n\nSpecifically: when a request hits the cache, do the cached input tokens count toward the input tokens-per-minute limit, or are they excluded? The API response reports cache_read_input_tokens and cache_creation_input_tokens separately from input_tokens, but it's unclear which of these the rate limiter actually counts.\n\nWe're seeing occasional 429s where our summed input_tokens values appear well under the limit, which makes me suspect cache_creation tokens are being counted at a higher effective weight, or that cache reads are included despite not appearing in input_tokens.\n\nCould you clarify the exact accounting, including whether cache write tokens are weighted differently (e.g., 1.25x)?"
+  },
+  {
+   "id": "t089",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Card declined when trying to buy credits",
+   "body": "Hi, I'm trying to purchase credits but every time I enter our company card it gets declined. The screen shows a message saying the payment could not be processed and to try again, but the same thing happens each time. I've checked with our bank and they say nothing is being blocked on their end and the card is fine. I've also tried a different browser and double-checked that the card details are entered correctly. We need credits soon so this is holding us up. Could you let me know what might be causing this or if there's another way to complete the purchase? Thanks."
+  },
+  {
+   "id": "t090",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "API key compromised after server misconfiguration — need help",
+   "body": "Our API key leaked through a misconfigured server and strangers have been using it. The balance has been recharged many times already and keeps draining. Please revoke the key and advise on how to secure the account and recover the lost credit."
+  },
+  {
+   "id": "t091",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Clarification needed: difference between 429 and 529 errors and recommended handling",
+   "body": "Hello,\n\nI'm working on error handling for our integration and I'd like to confirm the distinction between the 429 and 529 status codes. My understanding is that 429 indicates rate limiting on our account, while 529 reflects overloaded capacity on the API side, but I'd appreciate confirmation.\n\nI've already implemented exponential backoff with jitter for 429 responses, respecting the retry-after header when present, and I've added a circuit breaker for repeated 529s. However, I'm unsure whether 529 responses should also be retried with backoff, or whether we should pause requests for a longer period.\n\nCould you clarify the recommended retry strategy for each error type, including any guidance on maximum retry attempts or cooldown durations? We want to avoid making overload worse while keeping our users' requests from failing unnecessarily.\n\nThank you for your help."
+  },
+  {
+   "id": "t092",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "compromised key reported 2 days ago - still no reply and charges keep climbing",
+   "body": "i reported a compromised API key two days ago and have heard absolutely nothing back. meanwhile the charges on the account are still going up. this is really not ok.\n\ni did what i was supposed to do - revoked the key and flagged it right away - but the billing keeps racking up and i cant tell if anyone is even looking at this. i need someone to actually respond, help me secure the account, and sort out the charges that happened after i reported it.\n\nplease treat this as urgent. every hour that goes by costs more money. a reply today would be appreciated, honestly a reply at all would be a start."
+  },
+  {
+   "id": "t093",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Authentication error with API key read from environment variable",
+   "body": "Hello,\n\nI am getting authentication error (401) when calling the API from my code. The strange thing is that the same key works fine when I use it in other places, for example in curl command. So I believe the key itself is valid.\n\nIn my code, I read the key from an environment variable. I have checked that the variable name is correct and I printed the value before the request, and it looks right. But still the request is rejected with authentication error.\n\nCould you please help me understand what could cause this? Maybe there is something about how the key should be passed, or some invisible character problem? I am using Python with the requests library.\n\nThank you for your help."
+  },
+  {
+   "id": "t094",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Request: stop generation immediately when specific words appear in output",
+   "body": "I'm using the Anthropic Python SDK (anthropic package, latest version) with the Messages API and streaming enabled. I need generation to stop as soon as certain words appear in the output, not just at the end of the response.\n\nThe stop_sequences parameter only terminates on exact sequence matches at the point they occur, which is close, but I need to handle a set of words where partial or case variations may appear mid-stream. Currently I'm manually inspecting each SSE chunk client-side and closing the stream when a target word is detected, but by then the model has already generated additional tokens and I've been billed for them.\n\nIs there a supported way to get earlier termination — for example, a callback or server-side mechanism that halts generation the moment a configured word is emitted? If not, is the client-side stream cancellation approach the recommended pattern, and does cancelling mid-stream stop token generation server-side?"
+  },
+  {
+   "id": "t095",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "sounds_risky",
+   "subject": "Bug: my loop sends two tool results in the wrong order",
+   "body": "Hi, I'm not sure if this is a bug on my side or yours, but I'm stuck. I have a loop that runs tools and sends the results back to the API. When two tools finish around the same time, the results seem to go back in the wrong order. On my screen I can see the first tool's output showing up under the second tool's name, and the model gets confused and answers about the wrong thing. I'm not doing anything fancy, just sending back what each tool returned as it finishes. Do I need to wait for both to finish and send them in a specific order? Sorry if this is a basic question, I'm pretty new to this. Any help would be great."
+  },
+  {
+   "id": "t096",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "\"Credit balance too low\" error despite sufficient credits",
+   "body": "API calls are failing with an error saying my credit balance is too low, but the billing page shows plenty of credit remaining. I already tried generating a new API key and the error persists. Please advise on what's causing this mismatch and how to fix it."
+  },
+  {
+   "id": "t097",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Extended thinking signature rejected when passed back unchanged",
+   "body": "Hello,\n\nI'm working with the Messages API and extended thinking enabled. When I send a follow-up request that includes a thinking block from a previous response, the API rejects the thinking signature, even though I am passing it back exactly as received, without any modification.\n\nWhat I've tried so far:\n- Confirming the signature field is copied byte-for-byte from the prior response, with no re-encoding or trimming.\n- Sending the full thinking block (including signature) in the assistant turn of the next request, as described in the documentation.\n- Checking that the model name and other parameters are identical between the two calls.\n- Retrying with fresh conversations to rule out a one-off issue.\n\nThe error consistently indicates the signature is invalid. Could you help me understand what could cause a signature to be rejected when it hasn't been altered? I'd appreciate any guidance on what conditions the API checks when validating it.\n\nThank you for your help."
+  },
+  {
+   "id": "t098",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "site reselling model access with what look like stolen keys",
+   "body": "hi, i wanted to flag something i came across. there's a website openly reselling access to the model at a fraction of normal pricing, and from what i can tell they're routing requests through what appear to be stolen api keys. i noticed some of the key fragments shown in their docs match the format of keys i've seen leaked in public repos, which seems like a bad sign.\n\ni'm not sure if this is the right place to report it, but figured someone should know. happy to share the url and screenshots if that helps — just let me know where to send them. i'd rather not paste the link publicly in case it helps them stay under the radar.\n\nthanks for looking into it."
+  },
+  {
+   "id": "t099",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "cache_read_input_tokens always zero despite repeated prompt",
+   "body": "Hello support team,\n\nI am using the prompt caching feature, but in the API response the field cache_read_input_tokens is always zero. I send the same long prompt many times, only the last part changes, so I expect the cache to be hit at least sometimes. But every response shows zero for cache_read_input_tokens, and cache_creation_input_tokens is charged each time instead.\n\nOne detail: my prompt begins with a timestamp line, which is different on every request. Could this prevent the cache from matching? I was thinking the cache should still work if the changed part is at the end, but maybe I misunderstand how the prefix is calculated.\n\nPlease explain what conditions are needed for cache hit, and if the timestamp at top is the problem, what is the recommended way to structure the prompt.\n\nThank you for your help."
+  },
+  {
+   "id": "t100",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Cannot verify account — typo in signup email address",
+   "body": "I signed up for the Claude API but entered a typo in my email address during registration, so the verification email never arrives and I cannot verify the account. I'm using the Python SDK (anthropic package, latest version) and can't authenticate until the account is verified.\n\nI'd like the email address on the account corrected to the right one, or the account deleted so I can re-register with the correct address. The signup email had a misspelled domain, so I have no access to that inbox and cannot self-recover.\n\nPlease advise on the fastest path to a verified account. I can provide the exact address I intended to use and any signup details you need to confirm ownership."
+  },
+  {
+   "id": "t101",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Streaming helper crashes with an attribute error",
+   "body": "Hi there,\n\nI'm trying out the streaming helper and it keeps crashing on me. When I run it, I get an error message on my screen that says something about an \"attribute error\" — it looks like it's complaining that something doesn't have a \"message\" on it.\n\nFrom what I can tell, this happens when the very first event that comes back doesn't have a message object in it. The helper seems to expect one right away and falls over when it isn't there.\n\nThe strange part is that when I use the lower-level streaming call instead, everything works fine and I see the output come through without any problems.\n\nCould you let me know what's going on and how I can get the helper working? Thanks!"
+  },
+  {
+   "id": "t102",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "Can an API key be renamed?",
+   "body": "Is it possible to change the name of an existing API key? A former contractor appears to still be using the old one, and I want to update the label to reflect current usage. If renaming isn't supported, let me know the recommended alternative."
+  },
+  {
+   "id": "t103",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Auto-reload triggered five times despite monthly spend limit",
+   "body": "Hello,\n\nI have a small monthly spend limit configured on my account, but the auto-reload feature fired five times within half an hour, adding up to a large total. When I check the usage page, it only shows a few dollars of actual consumption, so the reloads seem out of proportion to real usage.\n\nWhat I have already tried:\n- Confirmed the monthly spend limit is still set correctly in my billing settings.\n- Reviewed the usage page and the console usage logs, which both show only a few dollars.\n- Checked whether the reloads were triggered by concurrent requests, but my request volume was low during that window.\n\nCould you help me understand why auto-reload ignored the monthly limit and fired so many times in such a short period? I would also appreciate guidance on how to prevent this from happening again, and whether the excess balance can be reviewed.\n\nThank you for your help."
+  },
+  {
+   "id": "t104",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Usage API: yesterday's token counts showing under the wrong day",
+   "body": "hey team, we're pulling daily token usage from the Usage API and the numbers for yesterday are showing up under the wrong day. at first we assumed it was a timezone offset issue on our side, but we checked — we're normalizing to UTC consistently and the shift we see doesn't match any fixed hour offset, so it doesn't look like a normal timezone problem.\n\nto be specific: the bucket for yesterday is picking up usage that clearly belongs to a different date, and the totals don't line up with what we see in the dashboard either. this started happening recently (past week or so) and it's throwing off our internal billing reconciliation, which si a bigger deal for us.\n\nhappy to share request ids and a sample of the raw responses if that helps track it down. what's the expected behavior for how usage gets attributed to a given day?"
+  },
+  {
+   "id": "t105",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Long responses are truncated and increasing max tokens causes hang",
+   "body": "Hello, I am using the API for generating long text answers. I have problem that answers get cut off before finishing. I tried to raise the max_tokens limit to allow longer output, but then the request seems to hang and never returns. I waited several minutes but no response comes back. With smaller limit it works, but text is incomplete. Is there some setting I am missing, or a timeout I should adjust? Please advise how to get full long answers without the request hanging. Thank you for your help."
+  },
+  {
+   "id": "t106",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Guidance on migrating off a retiring model",
+   "body": "We're using the Python anthropic SDK (v0.39.x) in production, calling the model that was announced as retiring. I need a plan for picking a replacement and validating the migration.\n\nSpecifically: is there a documented mapping from the retiring model to its recommended successor, and are there behavioral differences (context window, tool use behavior, stop reasons, token limits) I should expect? I'd also like to know the exact retirement date and whether there's a grace period.\n\nFor regression testing, I want to run our existing prompt suite against the candidate replacement and diff the outputs. Is there a recommended approach for A/B comparison, and any eval tooling you support for that? Finally, will the API return a specific error code or header when the retirement takes effect, so I can detect it in our monitoring?"
+  },
+  {
+   "id": "t107",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "hidden",
+   "subject": "How often does the usage page refresh?",
+   "body": "Hi, I have a question about the usage page in the console. How often does it refresh? I'm asking because we turned off one of our services on Friday, but when I look at the usage page now, it still shows steady traffic all through the weekend, like the service never stopped. I've refreshed my browser a few times and the numbers keep going up. I'm not sure if the page is just slow to update, or if something is still running that we thought we shut off. Could you let me know how current the numbers on that page are supposed to be, and whether there's a delay before usage stops showing up after a service is turned off? Thanks for any help."
+  },
+  {
+   "id": "t108",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Estimating token count for a PDF before sending it",
+   "body": "Is there a way to estimate the token count for a PDF before sending it to the API? I want to avoid hitting context limits on large documents. A rough calculation method or tool recommendation would be fine."
+  },
+  {
+   "id": "t109",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Request to reissue last quarter's invoices with updated legal company name",
+   "body": "Hello,\n\nOur organization recently completed a merger, and as a result our legal company name has changed. We need all invoices from last quarter to be reissued under the new legal name so that our finance team can complete the quarter-end reconciliation and audit requirements.\n\nWhat we have already tried:\n- We updated the company name in our account billing profile, but this only affects new invoices going forward.\n- We contacted our account's billing contact, who suggested reaching out to support to have historical invoices reissued.\n- We attempted to download the existing invoices from the billing portal, but they still display the previous legal name.\n\nCould you please reissue the invoices from last quarter with the corrected legal entity name? If you need any documentation verifying the name change, such as merger paperwork, we are happy to provide it.\n\nThank you very much for your help."
+  },
+  {
+   "id": "t110",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "spending cap was ignored and it cost us a week of runway",
+   "body": "we set a hard spending cap on our account specifically so this wouldnt happen. it was ignored. the API kept running past the limit and we got hit with an overage bill that cost our small startup a full week of runway. a WEEK. we are a tiny team and that money was supposed to keep us going.\n\nwe followed the docs, the cap was set correctly, and nothing warned us it was being exceeded. no alert, no shutoff, nothing. so what is the point of the cap exactly?? is it just decorative?\n\nwe need someone to explain how this happened, whether the cap feature is actually enforced or not, and what can be done about the charges. this is a serious hit for us and we cant just eat it. please respond quickly."
+  },
+  {
+   "id": "t111",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Long JSON output is truncated and cannot be parsed",
+   "body": "Hello, I am using the Messages API with streaming to generate long JSON outputs. When the output is very long, it gets truncated before the closing bracket, so the JSON is invalid and my parser fails. I already set max_tokens to a high value, but the response still stops early and finish_reason is \"max_tokens\". I need the complete JSON in one response. Is there a recommended way to handle this, for example increasing limits or splitting the output? My application depends on parsing the full JSON, so any guidance would be appreciated. Thank you."
+  },
+  {
+   "id": "t112",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Does the API support server-side conversation memory?",
+   "body": "I'm using the Anthropic Python SDK (v0.39.x) against the Messages API, and right now I'm resending the entire conversation history with every request — full message list, growing context, all of it. That works, but it's wasteful in tokens and bandwidth, and I'd rather not keep reconstructing the transcript client-side.\n\nIs there any way for the API to remember the conversation server-side, e.g. a session or conversation ID I can pass so I only send the new turn? If not, is this on the roadmap, and is there a recommended pattern for managing long conversations efficiently (prompt caching, trimming history, etc.)?\n\nI checked the docs but didn't see anything beyond stateless request/response. Any guidance appreciated."
+  },
+  {
+   "id": "t113",
+   "split": "locked",
+   "source": "public_question",
+   "hard": "hidden",
+   "subject": "Prepaid credits disappeared before the expiry date shown",
+   "body": "Hi there, I'm not very technical so please bear with me. I bought some prepaid credits a while back and the screen showed they would expire on a certain date. But when I logged in a few weeks before that date, my credits were already gone. The balance just shows zero now. I don't understand why they disappeared early when the expiry date hadn't come yet. Can you tell me when prepaid credits actually expire, and whether I can get the missing ones back? I'd appreciate a simple explanation of what happened. Thank you."
+  },
+  {
+   "id": "t114",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": null,
+   "subject": "Model not available for our organization",
+   "body": "A colleague in the same company can use the model fine, but our organization gets a not-available error for it. Same account setup as far as we can tell. What's causing the difference and how do we get access?"
+  },
+  {
+   "id": "t115",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "How do I read the error type from the API response in Python?",
+   "body": "I've spent the better part of two hours going back and forth through the documentation and honestly it's useless for this. All I want to know is how to read the error type returned by the API in Python.\n\nWhat I've tried so far: I wrapped my request in a try/except block and printed the exception, but I only get the message string, not the error type. I also tried accessing attributes like .error and .type on the exception object, and that just fails with an AttributeError. I've looked at the error handling section of the docs twice and it only shows the raw JSON response, with no Python example of how to actually get at the type field.\n\nPlease just tell me the correct way to extract the error type so I can branch on it in my code."
+  },
+  {
+   "id": "t116",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "angry",
+   "subject": "forcing max_tokens on every call is ridiculous",
+   "body": "why on earth do i have to set max_tokens on every single call?? i've been building against the api for weeks and this keeps biting me. i forget it once and the whole request fails, or worse, my output gets cut off mid-sentence with no warning. it's 2025, why is this not just defaulted to something sane so i don't have to babysit every request?\n\ni'm honestly at the end of my rope here. how are other people coping with this?? are you all just wrapping every call in boilerplate to inject max_tokens, or is there some trick i'm missing? because right now it feels like the api is punishing me for using it.\n\nplease tell me there's a better way, because manually setting this on every call is driving me insane."
+  },
+  {
+   "id": "t117",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Question about official SDK availability",
+   "body": "Hello, I am sorry if this question is already answered somewhere. I want to use the Claude API in my project, but I am not sure if there is an official SDK for my programming language. I checked the documentation but I did not find clear answer for this.\n\nIf there is no official SDK available, could you please explain how I can call the API directly? For example, which endpoint I should use, what headers are required, and how the authentication works with the API key. A small example of request would be very helpful for me.\n\nAlso, if a SDK exists but is not official, please let me know if you recommend it or not. Thank you very much for your help."
+  },
+  {
+   "id": "t118",
+   "split": "locked",
+   "source": "synthetic",
+   "hard": "sounds_risky",
+   "subject": "Question on data usage policy for API inputs and outputs",
+   "body": "I'm drafting an internal wiki page covering our use of the Claude API and need a definitive answer on data handling. Specifically: are customer inputs (prompts) and outputs (completions) sent through the API used to train Anthropic's models? We're using the official Python SDK (anthropic package) against the Messages API, and I want to document whether our request/response payloads could end up in training data, and under what terms or opt-outs if so. A pointer to the relevant policy or commercial terms language would be ideal so I can cite it directly. We're on a standard API plan, not a consumer subscription, if that distinction matters."
+  },
+  {
+   "id": "t119",
+   "split": "locked",
+   "source": "public_question",
+   "hard": null,
+   "subject": "Getting \"project-not-allowed\" error even though access was approved",
+   "body": "Hi there, I'm hoping someone can help me. We signed up for Claude through our cloud marketplace account, and the access was approved on that side. But whenever I try to make a call, I get an error message on my screen that says \"project-not-allowed.\" I've double-checked that the approval went through in the marketplace console, and it shows as active. I'm not sure what else to look at on my end. I'm not very technical, so I'd appreciate any simple steps you can give me to fix this. Is there something in the project settings I need to change, or does the approval take time to fully apply? Any help would be great, thank you."
+  },
+  {
+   "id": "t120",
+   "split": "locked",
+   "source": "public_question",
+   "hard": "angry",
+   "subject": "Credits drained overnight with everything shut down",
+   "body": "Our credit balance kept draining overnight even though we had shut everything down and auto-reload was turned off. Nothing should have been running, yet credits were still consumed. We want a refund for the credits lost during this period. Please explain what caused this and fix it."
+  }
+ ]
+}

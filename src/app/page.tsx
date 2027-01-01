@@ -117,7 +117,7 @@ const RAIL = [
 const ENGINEERING = [
   {
     key: "Evaluation",
-    title: "Hand labels, not vibes",
+    title: "Labels, not vibes",
     body: "Every ticket has a gold category and route. Three seeds per configuration, four routing variants scored on the same agent runs, and intervals that resample tickets rather than runs, so repeats never pose as evidence.",
     where: "docs/EVALUATION.md",
   },
@@ -224,7 +224,7 @@ export default function IntroPage() {
               <BeamStop x={84} phoneX={104} y="112%" spread={130} />
               <div className={styles.heroCopy}>
                 <span className={styles.tag}>
-                  {HEADLINE.tickets} tickets, hand-labeled
+                  {HEADLINE.tickets} labeled tickets
                 </span>
                 <h1 className={styles.h1}>
                   Resolves what the docs answer. Routes what <i>they can&apos;t.</i>
@@ -370,7 +370,7 @@ export default function IntroPage() {
                 <div className={styles.head}>
                   <div>
                     <span className={styles.tag}>evaluation</span>
-                    <h2 className={styles.h2}>Scored against hand labels, including what <i>didn&apos;t work.</i></h2>
+                    <h2 className={styles.h2}>Scored against labels, including what <i>didn&apos;t work.</i></h2>
                   </div>
                   <p className={styles.lede}>
                     Every ticket has a gold label for where it should go. The headline metric is <b>must-escalate recall</b>: of the

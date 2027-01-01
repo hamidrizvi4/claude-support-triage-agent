@@ -13,8 +13,12 @@ confidence-based human-in-the-loop routing, and a full audit trail.
 ## Hard constraint — read this before writing any ingestion or seed code
 Only public data. Grounding corpus = docs.claude.com + support.claude.com public
 pages only. No real Anthropic customer/account data anywhere in this repo.
-Account data is mocked. Test tickets are synthetic (LLM-generated), never scraped
-from a real user, forum post, or support thread.
+Account data is mocked. Test tickets are LLM-written, never copied from a real user,
+forum post, or support thread. Since 2027-01 (owner's decision) the *topic* of a
+ticket may come from a public question (Stack Overflow, GitHub issues), restated
+from scratch: no copied text, names, code, links or other personal details. Mark
+those `public_question`, the rest `synthetic`. Don't use sites that block automated
+access (Reddit).
 
 ## Stack
 - Next.js (App Router) + TypeScript — frontend + API routes
@@ -186,6 +190,16 @@ OpenRouter model. Not a real issue at $0/token; revisit only if latency matters.
 - Known agent gap the eval surfaced: if the model stops calling tools before the
   last turn, the loop ends without forcing `submit_resolution` (most "incomplete"
   runs). Forcing it on the next turn instead would be the cheap fix.
+
+### v2 test set (in progress) — `evals/v2/`
+- 150 new tickets: `topics.json` (briefs + split), `tickets.json`, `first-pass.json`
+  (two label passes by a model outside the comparison, NOT gold). Scripts:
+  `scripts/eval/v2{Write,Label}.ts`, `v2Page.py` (the owner's labeling page).
+- **The 120 `locked` tickets stay untouched until the end.** Never tune prompts,
+  routing or the checker on them, and don't read agent results on them early. Tune
+  on the 30 `practice` tickets plus the original 52, which already shaped the agent.
+- Gold labels for the locked set come from a person: 30 blind, 90 reviewed.
+  Keep first answers and changes. Say "labeled by a model, reviewed by a person".
 
 ## Multi-agent (checker + researcher/writer) — see docs/MULTI_AGENT.md
 - **Independent checker** (`src/lib/agent/checker.ts`): consulted only when the

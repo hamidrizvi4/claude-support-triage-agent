@@ -200,7 +200,7 @@ Both rows stay in the write-up. The free-tier result is the actual finding
 about what "free" costs; the paid run is the clean dataset the rest of the
 product is built to demonstrate against.
 
-## Evaluation: hand labels, three seeds, and a safety net
+## Evaluation: labels, three seeds, and a safety net
 
 The economics experiment answered "how often does it finish?" It couldn't
 answer "when it routes a ticket, is the route *right*?", because nothing had a

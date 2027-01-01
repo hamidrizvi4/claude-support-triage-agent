@@ -530,7 +530,7 @@ export function MultiAgent() {
             </li>
           )}
           <li>
-            <b>Caveats:</b> {tickets}{" "}core tickets is small and one labeler wrote the labels. The judge is an LLM, validated but
+            <b>Caveats:</b> {tickets}{" "}core tickets is small and one labeler (Claude) wrote the labels. The judge is an LLM, validated but
             not perfect. The writer call has a capped reasoning budget the single agent doesn&apos;t. Total spend for this section:
             ${m.spend.total.toFixed(2)}. Full tables in <code>docs/MULTI_AGENT.md</code>.
           </li>

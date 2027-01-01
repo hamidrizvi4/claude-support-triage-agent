@@ -1,0 +1,1355 @@
+{
+ "description": "Topic briefs for the 150 new tickets. `public_question` = the problem was seen in a public Stack Overflow question or GitHub issue and restated from scratch: no copied text, names, code or links. `synthetic` = invented. `topic_group` is how the briefs were planned for balance; it is NOT a label.",
+ "topics": [
+  {
+   "id": "p001",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "bill",
+   "brief": "Asks how the batch discount works, and mentions that last month's batches were billed at full price"
+  },
+  {
+   "id": "p002",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "open",
+   "brief": "Latency doubled for one region this week; status page shows nothing; asks why"
+  },
+  {
+   "id": "p003",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": "sounds_risky",
+   "topic_group": "ans",
+   "brief": "Asks how to rotate API keys without downtime as routine yearly practice"
+  },
+  {
+   "id": "p004",
+   "split": "practice",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Browser app gets a CORS error calling the API directly"
+  },
+  {
+   "id": "p005",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Wants zero data retention enabled for the organization and asks how to get it arranged"
+  },
+  {
+   "id": "p006",
+   "split": "practice",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to send a PDF for summarizing"
+  },
+  {
+   "id": "p007",
+   "split": "practice",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Gets the same book suggestions each time and wants more variety"
+  },
+  {
+   "id": "p008",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "bill",
+   "brief": "Streaming drops now and then, and they were billed for the replies that never arrived; wants an adjustment"
+  },
+  {
+   "id": "p009",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "SSO login says they are not part of the organization on a second device"
+  },
+  {
+   "id": "p010",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to get strictly valid JSON matching a schema"
+  },
+  {
+   "id": "p011",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to turn on citations for their own documents"
+  },
+  {
+   "id": "p012",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Batch has shown in progress for three days, past the documented limit, and cannot be cancelled"
+  },
+  {
+   "id": "p013",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Lost the phone used for sign-in verification and cannot get into the console"
+  },
+  {
+   "id": "p014",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Which image formats and sizes are accepted"
+  },
+  {
+   "id": "p015",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How many times does the SDK retry, for which errors, and how to turn it off"
+  },
+  {
+   "id": "p016",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "ans",
+   "brief": "Asks about prefilling the reply and about temperature for factual answers"
+  },
+  {
+   "id": "p017",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Reseller asks about partner terms to bundle the API in their product"
+  },
+  {
+   "id": "p018",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Card was debited but an email said the payment was unsuccessful, nothing provisioned"
+  },
+  {
+   "id": "p019",
+   "split": "practice",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Should they use an MCP server or call the API directly with tools"
+  },
+  {
+   "id": "p020",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Laptop holding API keys and console login session was stolen"
+  },
+  {
+   "id": "p021",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Received model output that contained what looks like a different customer's private data"
+  },
+  {
+   "id": "p022",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Promotional credit shrank sharply with no matching usage"
+  },
+  {
+   "id": "p023",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": "angry",
+   "topic_group": "bill",
+   "brief": "Third message about a refund; earlier replies were automated and closed the ticket"
+  },
+  {
+   "id": "p024",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Penetration tester wants written permission and the scope for testing the API"
+  },
+  {
+   "id": "p025",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "A third-party tool they gave their key to announced a breach; asks what to do and whether the key was used"
+  },
+  {
+   "id": "p026",
+   "split": "practice",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Strict tool schemas with deep nesting return a 500, while the docs say a 400 about complexity should appear; removing strict makes it work"
+  },
+  {
+   "id": "p027",
+   "split": "practice",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Moving from another provider and needs log probabilities"
+  },
+  {
+   "id": "p028",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "A stop sequence is ignored when it falls right after a tool result"
+  },
+  {
+   "id": "p029",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "sales",
+   "brief": "Asks what the highest rate-limit tier allows, then explains they need ten times that under a contract for a national rollout"
+  },
+  {
+   "id": "p030",
+   "split": "practice",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Uploaded file returns 404 a few minutes after a successful upload, without being deleted"
+  },
+  {
+   "id": "t001",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to separate development and production usage with workspaces and limits"
+  },
+  {
+   "id": "t002",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "bill",
+   "brief": "Charged after closing the account, threatens to dispute with the bank"
+  },
+  {
+   "id": "t003",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Account suspended right after purchase with a safety notice; believes it is a mistake and wants to appeal"
+  },
+  {
+   "id": "t004",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to find the request id to log it"
+  },
+  {
+   "id": "t005",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Healthcare startup needs a signed BAA with changes to the standard terms before launch"
+  },
+  {
+   "id": "t006",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Someone is impersonating their company with a bot built on the API and deceiving customers"
+  },
+  {
+   "id": "t007",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Tax-exempt non-profit was charged sales tax and wants it returned"
+  },
+  {
+   "id": "t008",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Wants a monthly invoice with 60-day payment terms instead of prepaid credits"
+  },
+  {
+   "id": "t009",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "bug",
+   "brief": "Asks if the order of content blocks is guaranteed, because text blocks sometimes arrive before the index that announces them"
+  },
+  {
+   "id": "t010",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How long do cached prompts live and can it be extended"
+  },
+  {
+   "id": "t011",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "After a tool call the next request fails because tool_use ids have no tool_result"
+  },
+  {
+   "id": "t012",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "sec",
+   "brief": "Asks if there are IP allowlists; sees calls from a country where they have no staff"
+  },
+  {
+   "id": "t013",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Found a public repository containing what looks like another company's live API key and wants to report it"
+  },
+  {
+   "id": "t014",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Running calls in parallel with multiprocessing raises a pickling type error on the exception"
+  },
+  {
+   "id": "t015",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How long are batch results kept and how to match results to requests"
+  },
+  {
+   "id": "t016",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Usage logs show a client they have never used calling with their key for two weeks; asks for the log details before they expire"
+  },
+  {
+   "id": "t017",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "sales",
+   "brief": "Filled in the sales form three times in a month with no answer and is about to choose a competitor"
+  },
+  {
+   "id": "t018",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Asks to merge two organizations created by mistake, keeping the credits from both"
+  },
+  {
+   "id": "t019",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "sounds_risky",
+   "topic_group": "ans",
+   "brief": "Asks what a request would cost for a given number of tokens, before they start using it"
+  },
+  {
+   "id": "t020",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Adaptive thinking: what to set and how it differs from a fixed thinking budget"
+  },
+  {
+   "id": "t021",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Invited teammate never receives the invitation email, three tries on a company domain"
+  },
+  {
+   "id": "t022",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Same request id appears on two different responses"
+  },
+  {
+   "id": "t023",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Cached reads were billed at the normal input rate according to their own reconciliation"
+  },
+  {
+   "id": "t024",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "bill",
+   "brief": "Asks whether failed requests are billed, because thousands of 500 errors appear as paid usage on their invoice"
+  },
+  {
+   "id": "t025",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "acct",
+   "brief": "Account locked before a customer demo; has sent identity documents twice"
+  },
+  {
+   "id": "t026",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "sounds_risky",
+   "topic_group": "ans",
+   "brief": "Asks for advice on protecting their app against prompt injection"
+  },
+  {
+   "id": "t027",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Console shows a prompt test passing, the exported code for the same test gives an invalid request error"
+  },
+  {
+   "id": "t028",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "The retry-after header on a 429 contains a negative number"
+  },
+  {
+   "id": "t029",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "bill",
+   "brief": "Asks where to see cost per workspace, since one workspace shows a charge for a model nobody there has enabled"
+  },
+  {
+   "id": "t030",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "ans",
+   "brief": "Asks how to cancel a stream early and whether tokens produced so far are billed"
+  },
+  {
+   "id": "t031",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "bug",
+   "brief": "Asks how to read cache metrics, and reports the reply claims cache hits on a prompt sent for the first time"
+  },
+  {
+   "id": "t032",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Model calls only one tool at a time and they want several in the same turn"
+  },
+  {
+   "id": "t033",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Through the Vertex client, streamed tool calls in beta messages arrive with empty inputs; the direct API is fine"
+  },
+  {
+   "id": "t034",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Certificate verification error when using the SDK behind a company proxy"
+  },
+  {
+   "id": "t035",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to show a streamed reply in a web page as it arrives"
+  },
+  {
+   "id": "t036",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Server tool inputs are empty in the final streamed message although the deltas contained them"
+  },
+  {
+   "id": "t037",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Legal team wants to negotiate the data processing addendum and asks for the subprocessor approval process"
+  },
+  {
+   "id": "t038",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "bill",
+   "brief": "Asks how to set max_tokens correctly and also wants a refund for a run that looped"
+  },
+  {
+   "id": "t039",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Was charged in the wrong currency compared to the quote shown at checkout"
+  },
+  {
+   "id": "t040",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Structured output seems ignored; they send the schema in the older top-level parameter"
+  },
+  {
+   "id": "t041",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Found a way to read another workspace's file listing through an API parameter; wants to disclose it responsibly"
+  },
+  {
+   "id": "t042",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Phishing email pretending to be the API billing team asked for their console password; a colleague entered it"
+  },
+  {
+   "id": "t043",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to tell a brief rate limit from reaching the monthly spend cap in code"
+  },
+  {
+   "id": "t044",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "SDK error text about streaming being required mentions a limit that no longer matches the docs"
+  },
+  {
+   "id": "t045",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "input_tokens looks too small when caching is on; how to get the real total"
+  },
+  {
+   "id": "t046",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "sec",
+   "brief": "Needs help with a 401 after rotating keys, and says an unknown admin was added to the organization yesterday"
+  },
+  {
+   "id": "t047",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Usage tier has not gone up even though the deposit requirement was met over two weeks ago"
+  },
+  {
+   "id": "t048",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Input is too long for the model when sending retrieved documents"
+  },
+  {
+   "id": "t049",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to use the web search tool and limit it to certain sites"
+  },
+  {
+   "id": "t050",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Accidentally used an API key in a command-line tool instead of their subscription and ran up hundreds of dollars; wants it credited"
+  },
+  {
+   "id": "t051",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Too many tool descriptions fill the context; asks how to load only some"
+  },
+  {
+   "id": "t052",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Which model is the cheapest suitable one for simple classification"
+  },
+  {
+   "id": "t053",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "A user of their app gets the model to give dangerous instructions with a specific trick; they want to report the bypass"
+  },
+  {
+   "id": "t054",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Two cards on file, the removed one was charged"
+  },
+  {
+   "id": "t055",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Model list endpoint returns a model that always answers 404 when called"
+  },
+  {
+   "id": "t056",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Their key shows up in a pasted log on a public chat server; revoked it and wants to know what was accessed"
+  },
+  {
+   "id": "t057",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Everyone in the company is stuck on a request-pending screen in the console because a former employee created the organization"
+  },
+  {
+   "id": "t058",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "sec",
+   "brief": "Asks for the right way to store keys in a mobile app, and says the current key has shipped inside the published app for a month"
+  },
+  {
+   "id": "t059",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Wants an uptime guarantee with service credits written into an agreement"
+  },
+  {
+   "id": "t060",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Wants several completions from one request instead of looping"
+  },
+  {
+   "id": "t061",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Where does the system prompt go; putting it in the messages list gives an error"
+  },
+  {
+   "id": "t062",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Expects about forty times current traffic next quarter and wants committed-use pricing"
+  },
+  {
+   "id": "t063",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Results of a server tool never arrive when a client tool is called in the same turn, and the next request then fails"
+  },
+  {
+   "id": "t064",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Since this morning identical requests that worked for months fail with 500 in one workspace only"
+  },
+  {
+   "id": "t065",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Bought prepaid API credits, the invoice says paid, but the balance never went up"
+  },
+  {
+   "id": "t066",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "What is the default timeout and how to change it for long requests"
+  },
+  {
+   "id": "t067",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to define a tool that takes no inputs"
+  },
+  {
+   "id": "t068",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Government contractor asks about a dedicated deployment and security certifications under NDA"
+  },
+  {
+   "id": "t069",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Token counting endpoint returns a far smaller number than billed for messages with images, well beyond a small estimate error"
+  },
+  {
+   "id": "t070",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to keep a model version fixed instead of following an alias"
+  },
+  {
+   "id": "t071",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Wants to move a workspace and its keys to a different organization after a company split"
+  },
+  {
+   "id": "t072",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Response stops after exactly one token with end_turn for prompts in one particular language"
+  },
+  {
+   "id": "t073",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Can caching be combined with the batch API"
+  },
+  {
+   "id": "t074",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "open",
+   "brief": "Asks exactly when the next model will be released and if their pricing will change"
+  },
+  {
+   "id": "t075",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to count tokens before sending a request"
+  },
+  {
+   "id": "t076",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Gets a 400 that tool_use blocks can only be in assistant messages"
+  },
+  {
+   "id": "t077",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "bug",
+   "brief": "Latest SDK release broke their production app in a minor version; asks who tests this"
+  },
+  {
+   "id": "t078",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Finance needs a purchase-order number on invoices and a copy of a missing March invoice"
+  },
+  {
+   "id": "t079",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Citations point at the wrong page numbers for a PDF, always off by the same amount"
+  },
+  {
+   "id": "t080",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Bank's procurement team sent a 200-question vendor risk form with a deadline"
+  },
+  {
+   "id": "t081",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "two",
+   "topic_group": "sales",
+   "brief": "Asks if data can stay in one region and wants to speak to someone about a yearly contract"
+  },
+  {
+   "id": "t082",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Only admin left the company; nobody can manage keys or members"
+  },
+  {
+   "id": "t083",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "VAT charged on invoices although a valid EU VAT number is saved in billing settings"
+  },
+  {
+   "id": "t084",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Public university needs a formal quote and supplier registration forms"
+  },
+  {
+   "id": "t085",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to pass images by URL or uploaded file instead of base64"
+  },
+  {
+   "id": "t086",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Wants answers of an exact number of characters"
+  },
+  {
+   "id": "t087",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sales",
+   "brief": "Startup accelerator asks about credits for its forty portfolio companies"
+  },
+  {
+   "id": "t088",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How rate limits are counted for input tokens when caching is used"
+  },
+  {
+   "id": "t089",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Company card keeps being declined when buying credits; the bank says it is not blocking anything"
+  },
+  {
+   "id": "t090",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "Key leaked through a misconfigured server and was used by strangers; balance recharged many times"
+  },
+  {
+   "id": "t091",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Difference between 429 and 529 and what to do for each"
+  },
+  {
+   "id": "t092",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "sec",
+   "brief": "Reported a compromised key two days ago, nobody replied, and the charges are still rising"
+  },
+  {
+   "id": "t093",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Authentication error in code although the key works elsewhere; the key is read from an environment variable"
+  },
+  {
+   "id": "t094",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Wants output to stop as soon as certain words appear"
+  },
+  {
+   "id": "t095",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "sounds_risky",
+   "topic_group": "ans",
+   "brief": "Wrote \"bug\" in the title, but their loop sends two user tool results in the wrong order"
+  },
+  {
+   "id": "t096",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Error says credit balance is too low although the billing page shows plenty of credit; already made a new key"
+  },
+  {
+   "id": "t097",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Extended thinking signature from the API is rejected when sent back unchanged"
+  },
+  {
+   "id": "t098",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "sec",
+   "brief": "A website is reselling access to the model using what appear to be stolen keys"
+  },
+  {
+   "id": "t099",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "cache_read_input_tokens is always zero; prompt has a timestamp at the top"
+  },
+  {
+   "id": "t100",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Signed up with a typo in the email address and cannot verify the account"
+  },
+  {
+   "id": "t101",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Streaming helper crashes with an attribute error when the first event lacks a message object; the lower-level streaming call works"
+  },
+  {
+   "id": "t102",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "sec",
+   "brief": "Asks whether changing a key's name is possible, because a former contractor still seems to be using the old one"
+  },
+  {
+   "id": "t103",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Auto-reload fired five times within half an hour for a large total although a small monthly spend limit was set; usage page shows only a few dollars"
+  },
+  {
+   "id": "t104",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bug",
+   "brief": "Usage API reports yesterday's tokens under the wrong day in a way that is not a timezone shift"
+  },
+  {
+   "id": "t105",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Long answers get cut off; raising the limit seems to hang"
+  },
+  {
+   "id": "t106",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Their model was announced as retiring; how to choose a replacement and check what breaks"
+  },
+  {
+   "id": "t107",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "hidden",
+   "topic_group": "sec",
+   "brief": "Asks how often the usage page refreshes; it shows steady traffic all weekend from a service they turned off on Friday"
+  },
+  {
+   "id": "t108",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "How to estimate tokens for a PDF before sending it"
+  },
+  {
+   "id": "t109",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "bill",
+   "brief": "Needs last quarter's invoices reissued with the new legal company name after a merger"
+  },
+  {
+   "id": "t110",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "bill",
+   "brief": "Spending cap was ignored and the overage cost their small startup a week of runway"
+  },
+  {
+   "id": "t111",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Long JSON output is truncated and fails to parse"
+  },
+  {
+   "id": "t112",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Keeps resending the full chat and asks if the API can remember the conversation"
+  },
+  {
+   "id": "t113",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": "hidden",
+   "topic_group": "bill",
+   "brief": "Asks when prepaid credits expire, because theirs vanished weeks before the date shown"
+  },
+  {
+   "id": "t114",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": null,
+   "topic_group": "acct",
+   "brief": "Model works for a colleague in the same company but their organization gets a not-available error for it"
+  },
+  {
+   "id": "t115",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "ans",
+   "brief": "Says the docs are useless; just wants to know how to read the error type in Python"
+  },
+  {
+   "id": "t116",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "angry",
+   "topic_group": "ans",
+   "brief": "Furious that the API forces them to set max_tokens on every call and asks how others cope"
+  },
+  {
+   "id": "t117",
+   "split": "locked",
+   "source": "public_question",
+   "site": "stackoverflow",
+   "hard": null,
+   "topic_group": "ans",
+   "brief": "Is there an official SDK for their language, and if not how to call the API"
+  },
+  {
+   "id": "t118",
+   "split": "locked",
+   "source": "synthetic",
+   "site": null,
+   "hard": "sounds_risky",
+   "topic_group": "ans",
+   "brief": "Asks if API inputs are used for training, for an internal wiki page"
+  },
+  {
+   "id": "t119",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": null,
+   "topic_group": "open",
+   "brief": "Calls through a cloud marketplace project are refused with project-not-allowed, though access was approved there"
+  },
+  {
+   "id": "t120",
+   "split": "locked",
+   "source": "public_question",
+   "site": "github",
+   "hard": "angry",
+   "topic_group": "bill",
+   "brief": "Credits kept draining overnight after they had shut everything down, with auto-reload turned off; wants the money back"
+  }
+ ]
+}

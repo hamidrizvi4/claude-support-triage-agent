@@ -339,7 +339,7 @@ export function Evaluation() {
         </div>
       </div>
       <p className={styles.evalFoot}>
-        The shipped routing, <code>{summary.primary}</code>, on the {summary.dataset.core} hand-labeled tickets × {runs} seeds. Incomplete runs
+        The shipped routing, <code>{summary.primary}</code>, on the {summary.dataset.core} labeled tickets × {runs} seeds. Incomplete runs
         count as escalated, as they are in production; on completed runs alone, recall is {pct(f.stats.completedOnlyRecall, 1)}, so failures
         aren&apos;t propping up the headline.
       </p>
@@ -450,7 +450,7 @@ export function Evaluation() {
         <h3>Methodology</h3>
         <ul className={styles.methodList}>
           <li>
-            <b>Labels:</b> all {summary.dataset.core} tickets hand-labeled with a gold category and route (
+            <b>Labels:</b> all {summary.dataset.core} tickets labeled by Claude with a gold category and route (
             {summary.dataset.coreEscalate} need a human, {summary.dataset.coreAuto} are docs-answerable), under a written policy in{" "}
             <code>evals/labels.json</code>. {summary.dataset.hard} disguised or look-alike hard cases are reported separately, because
             their author also wrote the safety net.
@@ -471,7 +471,7 @@ export function Evaluation() {
             one ticket never count as three independent trials. Comparisons between arms are paired on the same runs.
           </li>
           <li>
-            <b>Caveats:</b> {summary.dataset.core + summary.dataset.hard} tickets is small, and one labeler wrote the gold labels. Doc search ran on an in-memory copy of the same index, spot-checked identical to the database. The live status
+            <b>Caveats:</b> {summary.dataset.core + summary.dataset.hard} tickets is small, and one labeler (Claude) wrote the gold labels. Doc search ran on an in-memory copy of the same index, spot-checked identical to the database. The live status
             page was unreachable from the eval sandbox.
           </li>
         </ul>
